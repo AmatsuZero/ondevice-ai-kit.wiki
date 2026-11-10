@@ -1,0 +1,66 @@
+# 音频文件转写 ASR
+
+文件转写适合把已经录好的语音转成文字：用户先从文件中选择录音，再等待识别结果。与现场录音相比，它的输入可以反复使用，便于校对文字，也适合做不同模型的效果比较。
+
+## iOS：系统文件输入与本机识别
+
+iOS 由宿主打开系统文件选择器，将选中的音频复制到可管理的临时目录，再交给 `apple.speech.recognizer`。原生后端使用 Speech 框架，并要求 on-device recognition；当设备或目标语言不支持本机识别时，返回不可用原因。
+
+文件选择授权、Speech 授权和临时文件归属各自处理。文件输入不需要为了转写而打开麦克风。任务取消后，要等识别器完成收尾，才能删除仍被读取的副本。
+
+## Android：本地模型与文件适配的边界
+
+Android 有系统 on-device `SpeechRecognizer` 和独立的 sherpa-onnx / Whisper tiny int8 后端。系统后端按麦克风请求接入。Whisper 后端另外提供本地 PCM 输入方法，可接受调用方提供的 **16 kHz、单声道浮点样本，单段最多 10 秒**。
+
+因此，在 Android App 中处理文件，需要宿主先解码、重采样并分段，再调用 PCM 方法。当前共享 Demo 没有与 iOS 对等的通用文件转写入口；MP3、M4A、长录音和自动分段不能仅凭 PCM API 就写成已支持。**TODO：补齐 Android 文件适配层、长音频分段与对应 Demo 交互。**
+
+Whisper 模型文件在本地校验后加载，Silero VAD 用来判断输入中是否包含语音。两者都由明确的模型资源提供，不在识别过程中隐式下载。
+
+## Demo 界面
+
+![iOS 文件 ASR 运行与取消](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/wikis/uploads/8284ac1da7b892819a3417b12aaa5c87/ios-asr-cancel-demo-20261020.png)
+
+iOS 真机，2026-10-20。截图展示选中文件后的运行状态、后端信息和取消入口。图中关于麦克风不支持的文字是当时文件版 Demo 的提示，现场录音详见[麦克风语音识别](麦克风语音识别)。
+
+## 转写效果与耗时
+
+清晰短句便于检查功能；真实业务还需要覆盖口音、远场、背景人声、数字和专有名词。中文常用 CER（字错误率），英文常用 WER（词错误率），两者都需要人工核对过的参考文本。
+
+| 已有测量 | 结果 | 条件 |
+| --- | --- | --- |
+| Android Whisper 本地 PCM 请求 | p50 / p95：1807.033 / 1827.525 ms | TECNO KM9 / API35；固定合成英文，5 次预热、30 次测量；包含校验、VAD、原生解码器构造/解码/释放 |
+
+这项测量属于指定安装版本和固定 PCM 输入，不代表任意文件、现场录音或新版后端的相同表现。
+
+### 2026-11-09：同一公开英文输入的双端观察
+
+现已完成公开自然英文短句的文件识别，并对同一组三段输入增加固定种子、目标 20 dB 信噪比的合成噪声。噪声输入与参考文本在运行前固定，两端收到相同 PCM 字节；Android 使用既有 Sherpa 生产源码，iPhone 使用 Apple Speech 文件路径。
+
+| 20 dB 合成噪声试验 | 执行范围 | WER | CER |
+| --- | --- | --- | --- |
+| Android API 36 ARM64 模拟器 | 3 段音频，按既定上限分为 4 次请求，完成并关闭 | 14/59 = 23.73% | 28/268 = 10.45% |
+| iPhone / Apple Speech | 相同 3 段音频，完成、排空并关闭 | 4/59 = 6.78% | 13/268 = 4.85% |
+
+评分沿用既有 CER/WER 工具，使用 NFC、大小写折叠和 Unicode 空白规范化，保留标点。这是小型英文素材的描述性结果；合成噪声不代表真实环境噪声，不据此给后端排名或认定生产准确率。40 项夹具测试和 31 项评分工具测试通过。
+
+Android 测试探针已通过默认语言回归和非法语言参数拒绝检查。后续 Apple 显式 zh-CN 已在真机完成三段 FLEURS 文件识别；两端同波形结果及限制见下节，不能继续记为仅构建/未实测。当前共享 Android Demo 的通用文件入口、长音频适配范围仍按上文说明。
+
+**TODO：补充中文、更多说话人和真实环境噪声的独立评价，以及实时率（处理时间÷音频时长）、首轮/预热后耗时和完整资源预算。** [交付与验收状态](交付与验收状态)汇总了新的真机进程观察及其边界。
+
+### 2026-11-10：中文、真实远场及持续观测
+
+固定公开 FLEURS 中文三片的两端解码 PCM 逐字节相同；Apple CER **16/92**，Android Sherpa/Whisper tiny **44/92**。后端与分段策略不同，不能唯一归因模型。no-VAD 为53/92；base虽43/92但首片退步，按事前规则拒绝，生产模型与评分未改。
+
+固定1906第二slice仅恢复152ms前缀后局部输出改变；没有独立crop reference，不据此宣称CER改善。AMI单一英文会议远场三片的六个端/片段组合跨不同run均已有真实观测：Android1/3 recognized、两次no-speech；Apple2/3 recognized、一次平台1110。原失败批次保留，不能拼成同批全成功，也不泛化为全部噪声质量。
+
+持续测量分别完成Sherpa20轮/40次/600.503s（含506.508s paced idle），Apple FILE ASR20轮/40次/626.211590s（含593.928s paced idle）。采样进程RSS最大值分别457,220,096B与113,082,368B；Apple仅调用期间采样，不含系统Speech服务内存。它们不证明连续解码、true peak、GPU、能耗或生产预算。
+
+**W3仍open。用户已选择继续改进，没有按当前质量限制关闭验收。** 后续由主代理提出有证据支持的单一改进方案及资源测量建议，不要求用户先制定技术阈值；不盲目扫模型或重跑同等实验。完整记录见[W3验收与后续改进](W3语音验收与后续改进)及[W3 issue](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/issues/15)。
+
+## 进一步阅读
+
+- [Apple Speech 后端](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/tree/feat/sdk-foundation/apple/Sources/ODAIKitAppleSpeech)
+- [Android sherpa-onnx 后端](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/tree/feat/sdk-foundation/android/backend-sherpa-asr)
+- [Android 固定输入测量条件](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/blob/feat/sdk-foundation/docs/validation/android-asr-resources-20261107.md)
+- [受控噪声文件验收与评分条件](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/blob/feat/sdk-foundation/docs/validation/w3-controlled-noise-accepted-20261109.md)
+- [返回项目介绍](项目介绍与能力说明-2026-10)

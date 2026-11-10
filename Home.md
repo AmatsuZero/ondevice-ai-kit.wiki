@@ -9,3 +9,12 @@
 - [GitLab Wiki 镜像](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/wikis/Home)
 
 当前基础阶段 10/12；最终发布状态 `open/not-ready`。后续更新先修改仓库中的介绍材料或月报正文，再同步两端 Wiki。
+
+## 2026-11-10 W3语音验收与后续改进
+
+- [W3结果与改进跟踪](W3语音验收与后续改进)
+- [音频文件转写 ASR](音频文件转写-ASR)
+- [麦克风语音识别](麦克风语音识别)
+- [交付与验收状态](交付与验收状态)
+
+固定实验与持续观测已记录；W3仍open。用户选择继续质量与资源改进，未接受现有限制作为关闭依据。[W3 issue](https://github.com/AmatsuZero/ondevice-ai-kit/issues/15)。
