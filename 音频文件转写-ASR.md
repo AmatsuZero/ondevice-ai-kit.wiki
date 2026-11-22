@@ -16,7 +16,9 @@ Android 有系统 on-device `SpeechRecognizer` 和独立的 sherpa-onnx / Whispe
 
 Whisper 模型文件在本地校验后加载，Silero VAD 用来判断输入中是否包含语音。两者都由明确的模型资源提供，不在识别过程中隐式下载。
 
-## Demo 界面
+## 历史文件 ASR 界面（2026-10-20）
+
+下图保留文件转写的历史运行/取消证据。当前共享 Demo 入口和截图见[新版图集](当前Demo界面与使用-2026-11)；麦克风 ASR 图不替代文件转写验收。
 
 ![iOS 文件 ASR 运行与取消](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/wikis/uploads/8284ac1da7b892819a3417b12aaa5c87/ios-asr-cancel-demo-20261020.png)
 
