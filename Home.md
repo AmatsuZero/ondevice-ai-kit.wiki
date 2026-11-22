@@ -1,6 +1,6 @@
 # OnDevice AI Kit 项目 Wiki
 
-**2026-11-22 更新：**[当前双端 CMP Demo 截图与使用](当前Demo界面与使用-2026-11)，含 Android 文件超分默认开关的本地修复、模型导入与真实导出，及 iOS 设备条件。
+**2026-11-22 更新：**[当前双端 CMP Demo 截图与使用](当前Demo界面与使用-2026-11)，含 Android 文件超分默认接入修复、模型导入与真实导出，及 iOS 设备条件。
 
 本 Wiki 持续记录 iOS / Android 端侧 AI SDK 的项目背景、设计、Demo 和进展。
 
