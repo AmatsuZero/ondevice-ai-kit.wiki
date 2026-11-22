@@ -16,13 +16,21 @@ Android 有系统 on-device `SpeechRecognizer` 和独立的 sherpa-onnx / Whispe
 
 Whisper 模型文件在本地校验后加载，Silero VAD 用来判断输入中是否包含语音。两者都由明确的模型资源提供，不在识别过程中隐式下载。
 
-## 历史文件 ASR 界面（2026-10-20）
+## 当前文件转写界面（2026-11-22）
 
-下图保留文件转写的历史运行/取消证据。当前共享 Demo 入口和截图见[新版图集](当前Demo界面与使用-2026-11)；麦克风 ASR 图不替代文件转写验收。
+进入 **探索 → 语音 → 语音识别**。iOS 在同一页提供文件和麦克风两种输入；选择音频文件不需要打开麦克风。
 
-![iOS 文件 ASR 运行与取消](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/wikis/uploads/8284ac1da7b892819a3417b12aaa5c87/ios-asr-cancel-demo-20261020.png)
+![当前 iOS 文件 ASR：语言、后端、选择文件与空输入禁用](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/assets/demo-20261122-supplement/ios-file-asr-controls-20261122.png)
 
-iOS 真机，2026-10-20。截图展示选中文件后的运行状态、后端信息和取消入口。图中关于麦克风不支持的文字是当时文件版 Demo 的提示，现场录音详见[麦克风语音识别](麦克风语音识别)。
+iOS 27.2.1 模拟器的真实界面：文件未选择，所以“识别音频文件”禁用；后端当前显示 `permissionDenied`，没有转写结果。页面顶部的麦克风描述不改变下方文件输入的用途。
+
+![当前 iOS 音频系统选择器，仅显示专用合成夹具](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/assets/demo-20261122-supplement/ios-file-asr-picker-20261122.png)
+
+系统选择器已实际打开并取消返回；图中仅为专用模拟器的合成夹具目录，音频 `tone` 可选，非音频文件置灰。本轮没有开始识别、录音或申请下载语言资源，不将这两张界面图当作识别成功或准确率证据。
+
+Android 当前默认 Demo 仍未提供通用文件转写入口，不能用麦克风 ASR 图冒充文件转写图。
+
+历史真机运行/取消证据保留为[2026-10-20 截图](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/wikis/uploads/8284ac1da7b892819a3417b12aaa5c87/ios-asr-cancel-demo-20261020.png)，当前界面以上图为准。
 
 ## 转写效果与耗时
 
