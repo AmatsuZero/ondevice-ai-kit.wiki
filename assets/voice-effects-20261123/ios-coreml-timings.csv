@@ -1,0 +1,33 @@
+sequence,phase,round,voice,requested_backend,executed_encoder,executed_converter,wall_time_s,input_duration_s,output_frames,output_rate_hz,thermal_state_at_end
+1,warmup,0,A,ORT CPU,CPU,CPU,4.193771,9.72,214272,22050,nominal
+2,warmup,0,A,Core ML EP,Core ML + CPU,Core ML + CPU,4.804729,9.72,214272,22050,nominal
+3,measured,1,A,ORT CPU,CPU,CPU,4.625561,9.72,214272,22050,nominal
+4,measured,1,A,Core ML EP,Core ML + CPU,Core ML + CPU,5.052165,9.72,214272,22050,nominal
+5,measured,1,B,Core ML EP,Core ML + CPU,Core ML + CPU,5.216843,9.72,214272,22050,nominal
+6,measured,1,B,ORT CPU,CPU,CPU,5.016475,9.72,214272,22050,nominal
+7,measured,1,C,ORT CPU,CPU,CPU,5.046277,9.72,214272,22050,nominal
+8,measured,1,C,Core ML EP,Core ML + CPU,Core ML + CPU,5.486088,9.72,214272,22050,nominal
+9,measured,2,B,Core ML EP,Core ML + CPU,Core ML + CPU,5.485130,9.72,214272,22050,nominal
+10,measured,2,B,ORT CPU,CPU,CPU,5.156235,9.72,214272,22050,nominal
+11,measured,2,C,ORT CPU,CPU,CPU,5.248642,9.72,214272,22050,nominal
+12,measured,2,C,Core ML EP,Core ML + CPU,Core ML + CPU,5.575964,9.72,214272,22050,nominal
+13,measured,2,A,Core ML EP,Core ML + CPU,Core ML + CPU,5.611202,9.72,214272,22050,nominal
+14,measured,2,A,ORT CPU,CPU,CPU,5.295942,9.72,214272,22050,nominal
+15,measured,3,C,ORT CPU,CPU,CPU,5.285142,9.72,214272,22050,nominal
+16,measured,3,C,Core ML EP,Core ML + CPU,Core ML + CPU,5.651949,9.72,214272,22050,nominal
+17,measured,3,A,Core ML EP,Core ML + CPU,Core ML + CPU,5.687283,9.72,214272,22050,nominal
+18,measured,3,A,ORT CPU,CPU,CPU,5.368431,9.72,214272,22050,nominal
+19,measured,3,B,ORT CPU,CPU,CPU,5.373161,9.72,214272,22050,fair
+20,measured,3,B,Core ML EP,Core ML + CPU,Core ML + CPU,5.732127,9.72,214272,22050,fair
+21,measured,4,A,Core ML EP,Core ML + CPU,Core ML + CPU,5.784472,9.72,214272,22050,fair
+22,measured,4,A,ORT CPU,CPU,CPU,5.460529,9.72,214272,22050,fair
+23,measured,4,B,ORT CPU,CPU,CPU,5.442891,9.72,214272,22050,fair
+24,measured,4,B,Core ML EP,Core ML + CPU,Core ML + CPU,5.812702,9.72,214272,22050,fair
+25,measured,4,C,Core ML EP,Core ML + CPU,Core ML + CPU,5.847283,9.72,214272,22050,fair
+26,measured,4,C,ORT CPU,CPU,CPU,5.541068,9.72,214272,22050,fair
+27,measured,5,B,ORT CPU,CPU,CPU,5.511515,9.72,214272,22050,fair
+28,measured,5,B,Core ML EP,Core ML + CPU,Core ML + CPU,5.889398,9.72,214272,22050,fair
+29,measured,5,C,Core ML EP,Core ML + CPU,Core ML + CPU,6.166000,9.72,214272,22050,fair
+30,measured,5,C,ORT CPU,CPU,CPU,7.853981,9.72,214272,22050,fair
+31,measured,5,A,ORT CPU,CPU,CPU,7.055450,9.72,214272,22050,fair
+32,measured,5,A,Core ML EP,Core ML + CPU,Core ML + CPU,7.511922,9.72,214272,22050,fair
