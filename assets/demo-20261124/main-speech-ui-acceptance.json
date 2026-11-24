@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-24",
+  "scope": "Current main working-copy unified Demo iOS speech UI lifecycle acceptance",
+  "baseCommit": "2224599f9f39c7c71929b2e6443861401f6681fb",
+  "sourceState": "local working-copy changes, uncommitted",
+  "device": {
+    "model": "iPhone 16 Pro Max",
+    "osVersion": "27.2.1"
+  },
+  "bundleIdentifier": "io.ondeviceai.main.nov24",
+  "tests": [
+    {
+      "test": "testExploreModelsRecordsAndFrozenPreview",
+      "result": "passed"
+    },
+    {
+      "test": "testTtsInputOpensKeyboard",
+      "result": "passed"
+    },
+    {
+      "test": "testLocaleInputOpensKeyboard",
+      "result": "passed"
+    },
+    {
+      "test": "testFilePickerCancellationReturnsWithoutSelectingInput",
+      "result": "passed"
+    },
+    {
+      "test": "testSpeechEntryTtsCompletesCancelsAndReenters",
+      "result": "passed",
+      "durationSeconds": 43.197
+    },
+    {
+      "test": "testFileRecognitionImportCancellationReentryAndBackground",
+      "result": "passed",
+      "durationSeconds": 43.07
+    }
+  ],
+  "finalFileAsrResult": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "fixture": {
+    "type": "historical synthetic CAF",
+    "bytes": 1583093,
+    "sha256": "1f001801f3bcc12be1c22c038827f7fa436b73a3c462467c82f6541ef4304d10"
+  },
+  "currentUiTestSourceSHA256": "7d0a8ef6ee999f535f420fa62a8e7526140be82ea2d8d0470b5ac0368603a32c",
+  "finalUiTestBinarySHA256": "a7025d3458f6b8fab2e44e82bf5bb72d32ed683ee313b2b5eef8f3b1601ec8e9",
+  "microphoneCaptured": false,
+  "ordinaryNonSharingBuildRestored": true,
+  "fixturePreservedAfterRestore": true,
+  "durationBoundary": "UI test wall-clock including interaction and waits",
+  "unmeasured": [
+    "transcript accuracy",
+    "natural audio quality",
+    "per-operation ASR latency",
+    "RSS",
+    "energy",
+    "minimum supported iOS"
+  ],
+  "remaining": [
+    "Android general file import and long-audio segmentation",
+    "target physical-device quality and resource acceptance",
+    "production distribution and release acceptance"
+  ],
+  "earlierFailures": "Original failed runs retained locally"
+}
