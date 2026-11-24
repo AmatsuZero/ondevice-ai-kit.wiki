@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-24",
+  "scope": "main unified Android Demo TTS UI lifecycle on emulator",
+  "status": "passed-ui-lifecycle",
+  "sourceBaseCommit": "2224599f9f39c7c71929b2e6443861401f6681fb",
+  "sourceIncludesLocalChanges": true,
+  "sourceFile": "demo/androidApp/src/androidTest/kotlin/io/ondeviceai/demo/SpeechDemoInstrumentation.kt",
+  "sourceSha256": "b04e163fe6216fa0c5dd5562c75d5a0d750b65386d534a99ef5e0c1bcc7bbfef",
+  "apkSha256": {
+    "io.ondeviceai.demo": "ad436d431db8c922fb042580e27b3f8685d26a556ea651ddc6d403df9747b345",
+    "io.ondeviceai.demo.test": "b327aa418f073208f4b447c24f2b517de863ef547ff520a92d06bf0fe8f32fa0"
+  },
+  "device": {
+    "serial": "emulator-5582",
+    "avd": "Medium_Phone",
+    "api": 37,
+    "abi": "arm64-v8a",
+    "bootId": "2d694357-07bc-4f05-8583-2ab9a98c6644"
+  },
+  "mode": "default TTS only",
+  "results": {
+    "asr": "unverified-requires-live-speech",
+    "backgroundCancellationAndNoRestart": "passed",
+    "status": "passed",
+    "ttsCancellation": "passed",
+    "ttsCompletion": "passed",
+    "ttsReentry": "passed"
+  },
+  "instrumentationCode": -1,
+  "hostExitCode": 0,
+  "elapsedSeconds": 23.559,
+  "assertions": [
+    "Short synthetic text reaches TTS result",
+    "Long synthetic request reaches RUNNING then cancellation",
+    "Second request reaches RUNNING then cancellation",
+    "Third request reaches RUNNING before Activity stops, returns to cancelled UI and stays cancelled for 1000 ms"
+  ],
+  "observationWindowMs": 1000,
+  "measurementBoundaries": [
+    "RUNNING is UI admission state",
+    "Platform onStart callback and physical audio not measured",
+    "Foreground no-restart observation covers 1000 ms only",
+    "No microphone ASR, language model download or physical Android batch executed",
+    "UI elapsed time is not synthesis latency, resource budget or audio quality"
+  ],
+  "restoration": {
+    "serial": "emulator-5582",
+    "avd": "Medium_Phone",
+    "bootId": "2d694357-07bc-4f05-8583-2ab9a98c6644",
+    "finishedAt": 1795510088.554365,
+    "packages": {
+      "io.ondeviceai.demo": {
+        "sha256": "217c9c4a40438ce1e3d475dc59b9e8ac077be423e29a203e08f8b727e89abd04",
+        "matchesOriginal": true,
+        "installOutput": "Performing Streamed Install\nSuccess"
+      },
+      "io.ondeviceai.demo.test": {
+        "sha256": "94c32e25508cb44ad82376b71366abb0e30bddafcd89413b834d3f445c4f8bab",
+        "matchesOriginal": true,
+        "installOutput": "Performing Streamed Install\nSuccess"
+      }
+    },
+    "runnerMatches": true,
+    "runner": "instrumentation:io.ondeviceai.demo.test/io.ondeviceai.demo.VideoSrInstrumentation (target=io.ondeviceai.demo)",
+    "normalAppStarted": true
+  },
+  "protectedFiles": {
+    "checkedFiles": 45,
+    "allMatched": true,
+    "changed": []
+  },
+  "priorRuns": {
+    "initial": "failed-entry-or-control-timeout",
+    "v2": "passed output, partial review",
+    "v3": "failed background cancelled control",
+    "v4": "failed cancelled control after coordinate scrolling",
+    "v5": "passed UI lifecycle"
+  },
+  "independentReview": {
+    "verdict": "PASS",
+    "scope": "default TTS UI lifecycle on Android emulator",
+    "reportFile": "native-review-v5.md",
+    "reportSha256": "7aa0d4a63db6d723c0c37dfad6b10409c2adc0295dcd5de131a9bb70e1bfeed7"
+  },
+  "sourceCommitted": false,
+  "remoteCiRun": false,
+  "regressionTests": {
+    "freshGenerator": {
+      "tests": 19,
+      "elapsedSeconds": 4.186,
+      "status": "passed"
+    },
+    "earlierSameTaskAndroidUnitTests": [
+      {
+        "directory": "demo/androidApp/build/test-results/testDebugUnitTest",
+        "tests": 67,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "directory": "android/backend-system-tts/build/test-results/testDebugUnitTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  }
+}
