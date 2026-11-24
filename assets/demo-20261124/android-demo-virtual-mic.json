@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-24",
+  "mainBase": "2224599",
+  "sourceStatus": "local uncommitted working copy",
+  "apkSha256": "a2a75ce596c261845435fb7f25e20634b0b77e2da891488388fc3ef48e49aaed",
+  "platform": "Android API 37 arm64-v8a emulator",
+  "backend": "sherpa.onnx.whisper",
+  "userPath": "Explore > speech recognition > start microphone ASR",
+  "virtualInput": "16 kHz mono signed PCM16 through authenticated emulator injectAudio. No physical microphone.",
+  "permissionGrantedThroughSystemPrompt": true,
+  "inputPhrase": "Please bring a blue umbrella.",
+  "inputPcmSha256": "617c70f38e837d0db112ea8bc18dfdaf750b47b46ab231cc54ac51e5dfca5c94",
+  "inputPcmFrames": 25790,
+  "transcript": "Please bring a blue umbrella.",
+  "exactMatch": true,
+  "injectAudioStatus": "OK",
+  "cancelAndReentry": true,
+  "observedSecondsFromReentryTapToUi": 4.652,
+  "recordingStartAndStop": [
+    "11-24 18:52:38:122 rec start riid:63 uid:10230 session:97 src:VOICE_RECOGNITION not silenced pack:io.ondeviceai.demo",
+    "11-24 18:52:41:075 rec stop riid:63 uid:10230 session:97 src:VOICE_RECOGNITION not silenced pack:io.ondeviceai.demo"
+  ],
+  "background": {
+    "source": "same APK, separate cold launch with audio disabled",
+    "activityStopped": true,
+    "recorderStoppedBeforeReturn": true,
+    "statesAfterReturn": [
+      "CANCELLED",
+      "CANCELLED"
+    ],
+    "extraRecorderStarts": 0,
+    "samePid": true
+  },
+  "permissionRestoredToBaseline": true,
+  "testAvdClosed": true,
+  "priorAttempts": [
+    {
+      "method": "WAV driver only",
+      "terminal": "INVALID_INPUT NO_SPEECH"
+    },
+    {
+      "method": "real-time injection before recorder confirmation",
+      "rpc": "OK",
+      "terminal": "INVALID_INPUT NO_SPEECH"
+    },
+    {
+      "method": "blocking injection after recorder starts, two seconds trailing silence",
+      "rpc": "DEADLINE_EXCEEDED",
+      "terminal": "ASR completed",
+      "transcript": "The morning train arrives at 7."
+    },
+    {
+      "method": "brief HOME with no activity stop assertion",
+      "terminal": "INVALID_INPUT NO_SPEECH"
+    }
+  ],
+  "scope": "fixed synthetic English input; target hardware microphone, acoustic quality, resources and release are separate"
+}
