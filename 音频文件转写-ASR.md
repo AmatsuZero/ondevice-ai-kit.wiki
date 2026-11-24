@@ -1,5 +1,13 @@
 # 音频文件转写 ASR
 
+## 11 月 24 日 · iPhone 上的文件识别入口
+
+在「主干 Demo」的「探索 → 语音识别」中，先把语言设为与录音一致，再点「选择音频文件」。页面提示“转写文件时无需打开麦克风”。尚未选择音频时，「识别音频文件」按钮禁用。
+
+![iPhone 文件 ASR 页面，显示语言、后端权限、文件选择和禁用的识别按钮](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/assets/demo-20261124/ios-main-file-asr.png)
+
+真机 UI 测试打开了主干工作副本构建的独立包 `io.ondeviceai.main.nov24`，核对了上述提示、选文件控件和按钮状态。截图中的 Apple Speech 后端显示 `permissionDenied`。本次未选择音频或执行转写。Android 统一 Demo 的语音识别入口目前接受麦克风输入。
+
 文件转写适合把已经录好的语音转成文字：用户先从文件中选择录音，再等待识别结果。与现场录音相比，它的输入可以反复使用，便于校对文字，也适合做不同模型的效果比较。
 
 ## iOS：系统文件输入与本机识别
