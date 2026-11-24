@@ -4,7 +4,9 @@
 
 基于主干 `2224599` 的本地 Demo 候选启用 Sherpa Whisper 后，在 API 37 arm64 独立模拟器从系统文件选择器导入 WAV 和 AAC/M4A，录音权限始终未授予。两个 17 秒文件均完成转写，三个参考短语按序出现。选片取消保留原文件，活动取消、取消后重入、退后台取消和回前台保持取消态均通过，17 秒静音返回 `NO_SPEECH`。
 
-Whisper 在末尾多输出半句，单段转写同样复现。340 秒 WAV 用于取消检查，尚未测完整转写的准确率与资源。此结果来自可选 Sherpa 单独构建。与 OpenVoice 的组合包仍需解决 ONNX Runtime 版本冲突，Android 有声麦克风、目标设备质量、资源预算与发布仍待验收。
+上述短文件和取消用例使用 Sherpa 单独构建。随后在同时启用 Sherpa 与 OpenVoice 的新版 Demo 中，同一进程依次完成了 WAV 转写、音色 A 转换和 AAC/M4A 转写。两个后端共享 ONNX Runtime 1.28.2；关闭 Sherpa 后，默认 APK 与修复前逐字节一致。
+
+340 秒输入由同一份 17 秒英语音频重复 20 次构成。全长转写用时 10.643 秒（点击至界面完成），20 轮都有输出。以 360 个参考词计，统一大小写、标点及 seven/7 后有 6 个替换、2 个删除、12 个插入，词错误率 5.56%。短句切片也会多输出半句。这个分数只描述该合成文件。 [下载组合包、长文件原文与内存采样](assets/demo-20261124/android-speech-combined-and-long-file.json)
 
 ![Android 新版 Demo 选择 AAC/M4A 后的 Sherpa 转写结果，保留重复半句](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/assets/demo-20261124/android-demo-file-m4a.png)
 

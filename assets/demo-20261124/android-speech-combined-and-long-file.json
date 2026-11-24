@@ -1,0 +1,286 @@
+{
+  "date": "2026-11-24",
+  "platform": "Android API 37 arm64-v8a emulator",
+  "sourceBase": "2224599",
+  "sourceIntegration": "local uncommitted main working copy",
+  "combinedDebugApkSha256": "a2a75ce596c261845435fb7f25e20634b0b77e2da891488388fc3ef48e49aaed",
+  "defaultDebugApkSha256": "1f70d6ffe563de625ffc47d5db88a66ab1cc36e5268203d0ade1403c49eda961",
+  "defaultApkMatchesPreChange": true,
+  "defaultDemoTests": {
+    "tests": 67,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sharedOrt": "1.28.2",
+  "defaultOrt": "1.23.2",
+  "abisStaticallyChecked": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "sameProcessSequence": [
+    {
+      "backend": "ASR 完成 · sherpa.onnx.whisper",
+      "transcript": "The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. Meet me at the library",
+      "observedLatencySeconds": 6.87
+    },
+    {
+      "phase": "音色 A转换完成",
+      "voiceFormat": "22050 Hz · 214272 帧 · 9.717551020408163 秒",
+      "sha256": "1af513f3ec4a5c7eb1fbeba6e247a77bf38317f7297131d01dcc325679da31d0",
+      "matchesSharedRuntimeTrial": true
+    },
+    {
+      "backend": "ASR 完成 · sherpa.onnx.whisper",
+      "transcript": "The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. Meet me at the library",
+      "observedLatencySeconds": 6.356
+    }
+  ],
+  "voicePcmComparison": {
+    "frames": 214272,
+    "maxAbsLsb": 1,
+    "rmsLsb": 0.03852395335474869,
+    "matches": 213954,
+    "differ": 318,
+    "moreThanOneLsb": 0,
+    "snrDb": 84.0941880336025
+  },
+  "longFile": {
+    "fixture": "20 byte-identical repetitions of the 17-second fixed English PCM",
+    "durationSeconds": 340,
+    "inputSha256": "8975eb8af592b323bf0467c1ea481fdbb98528f838772ad5a025cf34cdfadeba",
+    "expectedPhraseClips": 60,
+    "uiElapsedSeconds": 10.643,
+    "timeBoundary": "host monotonic from tap invocation to observing completed UI; includes UI interaction and polling",
+    "backend": "ASR 完成 · sherpa.onnx.whisper",
+    "permissionGranted": false,
+    "sameProcess": true,
+    "transcript": "The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library. after launch. The morning train arrives at 7. Please bring a f***. meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at Sep. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning Train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. Meet me at the library after The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library. after launch. The morning train arrives at 7. Please bring a f***. meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at Sep. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning Train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. Meet me at the library after",
+    "evaluation": {
+      "referencePerCycle": "The morning train arrives at seven. Please bring a blue umbrella. Meet me at the library after lunch.",
+      "cycles": 20,
+      "referenceWords": 360,
+      "normalizedPhraseOccurrences": [
+        18,
+        18,
+        18
+      ],
+      "normalizedWer": {
+        "referenceUnits": 360,
+        "hypothesisUnits": 370,
+        "substitutions": 6,
+        "deletions": 2,
+        "insertions": 12,
+        "errors": 20,
+        "rate": 0.05555555555555555,
+        "defined": true
+      },
+      "literalCasefoldWhitespaceWer": {
+        "referenceUnits": 360,
+        "hypothesisUnits": 370,
+        "substitutions": 26,
+        "deletions": 2,
+        "insertions": 12,
+        "errors": 40,
+        "rate": 0.1111111111111111,
+        "defined": true
+      },
+      "normalizedPolicy": "ASCII letter and digit tokens, lowercase, 7 mapped to seven; the censored f*** token maps to f. Minimum word edit distance.",
+      "cycleCountByOpeningWords": 20,
+      "firstCycle": "The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch.",
+      "lastCycle": "The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. Meet me at the library after",
+      "boundariesInsidePhraseClips": [
+        {
+          "cycle": 2,
+          "phrase": 3,
+          "boundarySeconds": 30,
+          "clipStart": 29.0,
+          "clipEnd": 31.175
+        },
+        {
+          "cycle": 3,
+          "phrase": 2,
+          "boundarySeconds": 40,
+          "clipStart": 39.4,
+          "clipEnd": 41.012
+        },
+        {
+          "cycle": 5,
+          "phrase": 1,
+          "boundarySeconds": 70,
+          "clipStart": 68.5,
+          "clipEnd": 70.416
+        },
+        {
+          "cycle": 8,
+          "phrase": 1,
+          "boundarySeconds": 120,
+          "clipStart": 119.5,
+          "clipEnd": 121.416
+        },
+        {
+          "cycle": 9,
+          "phrase": 3,
+          "boundarySeconds": 150,
+          "clipStart": 148.0,
+          "clipEnd": 150.175
+        },
+        {
+          "cycle": 10,
+          "phrase": 2,
+          "boundarySeconds": 160,
+          "clipStart": 158.4,
+          "clipEnd": 160.012
+        },
+        {
+          "cycle": 12,
+          "phrase": 3,
+          "boundarySeconds": 200,
+          "clipStart": 199.0,
+          "clipEnd": 201.175
+        },
+        {
+          "cycle": 13,
+          "phrase": 2,
+          "boundarySeconds": 210,
+          "clipStart": 209.4,
+          "clipEnd": 211.012
+        },
+        {
+          "cycle": 15,
+          "phrase": 1,
+          "boundarySeconds": 240,
+          "clipStart": 238.5,
+          "clipEnd": 240.416
+        },
+        {
+          "cycle": 18,
+          "phrase": 1,
+          "boundarySeconds": 290,
+          "clipStart": 289.5,
+          "clipEnd": 291.416
+        },
+        {
+          "cycle": 19,
+          "phrase": 3,
+          "boundarySeconds": 320,
+          "clipStart": 318.0,
+          "clipEnd": 320.175
+        },
+        {
+          "cycle": 20,
+          "phrase": 2,
+          "boundarySeconds": 330,
+          "clipStart": 328.4,
+          "clipEnd": 330.012
+        }
+      ],
+      "boundaryDefinition": "10-second chunk cut falls inside the source phrase clip duration; the clip may contain silence. No word-level timestamps."
+    },
+    "memoryBoundary": "process VmRSS and lifetime VmHWM, in KiB; samples cover baseline to observed terminal; single emulator run",
+    "samples": [
+      {
+        "seconds": 0.03,
+        "VmRSSKiB": 228032,
+        "VmHWMKiB": 237616
+      },
+      {
+        "seconds": 0.574,
+        "VmRSSKiB": 388992,
+        "VmHWMKiB": 463488
+      },
+      {
+        "seconds": 1.111,
+        "VmRSSKiB": 528128,
+        "VmHWMKiB": 534224
+      },
+      {
+        "seconds": 1.646,
+        "VmRSSKiB": 539328,
+        "VmHWMKiB": 544848
+      },
+      {
+        "seconds": 2.181,
+        "VmRSSKiB": 549968,
+        "VmHWMKiB": 561616
+      },
+      {
+        "seconds": 2.713,
+        "VmRSSKiB": 553120,
+        "VmHWMKiB": 565536
+      },
+      {
+        "seconds": 3.253,
+        "VmRSSKiB": 556384,
+        "VmHWMKiB": 566400
+      },
+      {
+        "seconds": 3.803,
+        "VmRSSKiB": 560432,
+        "VmHWMKiB": 566400
+      },
+      {
+        "seconds": 4.345,
+        "VmRSSKiB": 561792,
+        "VmHWMKiB": 568992
+      },
+      {
+        "seconds": 4.886,
+        "VmRSSKiB": 562720,
+        "VmHWMKiB": 568992
+      },
+      {
+        "seconds": 5.427,
+        "VmRSSKiB": 576000,
+        "VmHWMKiB": 579440
+      },
+      {
+        "seconds": 5.963,
+        "VmRSSKiB": 573488,
+        "VmHWMKiB": 584048
+      },
+      {
+        "seconds": 6.507,
+        "VmRSSKiB": 578304,
+        "VmHWMKiB": 584048
+      },
+      {
+        "seconds": 7.051,
+        "VmRSSKiB": 583520,
+        "VmHWMKiB": 590480
+      },
+      {
+        "seconds": 7.589,
+        "VmRSSKiB": 584800,
+        "VmHWMKiB": 593280
+      },
+      {
+        "seconds": 8.152,
+        "VmRSSKiB": 573696,
+        "VmHWMKiB": 595568
+      },
+      {
+        "seconds": 8.742,
+        "VmRSSKiB": 576528,
+        "VmHWMKiB": 595568
+      },
+      {
+        "seconds": 9.297,
+        "VmRSSKiB": 289200,
+        "VmHWMKiB": 595568
+      },
+      {
+        "seconds": 9.837,
+        "VmRSSKiB": 289200,
+        "VmHWMKiB": 595568
+      },
+      {
+        "seconds": 10.391,
+        "VmRSSKiB": 289456,
+        "VmHWMKiB": 595568
+      }
+    ]
+  }
+}
