@@ -1,6 +1,6 @@
 # OnDevice AI Kit 项目 Wiki
 
-**2026-11-24** · 新版主干 Demo 在 iPhone 上完成 TTS 与文件 ASR 生命周期复验，6 项用例通过。Android 新版 Demo 的四项 TTS 交互通过，固定语料完成 65/65 条。目标真机质量、资源与发布仍待验收。[新版 Demo](当前Demo界面与使用-2026-11) · [文件 ASR](音频文件转写-ASR) · [W3 验收](W3语音验收与后续改进)
+**2026-11-24** · 新版主干 Demo 在 iPhone 上完成 TTS 与文件 ASR 生命周期复验，6 项用例通过。Android 新版 Demo 的四项 TTS 交互和可选 Sherpa 文件转写交互均通过模拟器验收，Qwen 固定语料完成 65/65 条。目标真机质量、资源与发布仍待验收。[新版 Demo](当前Demo界面与使用-2026-11) · [文件 ASR](音频文件转写-ASR) · [W3 验收](W3语音验收与后续改进)
 
 2026-11-23 · [离线变声](离线变声)新增 iOS Core ML 试听和同机 CPU 耗时对照，附 Android 真机数据、双端截图与三种音色录音。
 
@@ -28,7 +28,7 @@
 | 能力 | 已完成 | 待完成 |
 | --- | --- | --- |
 | TTS | 新版 iOS Demo 生命周期；新版 Android 模拟器的完成、活动取消、重入和回前台 1 秒取消态观察 | 目标设备音频、音质与资源测量 |
-| 文件 ASR | 新版 iOS Demo 的固定文件导入、识别、取消、重入和后台恢复；Android 模拟器固定语料 65/65 | Android Demo 通用文件入口、长音频适配；产品质量和资源预算 |
+| 文件 ASR | 新版 iOS Demo 的固定文件导入、识别、取消、重入和后台恢复；Android 可选 Sherpa 在模拟器通过 WAV、AAC/M4A 与取消流程，另有 Qwen 固定语料 65/65 | 完整长文件和跨段质量、目标设备质量与资源预算 |
 | 麦克风 ASR | Android 新版 Demo 入口可用，静音输入返回 NO_SPEECH | 有声输入的交互验收 |
 
 W3 按上述分项继续推进，目标真机质量、资源和发布条件仍开放。[W3 issue](https://github.com/AmatsuZero/ondevice-ai-kit/issues/15)

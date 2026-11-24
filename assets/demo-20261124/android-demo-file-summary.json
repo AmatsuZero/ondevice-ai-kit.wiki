@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-24",
+  "sourceBase": "2224599f9f39c7c71929b2e6443861401f6681fb",
+  "candidateUncommitted": true,
+  "application": "io.ondeviceai.demo",
+  "platform": "Android API 37 arm64-v8a isolated emulator",
+  "backend": "sherpa.onnx.whisper",
+  "enabledWith": "-PenableSherpaAsr=true",
+  "apkSha256": "203218063bbe1c2dd07b71be615b4d5efd1874564839072398e030566ee3b1fb",
+  "fileInteractionPassed": true,
+  "microphonePermissionGranted": false,
+  "tests": {
+    "optionalDemo": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "androidSpeech": {
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "sherpa": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "defaultDemo": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "sherpaLint": {
+    "errors": 0,
+    "warnings": 1
+  },
+  "fixturesSha256": {
+    "W3-File-Long.wav": "6d1ffa651a9b5a41e6e999d6cafc3fb84f56dfeebff3fbde97fda2ebaa5fc5e4",
+    "W3-File-Long.m4a": "a2a442ef5baebfe1b4c1420eeb62dd447c6aa2c55efb3a931d507cf6637fbe13",
+    "W3-File-Cancel.wav": "8975eb8af592b323bf0467c1ea481fdbb98528f838772ad5a025cf34cdfadeba",
+    "W3-File-Silence.wav": "17860999a32ecec5b005fcd5b52317fe62467d8e0b0e26205be41a5e1d63825d"
+  },
+  "results": {
+    "permissionBefore": "android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+    "wav": {
+      "backend": "ASR 完成 · sherpa.onnx.whisper",
+      "transcript": "The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. Meet me at the library",
+      "observedLatencySeconds": 3.958
+    },
+    "pickerCancelPreservesSelection": true,
+    "activeCancel": true,
+    "m4aAfterCancel": {
+      "backend": "ASR 完成 · sherpa.onnx.whisper",
+      "transcript": "The morning train arrives at 7. Please bring a blue umbrella. Meet me at the library after lunch. Meet me at the library",
+      "observedLatencySeconds": 6.353
+    },
+    "permissionAfter": "android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+    "backgroundLaunch": "Starting: Intent { flg=0x10020000 cmp=io.ondeviceai.demo/.MainActivity }\nWarning: Activity not started, its current task has been brought to the front\nStatus: ok\nLaunchState: HOT\nActivity: io.ondeviceai.demo/.MainActivity\nTotalTime: 49\nWaitTime: 51\nComplete\n",
+    "backgroundCancelAndNoRestart": true,
+    "silence": "INVALID_INPUT NO_SPEECH",
+    "status": "passed"
+  },
+  "isolatedTailComparison": {
+    "W3-Tail-Chunk.wav": {
+      "boundsSeconds": [
+        10,
+        17
+      ],
+      "sha256": "e15d4aa1492c840f44380b3c4c822ca6e26d6fc03c5f71102a6d0d64ea0ca264",
+      "backend": "ASR 完成 · sherpa.onnx.whisper",
+      "transcript": "Meet me at the library after lunch. Meet me at the library after"
+    },
+    "W3-Tail-Voice.wav": {
+      "boundsSeconds": [
+        11.8,
+        14.4
+      ],
+      "sha256": "0d1f2c026f119defdb89eeabff582848789c630d27421dca17b56d815384f7e5",
+      "backend": "ASR 完成 · sherpa.onnx.whisper",
+      "transcript": "Meet me at the library after lunch. Meet me at the library after"
+    }
+  },
+  "referenceTextExact": false,
+  "remaining": [
+    "partial repeated phrase in the model output",
+    "voiced microphone interaction",
+    "combined Sherpa/OpenVoice Android package",
+    "target device quality and resource budget",
+    "production release"
+  ]
+}

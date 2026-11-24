@@ -1,5 +1,15 @@
 # 音频文件转写 ASR
 
+## 11 月 24 日 · Android 新版 Demo 文件转写
+
+基于主干 `2224599` 的本地 Demo 候选启用 Sherpa Whisper 后，在 API 37 arm64 独立模拟器从系统文件选择器导入 WAV 和 AAC/M4A，录音权限始终未授予。两个 17 秒文件均完成转写，三个参考短语按序出现。选片取消保留原文件，活动取消、取消后重入、退后台取消和回前台保持取消态均通过，17 秒静音返回 `NO_SPEECH`。
+
+Whisper 在末尾多输出半句，单段转写同样复现。340 秒 WAV 用于取消检查，尚未测完整转写的准确率与资源。此结果来自可选 Sherpa 单独构建。与 OpenVoice 的组合包仍需解决 ONNX Runtime 版本冲突，Android 有声麦克风、目标设备质量、资源预算与发布仍待验收。
+
+![Android 新版 Demo 选择 AAC/M4A 后的 Sherpa 转写结果，保留重复半句](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/assets/demo-20261124/android-demo-file-m4a.png)
+
+[下载模拟器验收摘要](assets/demo-20261124/android-demo-file-summary.json)
+
 ## 11 月 24 日 · 主干语音生命周期真机验收
 
 主干新版统一 Demo 已在 iPhone 16 Pro Max（iOS 27.2.1）的独立包 `io.ondeviceai.main.nov24` 上完成语音功能复验。4 项导航/输入/选文件取消通过，TTS 完成、活动取消、取消后重入及后台恢复用例通过；文件 ASR 完成导入、取消保留输入、真实识别、活动取消、原文件重入及后台恢复用例。最终文件 ASR 实际执行 1 项，通过 1 项，失败与跳过均为 0，用时 43.070 秒。
@@ -14,7 +24,7 @@
 
 ![iPhone 文件 ASR 页面，显示语言、后端权限、文件选择和禁用的识别按钮](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/assets/demo-20261124/ios-main-file-asr.png)
 
-真机 UI 测试打开了主干工作副本构建的独立包 `io.ondeviceai.main.nov24`，核对了上述提示、选文件控件和按钮状态。截图中的 Apple Speech 后端显示 `permissionDenied`。11:09 的截图检查当时未选择音频或执行转写；14:39 的后续生命周期结果见本页顶部。Android 统一 Demo 的语音识别入口目前接受麦克风输入。
+真机 UI 测试打开了主干工作副本构建的独立包 `io.ondeviceai.main.nov24`，核对了上述提示、选文件控件和按钮状态。截图中的 Apple Speech 后端显示 `permissionDenied`。11:09 的截图检查当时未选择音频或执行转写；14:39 的后续生命周期结果见本页顶部。Android 可选 Sherpa 构建的文件输入见本页顶部。
 
 文件转写适合把已经录好的语音转成文字：用户先从文件中选择录音，再等待识别结果。与现场录音相比，它的输入可以反复使用，便于校对文字，也适合做不同模型的效果比较。
 
@@ -28,7 +38,7 @@ iOS 由宿主打开系统文件选择器，将选中的音频复制到可管理�
 
 Android 有系统 on-device `SpeechRecognizer` 和独立的 sherpa-onnx / Whisper tiny int8 后端。系统后端按麦克风请求接入。Whisper 后端另外提供本地 PCM 输入方法，可接受调用方提供的 **16 kHz、单声道浮点样本，单段最多 10 秒**。
 
-因此，在 Android App 中处理文件，需要宿主先解码、重采样并分段，再调用 PCM 方法。当前共享 Demo 没有与 iOS 对等的通用文件转写入口；MP3、M4A、长录音和自动分段不能仅凭 PCM API 就写成已支持。**TODO：补齐 Android 文件适配层、长音频分段与对应 Demo 交互。**
+Android 新版 Demo 候选启用 `-PenableSherpaAsr=true` 后，在 **探索 → 语音识别** 选择音频文件，设置语言并点「识别音频文件」。宿主流式解码为单声道 16 kHz PCM，按最多 10 秒的窗口转写。当前验证覆盖固定 WAV 和 AAC/M4A，以及长文件的取消；其他容器、跨段词完整性和长文件的完整转写待验。默认构建仍使用系统麦克风 ASR。
 
 Whisper 模型文件在本地校验后加载，Silero VAD 用来判断输入中是否包含语音。两者都由明确的模型资源提供，不在识别过程中隐式下载。
 
@@ -44,7 +54,7 @@ iOS 27.2.1 模拟器的真实界面：文件未选择，所以“识别音频文
 
 系统选择器已实际打开并取消返回；图中仅为专用模拟器的合成夹具目录，音频 `tone` 可选，非音频文件置灰。本轮没有开始识别、录音或申请下载语言资源，不将这两张界面图当作识别成功或准确率证据。
 
-Android 当前默认 Demo 仍未提供通用文件转写入口，不能用麦克风 ASR 图冒充文件转写图。
+Android 可选 Sherpa 文件入口的实测界面在本页顶部。
 
 历史真机运行/取消证据保留为[2026-10-20 截图](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/wikis/uploads/8284ac1da7b892819a3417b12aaa5c87/ios-asr-cancel-demo-20261020.png)，当前界面以上图为准。
 
