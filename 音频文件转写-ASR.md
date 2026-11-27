@@ -93,7 +93,7 @@ Android 测试探针已通过默认语言回归和非法语言参数拒绝检查
 
 持续测量分别完成Sherpa20轮/40次/600.503s（含506.508s paced idle），Apple FILE ASR20轮/40次/626.211590s（含593.928s paced idle）。采样进程RSS最大值分别457,220,096B与113,082,368B；Apple仅调用期间采样，不含系统Speech服务内存。它们不证明连续解码、true peak、GPU、能耗或生产预算。
 
-**W3仍open。用户已选择继续改进，没有按当前质量限制关闭验收。** 后续由主代理提出有证据支持的单一改进方案及资源测量建议，不要求用户先制定技术阈值；不盲目扫模型或重跑同等实验。完整记录见[W3验收与后续改进](W3语音验收与后续改进)及[W3 issue](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/issues/15)。
+**W3仍open。用户已选择继续改进，没有按当前质量限制关闭验收。** 后续由主代理提出有证据支持的单一改进方案及资源测量建议，不要求用户先制定技术阈值；不盲目扫模型或重跑同等实验。完整记录见[W3验收与后续改进](语音能力验收与后续改进)及[W3 issue](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/issues/15)。
 
 ## 进一步阅读
 
