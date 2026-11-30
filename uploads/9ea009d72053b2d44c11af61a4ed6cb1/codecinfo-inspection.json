@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-12-01",
+  "repository": "Parseus/codecinfo",
+  "commit": "5861d22af1885afacde3d853a91645deb8006294",
+  "release": "release_2.9.0",
+  "apk": {
+    "name": "app-standard-mobile-release.apk",
+    "sha256": "94494b9476f3d287c5f917770e883ec0acba6abbf922e8388be191c78e2c0b00",
+    "bytes": 2130754,
+    "digestMatchesUpstreamRelease": true,
+    "package": "com.parseus.codecinfo",
+    "versionCode": 10028,
+    "signatureVerified": [
+      "v1",
+      "v2"
+    ],
+    "dexCheck": "classes.dex invokes android.media.MediaCodec.getSupportedVendorParameters()"
+  },
+  "evidence": {
+    "sourcePath": "app/src/main/java/com/parseus/codecinfo/data/codecinfo/CodecUtils.kt",
+    "sourceSha256": "e38ea07b0e6043d0d31793a8f517a938064e313b0fb4e7675a5b51d6c3b7fed2",
+    "behavior": "Android 12+ lists MediaCodec.supportedVendorParameters in a codec detail view",
+    "api": "MediaCodec.getSupportedVendorParameters()",
+    "omittedField": "empty vendor parameter list OR thrown query exception"
+  },
+  "limits": [
+    "This is an inspection utility, not a super-resolution implementation",
+    "A listed vendor parameter does not establish its accepted values or video enhancement semantics",
+    "No Snapdragon runtime was connected during this pass"
+  ]
+}

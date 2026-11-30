@@ -165,6 +165,10 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 **先确认查询来源。** [能力查询实现](https://github.com/qualcomm/android-on-snapdragon/blob/15517d711b0fba934458dda17c16d2c825610479/video/libraries/QtiVideoExt/src/main/java/qti/video/QMediaCodecCapabilities.java#L52)会在提供 Context、且随包文件名匹配 `Build.BOARD` 或 `Build.SOC_MODEL` 时直接读取内置 JSON。该 JSON 的目标是 Android 13 的 SM8550 开发构建；在零售机上看到这些结果，可能只是读取了参考表。另一路实时查询先要求解码器暴露两个 `vendor.qti-ext-caps-query-*` 参数，再通过配置与输出格式取回范围；它不是每台骁龙都保证具备的能力。
 
+**Galaxy S23 的两个验证目标。** Studio 云目录列有 `dm1q/35`。同代号的 7 个 Play 型号中，6 个列入 Google beta09 与 beta10 清单，只有 `SM-S911C` 两版均未列入。实机先记录 `ro.product.model` 和 SoC。七种型号均可调查骁龙解码器扩展，Google 模块另按实际型号探测。[云设备与 Play 型号对照（CSV）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dc9900dc5c068cdc5f4f75d011513979/android-streaming-sr-models.csv) · [Qualcomm 对 Galaxy S23 系列芯片的说明](https://www.qualcomm.com/news/releases/2023/02/qualcomm-and-samsung-partner-to-bring-the-fastest-snapdragon-eve)
+
+**用普通应用查实际解码器。** 在 Galaxy S23 上打开 Codec Info 2.9.0，选择 AVC 或 HEVC 解码器详情，记录解码器名称和 *Supported vendor parameters* 下的完整键名。该版本在 Android 12 及以上按名称创建 `MediaCodec` 并读取 `getSupportedVendorParameters()`。源码在返回空列表或查询抛出异常时都会省略这一栏，因此缺栏应记为“未取得参数清单”。已核对发布 APK 摘要、签名与 DEX 中的 API 调用。实机参数、合法模式值和同片增强画面仍待采集。[查询源码](https://github.com/Parseus/codecinfo/blob/5861d22af1885afacde3d853a91645deb8006294/app/src/main/java/com/parseus/codecinfo/data/codecinfo/CodecUtils.kt#L371) · [上游发布包](https://github.com/Parseus/codecinfo/releases/tag/release_2.9.0) · [核查摘要（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/9ea009d72053b2d44c11af61a4ed6cb1/codecinfo-inspection.json)
+
 拿到骁龙真机时，先记录实际型号、ROM 和所用解码器，再独立读取 [MediaCodec 的实际厂商参数清单](https://developer.android.com/reference/android/media/MediaCodec#getSupportedVendorParameters())，并标明后续范围查询来自静态文件还是设备。若只读到参考表，保留为资料证据；有实际参数后仍需取得合法取值和处理合同，再做同片开关对照。当前没有骁龙真机结果，不能据此扩大已确认覆盖率。
 
 [下载源码核查摘要、18 个条目及文件 SHA-256](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/635ebf2ced37e1dec05d582700ef7a32/qualcomm-vpp-source-inspection.json)。
