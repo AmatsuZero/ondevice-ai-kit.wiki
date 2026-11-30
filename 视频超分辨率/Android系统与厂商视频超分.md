@@ -165,6 +165,10 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 这是选机顺序，不代表 Spark 项目实时有库存，也不证明厂商自有 API 或 Google 增强可用。上次归还后 Studio 显示已用约 28/30 分钟，本次只读目录、未预约。下次先在 Studio 核对免费余量；拿到设备先用 `adb shell getprop ro.product.model` 核对实际型号，再查 GMS 增强模块，最后用同片原画／增强对照确认有可见的增强输出。若拿到未命中型号，记录回退并及时归还。
 
+**换实验室不会多一份免费时长。** [Firebase 的 Spark 配额](https://firebase.google.com/docs/test-lab/usage-quotas-pricing)是每个项目每月 30 分钟；[Android Studio 官方说明](https://developer.android.com/studio/run/android-device-streaming)明确 Samsung、OPPO、Xiaomi 等合作实验室的分钟也计入 Device Streaming 用量。设备出现在目录里，不等于项目已获得该实验室准入；首次使用可能需项目所有者接受条款。
+
+**何时再看余额。** 本机 Android Studio（build `262.10968.63.2622.17032966`）按洛杉矶当地每月 1 日零点开始统计月度用量。对这次换月，即 **北京时间 2026-12-01 16:00**。离线直接调用随 Studio 安装的客户端：北京时间 12 月 1 日 00:00 和 15:59:59 仍归入 11 月，16:00:00 和 16:00:01 归入 12 月。复核入口是 `directaccess.jar` 中 `CloudClient.getQuotaUsageAndLimit` 调用的 `getTimestampAtMonthStartMidnightInPT`。这是 IDE 的用量估算窗口；官方未承诺服务端在同一秒恢复额度。到时在原 Spark 项目的 Device Manager → 溢出菜单 → **Device Streaming usage** 核对实际余量，再预约。
+
 [下载 158 条云机筛选明细（CSV）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dc9900dc5c068cdc5f4f75d011513979/android-streaming-sr-models.csv) · [查询口径、来源和 SHA-256（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/064a7d0d6d24abcf752d41aa961eca4b/android-streaming-sr-sources.json)
 
 ## 模拟器回退原画时，声音停了多久
@@ -206,6 +210,8 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 [下载逐标记 CSV（含未计分项及单列旧对照）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8cf069cf36965d8256bce05524dc24a6/virtual-av-pairs.csv) · [下载复核包：虚拟音轨、时间戳、画面编号采样、同帧对照及复算脚本（约 281 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/efe135a1fcd1445c2756c050090c4f27/media3-marked-output-evidence.zip)。解压后运行 `python3 verify.py`（需 FFmpeg）；六场新数据与旧对照分别统计。
 
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
+
+**代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
 
 在主干 `334c9ed8384e` 的 CMP 宿主（`:demo:androidApp`）上，只添加 Google 增强客户端 `16.0.0-beta09`，arm64 debug APK 比原包增加 **33,010 字节（32.24 KiB）**。这是打进宿主的增量；没有调用增强 API，也没有安装 APK 或下载设备侧模块。
 
