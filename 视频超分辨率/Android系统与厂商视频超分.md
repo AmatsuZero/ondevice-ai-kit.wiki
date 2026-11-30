@@ -12,6 +12,7 @@
 | AndroidX Media3 | 可通过增强会话装饰器接入 Google 服务。 | 无 GMS 模拟器上已验证失败后从保存位置恢复原画；未取得 Media3 路线的真机增强输出，不能把使用 Media3 的设备另算一遍。 |
 | [荣耀 Video Kit](https://developer.honor.com/cn/docs/11023/guides/ai-video-enhance-guide) | 官方 HEVC 样例给 MediaFormat 设置 `honor.video.aisr.enable`，再配置解码器。 | 文档把 540p 归为自适应锐化；验证低清超分应另用 288p。已核地区表只列中国大陆，无海外零售机实测。 |
 | [华为 HMS AV Pipeline](https://developer.huawei.com/consumer/en/doc/Media-Guides/video-super-resolution-pipeline-0000001110501562/) | 官方 Java 播放样例有开启与关闭增强的两条路径。 | 样例已编译，已核对成品有准备播放器和启停增强的调用。缺匹配华为真机；DevEco 模拟器不能证明麒麟处理器上的画质、帧率或海外可用性。 |
+| [OPPO O1 超感画质引擎](https://www.oppo.com/sg/smartphones/series-find-x/find-x3-pro/) | 新加坡 Find X3 Pro 的清晰度开关适配相册、YouTube。 | 开发者资料提到解码后的 DSP 超分；自研包主动开关与海外准入尚未核实。MediaUnit 公开的 ROI 编码是另一项能力。 |
 | [小米视频工具箱](https://www.mi.com/uk/support/faq/details/KA-733477/)及其他显示增强 | 部分机型的系统工具箱可以给指定播放器提供选项。小米英国资料提到 VLC，可作对照。 | 尚未证实自研 APK 有公开开关，或能取得系统处理后的帧。对 Samsung、MediaTek 等也不能用显示功能或 SoC 宣传折算 App 覆盖率。 |
 
 本次未找到普通 Android APK 可跨厂商主动调用的统一视频超分开关。设备是 Android 15 或 16，本身不能说明它支持哪条增强路线。
@@ -133,6 +134,20 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 **筛选口径（2026-11-30）。** 将 SDK 清单与 [Google Play 官方认证目录](https://support.google.com/googleplay/answer/1727131?hl=en)的 **Model** 列转小写后精确匹配：beta09 为 **126/142** 个型号键，beta10 为 **130/147** 个。后者对应 132 条认证记录；例如同一 CPH2813 有两种商品名。17 个未匹配键保留为未知。反过来，已测的 TECNO KM9、XT2343-3 虽在 Play 目录，都不在这两版 SDK 清单里。此处数的是型号，不是用户，也不是已验证的设备数。
 
 [下载全部型号、未匹配键和阴性对照（CSV，约 8 KB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/61b634f80e8b0090a5e027bc3727c62e/google-enhancement-play-models-20261130.csv)。原表更新于 2026-11-29，原始 UTF-16 CSV 的 [Google 对象版本](https://storage.googleapis.com/play_public/supported_devices.csv?generation=1795953874070688)已核对 SHA-256。逐条表中 `scope=sdk` 是增强 SDK 名单，`scope=control` 是额外对照；不要将两类合计成支持数。
+
+### OPPO：系统相册能增强，自研播放器也能用吗？
+
+**有已适配的第三方播放器，但尚未核实普通海外 APK 如何主动开启超分。** [新加坡 Find X3 Pro 产品页](https://www.oppo.com/sg/smartphones/series-find-x/find-x3-pro/)的注 9 把两项开关分得很清楚：画面清晰度增强（Video Image Sharpener）列出相册和 YouTube；色彩增强只列 YouTube。[中国 Find X3 系列产品页](https://www.oppo.com/cn/smartphones/series-find-x/find-x3-series/)的注 11–13 则列出相册、腾讯视频、优酷等已适配超清增强的应用。不要把中国区应用名单套到海外 ROM，也不要用色彩或对比度变化证明超分生效。
+
+| OPPO 资料入口 | 公开资料能证明什么 | 对自研播放器的意义 |
+|---|---|---|
+| [O1 超感画质引擎：开发者社区技术说明，2021-04-14](https://open.oppomobile.com/bbs/forum.php?mod=viewthread&tid=3682) | 文中以 Find X3 为例，说明视频经高通解码后再做超分、再渲染；[架构图](https://openfs.oppomobile.com/open/bbs/attachment/202104/14/e78bf4ecf57e8d2f02f0080982d9e6ca.jpg)把超分标在 DSP。480p 改善到接近 960p 是厂商描述。 | 文中称使用 Android 标准接口，但未指明调用方法、能力查询或包名准入，也未说明 App 能读回处理后的帧。不能据此写一个通用 MediaCodec 开关。 |
+| [MediaUnit 开发者服务](https://open.oppomobile.com/newservice/capability?pagename=mediaunit) | 有申请入口；页面给出的开发指南是 K 歌耳返和视频 ROI 编码。后者在直播或通话**编码时**改善指定区域。 | 这个申请入口没有注明授予**播放时**的视频超分。 |
+| [AI Unit / AI Boost 视频算法及接入资料](https://open.oppomobile.com/newservice/capability?pagename=ai) | 官网将超分列入视频算法。2020 年 12 月的 AI Unit 2.0 业务说明也列出它，同时说明该次公测只先开放部分视觉能力。核对包目录中的 17 个算法指南分类，视频项是风格化；对应示例传入 Bitmap 做风格转换。 | 这份历史资料没有给出专门的播放超分接入指南。AI Boost 指南讲的是加载和运行模型。两者都不能代替当前海外播放 SDK、样例和授权。 |
+
+**怎么借机。** 要验证 OPPO 自有能力，可找[新加坡 Find X3 Pro，CPH2173](https://www.oppo.com/sg/smartphones/series-find-x/find-x3-pro/specs/)，记录实际 ColorOS 版本。先关闭色彩增强，用系统相册播放同一段本地 480p 片，比较清晰度开／关；再在普通研究 APK 里做同样的开／关对照。相册也观察不到差异时，该轮无从判断 App 准入。若相册有差异、研究包没有，只能记录该型号、该 ROM 和该包的结果。应用取帧与屏幕实际展示分别判断。若要测的是 **Google** 接口，CPH2173 不在本次研究的 beta09、beta10 型号表中，应优先找前文已核对的 CPH2813。
+
+**选型：** OPPO 的系统功能有厂商证据（E1）；自研海外播放器主动调用的开放状态仍为 UNKNOWN，不计入已确认覆盖。下一步向厂商核实具体 API/版本、国际 ROM、包名或签名准入，以及能否将输出交回自有 Surface。本轮未提交申请。[下载核验记录：来源、文档摘要校验值、接入包目录范围与型号对照](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d35fb72239941be1b2a923372b341bb7/oppo-video-enhancement-sources.json)。
 
 ### 云真机：先找哪台（2026-11-30）
 

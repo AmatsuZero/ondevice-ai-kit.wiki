@@ -1,0 +1,119 @@
+{
+  "checked": "2026-11-30",
+  "scope": "Public evidence only, no OPPO hardware or sample invocation. Published package and footer are tied to their releases; not a statement that no other partner SDK exists.",
+  "sources": {
+    "o1": {
+      "url": "https://open.oppomobile.com/bbs/forum.php?mod=viewthread&tid=3682",
+      "sha256_decoded_body": "241e26b1e3b084018df2ed04a20bb6265a3e541afe52dec87cf2e764b4d32ed2"
+    },
+    "fig": {
+      "url": "https://openfs.oppomobile.com/open/bbs/attachment/202104/14/e78bf4ecf57e8d2f02f0080982d9e6ca.jpg",
+      "sha256_decoded_body": "0a06e0e3aad0e0045ed51bd8d565e0dc76c8753f1c48eb838e44ed7e4fb392e5"
+    },
+    "sg": {
+      "url": "https://www.oppo.com/sg/smartphones/series-find-x/find-x3-pro/",
+      "sha256_decoded_body": "9c3f5644258b94a72bccd3feca05c34c2df7ef252a42a271f7d9d6b905ed7757"
+    },
+    "sgSpec": {
+      "url": "https://www.oppo.com/sg/smartphones/series-find-x/find-x3-pro/specs/",
+      "sha256_decoded_body": "f5c9e93582ae3d8efc25da92ee142416bd5361c855a6816aee2f22dec4073d7b"
+    },
+    "media": {
+      "url": "https://open.oppomobile.com/newservice/capability?pagename=mediaunit",
+      "sha256_decoded_body": "af49d5e3d6b155a2fefbeba53be1249af7c1b4d3d927ca6bb6e5604efb89566b"
+    },
+    "ai": {
+      "url": "https://open.oppomobile.com/newservice/capability?pagename=ai",
+      "sha256_decoded_body": "c3169fe3bc7d5edec85e5e0c170c55be78483d8b4587dc321cbb78fe19ab3ec3"
+    },
+    "cn": {
+      "url": "https://www.oppo.com/cn/smartphones/series-find-x/find-x3-series/",
+      "sha256_decoded_body": "422c1961b347b5e284c4d757d209b759f3bf21f2104564c91a03117d385b485b"
+    }
+  },
+  "package": {
+    "link": "https://openfs.oppomobile.com/open/oop/202012/18/897f24279794b5f6c462767d8d9a53c7.zip",
+    "reported_last_modified": "2020-12-18T02:42:43Z",
+    "archive_bytes": 198856000,
+    "central_directory_offset": 198843640,
+    "central_directory_bytes": 12338,
+    "central_directory_sha256": "17e6091c71a1524c1024bfd7ec4e13341cb799557cc2282b21b53c3856a3e57d",
+    "inventory_entries": 83,
+    "algorithm_guide_folders": [
+      "人脸关键点",
+      "人脸对比",
+      "人脸检测",
+      "人脸表情",
+      "人脸角度",
+      "人脸解析",
+      "全方向人脸检测",
+      "前置人像语义分割",
+      "天空分割",
+      "天空替换",
+      "手势关键点检测",
+      "手部检测",
+      "文本框识别OCR",
+      "美学评价",
+      "街景检测OCR",
+      "视频风格化",
+      "音频场景感知"
+    ],
+    "documented_sr_folder_in_this_inventory": false,
+    "selected_public_document_hashes": {
+      "business": {
+        "file": "AI框架接入指导_1218/AIUnit/AIUnit业务说明.docx",
+        "sha256": "4782983f4603e5fa20403eb62e59430222148766d3113a83be50a7b2d59d6437",
+        "bytes": 2747011,
+        "paragraphs": 35
+      },
+      "onboard": {
+        "file": "AI框架接入指导_1218/AIUnit/AIUnit开发环境准备.docx",
+        "sha256": "9229d1bd97df752ab4700e52739ab975368f2233e3cda0df993bbdd720f5338e",
+        "bytes": 224327,
+        "paragraphs": 20
+      },
+      "style": {
+        "file": "AI框架接入指导_1218/AIUnit/AIUnt算法能力介绍/视频风格化/视频风格化_业务介绍.docx",
+        "sha256": "034131f9a3616c224e41d73c549418ed7763f886385940966052308e1ec83c34",
+        "bytes": 79400,
+        "paragraphs": 6
+      },
+      "boost": {
+        "file": "AI框架接入指导_1218/AIBoost/AIBoost SDK 开发指南.docx",
+        "sha256": "9000e6816cb8d274fed79069d228e8ef0f7158264988211df444de55a2e008bb",
+        "bytes": 73772,
+        "paragraphs": 377
+      },
+      "style_api": {
+        "file": "AI框架接入指导_1218/AIUnit/AIUnt算法能力介绍/视频风格化/视频风格化_接入指南.docx",
+        "sha256": "5768435d7f23b7980dc77ab86d451813d75a1cfb4ff455cb7f162492b3054ee7",
+        "bytes": 15534,
+        "paragraphs": 37
+      }
+    },
+    "extraction": "Read ZIP directory and only five explicitly named documentation entries via HTTP ranges. Verified their ZIP CRC32; did not fetch the embedded SDK or APK payloads."
+  },
+  "distinct_routes": {
+    "o1": "OEM account of decoder -> DSP super-resolution -> rendering; not a public call signature or proof our app can obtain the output",
+    "sg_find_x3_pro": "Singapore footnote 9 lists Photos/YouTube for Video Image Sharpener, YouTube for Video Colour Enhancer. Verify the actual regional build at test time.",
+    "mediaunit": "Published catalog shows karaoke monitoring and ROI video encoding; permission application exists for the service, not documented as an SR application.",
+    "aiunit": "2.0 business brief names Video Unit SR, states limited CV public beta; indexed video guide is style transfer, not SR. AIBoost guide concerns model inference.",
+    "China_vs_SG": "Find X3 series CN product notes 11-13 separate adapted-app lists for super-clear video vs color enhancement. Singapore Find X3 Pro note 9 lists Photos/YouTube for Sharpener; testing either region requires actual model and ROM."
+  },
+  "research_client_model_lists": {
+    "input_csv_sha256": "cf2a34ef7b3bf2c8511d1106c99851c8029801b5f82f415a1e0e5c449fd13baa",
+    "versions": {
+      "16.0.0-beta09": {
+        "count": 142,
+        "cph2173": false,
+        "cph2813": true
+      },
+      "16.0.0-beta10": {
+        "count": 147,
+        "cph2173": false,
+        "cph2813": true
+      }
+    }
+  },
+  "decision": "Third-party overseas playback SR access UNKNOWN/E1. Do not assign confirmed coverage. Compare same local 480p source in Photos and ordinary app with system Sharpener off/on and Colour Enhancer disabled; use Google enhancement only as independent route on matching models."
+}
