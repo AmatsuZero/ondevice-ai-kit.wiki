@@ -51,6 +51,22 @@
 
 片源：《Tears of Steel》（2012），© Blender Foundation，来自 [影片分享页](https://mango.blender.org/sharing/)，许可 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。测试使用裁取的短片，经缩小、加黑边和重编码；此处展示播放器取回的一帧。合成测试图与电影片段分开评价。
 
+### 在释放视频会话前验证屏幕截图
+
+Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第 24 帧的应用纹理全透明，当时没有同场的屏幕截图。v2 探针先结束读图，再释放解码器、增强会话和输出 Surface，最后才写完成回执。因此，只在回执后截图，无法判断空画面是在释放之前还是之后出现。下午那次 Pixel v2 预约在模块就绪前超时，没有进入播放。
+
+在独立 Android 16 无 GMS 模拟器上，用同一 v2 APK 做了三次方法验证。播放开始时即循环运行设备端 `screencap -p`，每张图前后各读一次 `/proc/uptime`；按[内核的 10 ms 截断精度](https://android.googlesource.com/kernel/common/+/refs/heads/android16-6.12/fs/proc/uptime.c)给结束读数加 10 ms。**先按时间**取结束上界早于应用 `sampling_end_mono_ns` 的最后一张，**再看画面**：在 72 张固定参考里匹配预定源帧，时间不足时不拿回执后的图替补。
+
+| v2 播放路径 | 预定源帧（从零开始） | 选定截图最迟在采样结束前多久完成 | 画面核对 |
+|---|---:|---:|---|
+| 原画 | 24 | 142.45 ms | 命中 24，错设为 48 被拒 |
+| 请求增强，实际回退原画 | 48 | 1.17 ms | 命中 48，错设为 24 被拒 |
+| 原画重复 | 24 | 315.39 ms | 命中 24，与第一次的释放前 PNG 字节相同 |
+
+三次的释放前截图、回执后截图和应用纹理均为 1920×1080、不透明，均命中各自的预定帧。这验证了在释放前取图的方法；三次 Google 处理回调均为零，不提供增强画质结论。下次有免费真机时沿用双路取图：只有增强路由、目标回调、释放前时间界和画面身份都成立，才把帧列为真机合成输出。真机若有屏幕边栏，先按当场视图几何识别视频区域；截图会扰动播放，不能用于测吞吐。
+
+[下载逐次时间和帧匹配 CSV](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/bec7cc956add93835b3042e8c6aae20e/compositor-timing-control.csv) · [释放前原画帧 24（PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/3579d3414b6b5fc7f67d9d49c2de2a14/avd-compositor-original-frame024.png) · [释放前回退帧 48（PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dff4df45097feb826ec6e090e3d9e1dd/avd-compositor-fallback-frame048.png)。截图取自 Blender Foundation 的《[Tears of Steel](https://mango.blender.org/sharing/)》（2012，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)），使用上文的裁段、缩小及加黑边实验输入。
+
 ## 播放样片：Pixel 原画、Google 增强与实拍输入
 
 前两段来自 Pixel 9a（Android 15）播放同一条 960×540 编号测试片时的两次系统录屏。两段都从源帧 315 播到 495，约 6 秒。左上方黑白条是帧号；视频只保留实际播放区域（1280×720），保留各自原有的帧间隔。录屏本身会改变节奏，两段也经过重新编码：可以用来核对播放内容，不能据此比较画质、吞吐或物理掉帧。
