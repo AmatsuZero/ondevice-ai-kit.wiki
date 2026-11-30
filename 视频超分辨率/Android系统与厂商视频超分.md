@@ -27,6 +27,19 @@
 
 [下载分阶段时间窗 CSV（约 14 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/f677fc6198a23e785e2111b17d813a68/pixel9a-stage-windows.csv)。复算呈现率：取 `stage=sfAssociated`、`fromSec=1`、`toSec=29`；比较无录屏原画 `a-trace` 与增强 `b-trace` 的 `events / 28`。`ge55ms` 为相邻事件间隔达到 55 ms 的次数。“呈现率”不能替代画质、音画同步、功耗或温升结论。
 
+## 海外借机：同名手机可能是不同型号
+
+**第一选择是 OPPO CPH2813。** [印度 Reno15 Pro Mini 5G](https://www.oppo.com/in/smartphones/series-reno/reno15-pro-mini/specs/) 和[越南 Reno15 Pro 5G](https://www.oppo.com/vn/smartphones/series-reno/reno15-pro/specs/)都是这个型号；[印度 Reno15 Pro 5G](https://www.oppo.com/in/smartphones/series-reno/reno15-pro/specs/) 却是 **CPH2811**。两款印度机器都用 Dimensity 8450，但只有 Mini 命中 Google 增强客户端的 beta09 / beta10 型号清单。能借两台就用同片验证增强和原画回退；若只有印度 Pro，不把它当作 Google 正例。借机时记录系统读出的型号和地区 ROM。
+
+| 备选 | 已知事实 | 仍要验证 |
+|---|---|---|
+| 美国 Galaxy S25，SM-S931U1 | [Samsung 官方更新说明](https://doc.samsungmobile.com/SM-S931U1/032541250224/eng.html)列出了准确型号，Google 两版清单均命中。 | 模块能否就绪并产生增强帧。不能据此认定 Samsung 自有增强可以由 App 控制。 |
+| vivo V60，V2511 | [vivo 俄区零售规格](https://ru.vivo.com/smartfony/72532/smartfon-vivo-v60-12-512-gb-5g-gray/)确认 V2511、Snapdragon 7 Gen 4 和 V60 的对应关系。 | 其他地区销售的 V60 须核对当地型号；本次没有真机结果。 |
+
+**筛选口径（2026-11-30）。** 将 SDK 清单与 [Google Play 官方认证目录](https://support.google.com/googleplay/answer/1727131?hl=en)的 **Model** 列转小写后精确匹配：beta09 为 **126/142** 个型号键，beta10 为 **130/147** 个。后者对应 132 条认证记录；例如同一 CPH2813 有两种商品名。17 个未匹配键保留为未知。反过来，已测的 TECNO KM9、XT2343-3 虽在 Play 目录，都不在这两版 SDK 清单里。此处数的是型号，不是用户，也不是已验证的设备数。
+
+[下载全部型号、未匹配键和阴性对照（CSV，约 8 KB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/61b634f80e8b0090a5e027bc3727c62e/google-enhancement-play-models-20261130.csv)。原表更新于 2026-11-29，原始 UTF-16 CSV 的 [Google 对象版本](https://storage.googleapis.com/play_public/supported_devices.csv?generation=1795953874070688)已核对 SHA-256。逐条表中 `scope=sdk` 是增强 SDK 名单，`scope=control` 是额外对照；不要将两类合计成支持数。
+
 ## 下一轮什么结果会改变选型
 
 1. **先补实拍。** 同一设备、同一运动片按原画 A → 只开启超分 B → 原画 A′ 取图。A 先保存基线，只有 B 请求安装模块。每次同时保留应用取图和系统合成截图；先核验帧内容、透明度与视频矩形，再和同帧双三次比较。

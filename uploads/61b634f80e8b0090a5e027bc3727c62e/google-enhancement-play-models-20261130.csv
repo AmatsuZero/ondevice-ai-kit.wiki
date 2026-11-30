@@ -1,0 +1,155 @@
+scope,sdk_key_lower,beta09,beta10,play_rows_for_key,play_brand,play_marketing_name,play_device_codename,play_model
+sdk,23127pn0cg,1,1,1,Xiaomi,Xiaomi 14,houji,23127PN0CG
+sdk,24129pn74g,1,1,1,Xiaomi,Xiaomi 15,dada,24129PN74G
+sdk,cph2739,1,1,1,Oppo,Reno14 Pro 5G,OP5F05L1,CPH2739
+sdk,cph2813,1,1,2,Oppo,Reno15 Pro 5G,OP629AL1,CPH2813
+sdk,cph2813,1,1,2,Oppo,Reno15 Pro Mini 5G,OP629AL1,CPH2813
+sdk,pixel 10,1,1,1,Google,Pixel 10,frankel,Pixel 10
+sdk,pixel 10 pro,1,1,1,Google,Pixel 10 Pro,blazer,Pixel 10 Pro
+sdk,pixel 10 pro fold,1,1,1,Google,Pixel 10 Pro Fold,rango,Pixel 10 Pro Fold
+sdk,pixel 10 pro xl,1,1,1,Google,Pixel 10 Pro XL,mustang,Pixel 10 Pro XL
+sdk,pixel 10a,1,1,1,Google,Pixel 10a,stallion,Pixel 10a
+sdk,pixel 11,0,1,1,Google,Pixel 11,cubs,Pixel 11
+sdk,pixel 11 pro,0,1,1,Google,Pixel 11 Pro,grizzly,Pixel 11 Pro
+sdk,pixel 11 pro fold,0,1,1,Google,Pixel 11 Pro Fold,yogi,Pixel 11 Pro Fold
+sdk,pixel 11 pro xl,0,1,1,Google,Pixel 11 Pro XL,kodiak,Pixel 11 Pro XL
+sdk,pixel 11a,0,1,0,,,,
+sdk,pixel 6,1,1,1,Google,Pixel 6,oriole,Pixel 6
+sdk,pixel 6 pro,1,1,1,Google,Pixel 6 Pro,raven,Pixel 6 Pro
+sdk,pixel 6a,1,1,1,Google,Pixel 6a,bluejay,Pixel 6a
+sdk,pixel 7,1,1,1,Google,Pixel 7,panther,Pixel 7
+sdk,pixel 7 pro,1,1,1,Google,Pixel 7 Pro,cheetah,Pixel 7 Pro
+sdk,pixel 7a,1,1,1,Google,Pixel 7a,lynx,Pixel 7a
+sdk,pixel 8,1,1,1,Google,Pixel 8,shiba,Pixel 8
+sdk,pixel 8 pro,1,1,1,Google,Pixel 8 Pro,husky,Pixel 8 Pro
+sdk,pixel 8a,1,1,1,Google,Pixel 8a,akita,Pixel 8a
+sdk,pixel 9,1,1,1,Google,Pixel 9,tokay,Pixel 9
+sdk,pixel 9 pro,1,1,1,Google,Pixel 9 Pro,caiman,Pixel 9 Pro
+sdk,pixel 9 pro fold,1,1,1,Google,Pixel 9 Pro Fold,comet,Pixel 9 Pro Fold
+sdk,pixel 9 pro xl,1,1,1,Google,Pixel 9 Pro XL,komodo,Pixel 9 Pro XL
+sdk,pixel 9a,1,1,1,Google,Pixel 9a,tegu,Pixel 9a
+sdk,pixel fold,1,1,1,Google,Pixel Fold,felix,Pixel Fold
+sdk,sm-s9010,1,1,1,Samsung,Galaxy S22,r0q,SM-S9010
+sdk,sm-s901b,1,1,1,Samsung,Galaxy S22,r0s,SM-S901B
+sdk,sm-s901d,1,1,0,,,,
+sdk,sm-s901e,1,1,1,Samsung,Galaxy S22,r0q,SM-S901E
+sdk,sm-s901j,1,1,0,,,,
+sdk,sm-s901n,1,1,1,Samsung,Galaxy S22,r0q,SM-S901N
+sdk,sm-s901u,1,1,1,Samsung,Galaxy S22,r0q,SM-S901U
+sdk,sm-s901u1,1,1,1,Samsung,Galaxy S22,r0q,SM-S901U1
+sdk,sm-s901w,1,1,1,Samsung,Galaxy S22,r0q,SM-S901W
+sdk,sm-s9060,1,1,1,Samsung,Galaxy S22+,g0q,SM-S9060
+sdk,sm-s906b,1,1,1,Samsung,Galaxy S22+,g0s,SM-S906B
+sdk,sm-s906d,1,1,0,,,,
+sdk,sm-s906e,1,1,1,Samsung,Galaxy S22+,g0q,SM-S906E
+sdk,sm-s906j,1,1,0,,,,
+sdk,sm-s906n,1,1,1,Samsung,Galaxy S22+,g0q,SM-S906N
+sdk,sm-s906u,1,1,1,Samsung,Galaxy S22+,g0q,SM-S906U
+sdk,sm-s906u1,1,1,1,Samsung,Galaxy S22+,g0q,SM-S906U1
+sdk,sm-s906w,1,1,1,Samsung,Galaxy S22+,g0q,SM-S906W
+sdk,sm-s9080,1,1,1,Samsung,Galaxy S22 Ultra,b0q,SM-S9080
+sdk,sm-s908b,1,1,1,Samsung,Galaxy S22 Ultra,b0s,SM-S908B
+sdk,sm-s908d,1,1,0,,,,
+sdk,sm-s908e,1,1,1,Samsung,Galaxy S22 Ultra,b0q,SM-S908E
+sdk,sm-s908j,1,1,0,,,,
+sdk,sm-s908n,1,1,1,Samsung,Galaxy S22 Ultra,b0q,SM-S908N
+sdk,sm-s908u,1,1,1,Samsung,Galaxy S22 Ultra,b0q,SM-S908U
+sdk,sm-s908u1,1,1,1,Samsung,Galaxy S22 Ultra,b0q,SM-S908U1
+sdk,sm-s908w,1,1,1,Samsung,Galaxy S22 Ultra,b0q,SM-S908W
+sdk,sm-s9110,1,1,1,Samsung,Galaxy S23,dm1q,SM-S9110
+sdk,sm-s911b,1,1,1,Samsung,Galaxy S23,dm1q,SM-S911B
+sdk,sm-s911n,1,1,1,Samsung,Galaxy S23,dm1q,SM-S911N
+sdk,sm-s911q,1,1,0,,,,
+sdk,sm-s911u,1,1,1,Samsung,Galaxy S23,dm1q,SM-S911U
+sdk,sm-s911u1,1,1,1,Samsung,Galaxy S23,dm1q,SM-S911U1
+sdk,sm-s911w,1,1,1,Samsung,Galaxy S23,dm1q,SM-S911W
+sdk,sm-s9160,1,1,1,Samsung,Galaxy S23+,dm2q,SM-S9160
+sdk,sm-s916b,1,1,1,Samsung,Galaxy S23+,dm2q,SM-S916B
+sdk,sm-s916n,1,1,1,Samsung,Galaxy S23+,dm2q,SM-S916N
+sdk,sm-s916q,1,1,0,,,,
+sdk,sm-s916u,1,1,1,Samsung,Galaxy S23+,dm2q,SM-S916U
+sdk,sm-s916u1,1,1,1,Samsung,Galaxy S23+,dm2q,SM-S916U1
+sdk,sm-s916w,1,1,1,Samsung,Galaxy S23+,dm2q,SM-S916W
+sdk,sm-s9180,1,1,1,Samsung,Galaxy S23 Ultra,dm3q,SM-S9180
+sdk,sm-s918b,1,1,1,Samsung,Galaxy S23 Ultra,dm3q,SM-S918B
+sdk,sm-s918n,1,1,1,Samsung,Galaxy S23 Ultra,dm3q,SM-S918N
+sdk,sm-s918q,1,1,1,Samsung,Galaxy S23 Ultra,dm3q,SM-S918Q
+sdk,sm-s918u,1,1,1,Samsung,Galaxy S23 Ultra,dm3q,SM-S918U
+sdk,sm-s918u1,1,1,1,Samsung,Galaxy S23 Ultra,dm3q,SM-S918U1
+sdk,sm-s918w,1,1,1,Samsung,Galaxy S23 Ultra,dm3q,SM-S918W
+sdk,sm-s9210,1,1,1,Samsung,Galaxy S24,e1q,SM-S9210
+sdk,sm-s921b,1,1,1,Samsung,Galaxy S24,e1s,SM-S921B
+sdk,sm-s921n,1,1,1,Samsung,Galaxy S24,e1s,SM-S921N
+sdk,sm-s921u,1,1,1,Samsung,Galaxy S24,e1q,SM-S921U
+sdk,sm-s921u1,1,1,1,Samsung,Galaxy S24,e1q,SM-S921U1
+sdk,sm-s921w,1,1,1,Samsung,Galaxy S24,e1q,SM-S921W
+sdk,sm-s9260,1,1,1,Samsung,Galaxy S24+,e2q,SM-S9260
+sdk,sm-s926b,1,1,1,Samsung,Galaxy S24+,e2s,SM-S926B
+sdk,sm-s926n,1,1,1,Samsung,Galaxy S24+,e2s,SM-S926N
+sdk,sm-s926u,1,1,1,Samsung,Galaxy S24+,e2q,SM-S926U
+sdk,sm-s926u1,1,1,1,Samsung,Galaxy S24+,e2q,SM-S926U1
+sdk,sm-s926w,1,1,1,Samsung,Galaxy S24+,e2q,SM-S926W
+sdk,sm-s9280,1,1,1,Samsung,Galaxy S24 Ultra,e3q,SM-S9280
+sdk,sm-s928b,1,1,1,Samsung,Galaxy S24 Ultra,e3q,SM-S928B
+sdk,sm-s928n,1,1,1,Samsung,Galaxy S24 Ultra,e3q,SM-S928N
+sdk,sm-s928u,1,1,1,Samsung,Galaxy S24 Ultra,e3q,SM-S928U
+sdk,sm-s928u1,1,1,1,Samsung,Galaxy S24 Ultra,e3q,SM-S928U1
+sdk,sm-s928w,1,1,1,Samsung,Galaxy S24 Ultra,e3q,SM-S928W
+sdk,sm-s9310,1,1,1,Samsung,Galaxy S25,pa1q,SM-S9310
+sdk,sm-s931b,1,1,1,Samsung,Galaxy S25,pa1q,SM-S931B
+sdk,sm-s931e,1,1,0,,,,
+sdk,sm-s931n,1,1,1,Samsung,Galaxy S25,pa1q,SM-S931N
+sdk,sm-s931u,1,1,1,Samsung,Galaxy S25,pa1q,SM-S931U
+sdk,sm-s931u1,1,1,1,Samsung,Galaxy S25,pa1q,SM-S931U1
+sdk,sm-s931w,1,1,1,Samsung,Galaxy S25,pa1q,SM-S931W
+sdk,sm-s9360,1,1,1,Samsung,Galaxy S25+,pa2q,SM-S9360
+sdk,sm-s936b,1,1,1,Samsung,Galaxy S25+,pa2q,SM-S936B
+sdk,sm-s936e,1,1,0,,,,
+sdk,sm-s936n,1,1,1,Samsung,Galaxy S25+,pa2q,SM-S936N
+sdk,sm-s936u,1,1,1,Samsung,Galaxy S25+,pa2q,SM-S936U
+sdk,sm-s936u1,1,1,1,Samsung,Galaxy S25+,pa2q,SM-S936U1
+sdk,sm-s936w,1,1,1,Samsung,Galaxy S25+,pa2q,SM-S936W
+sdk,sm-s9380,1,1,1,Samsung,Galaxy S25 Ultra,pa3q,SM-S9380
+sdk,sm-s938b,1,1,1,Samsung,Galaxy S25 Ultra,pa3q,SM-S938B
+sdk,sm-s938e,1,1,0,,,,
+sdk,sm-s938n,1,1,1,Samsung,Galaxy S25 Ultra,pa3q,SM-S938N
+sdk,sm-s938u,1,1,1,Samsung,Galaxy S25 Ultra,pa3q,SM-S938U
+sdk,sm-s938u1,1,1,1,Samsung,Galaxy S25 Ultra,pa3q,SM-S938U1
+sdk,sm-s938w,1,1,1,Samsung,Galaxy S25 Ultra,pa3q,SM-S938W
+sdk,sm-s9420,1,1,1,Samsung,Galaxy S26,m1q,SM-S9420
+sdk,sm-s942b,1,1,1,Samsung,Galaxy S26,m1s,SM-S942B
+sdk,sm-s942e,1,1,0,,,,
+sdk,sm-s942n,1,1,1,Samsung,Galaxy S26,m1s,SM-S942N
+sdk,sm-s942u,1,1,1,Samsung,Galaxy S26,m1q,SM-S942U
+sdk,sm-s942u1,1,1,1,Samsung,Galaxy S26,m1q,SM-S942U1
+sdk,sm-s942w,1,1,1,Samsung,Galaxy S26,m1q,SM-S942W
+sdk,sm-s9470,1,1,1,Samsung,Galaxy S26+,m2q,SM-S9470
+sdk,sm-s947b,1,1,1,Samsung,Galaxy S26+,m2s,SM-S947B
+sdk,sm-s947e,1,1,0,,,,
+sdk,sm-s947n,1,1,1,Samsung,Galaxy S26+,m2s,SM-S947N
+sdk,sm-s947u,1,1,1,Samsung,Galaxy S26+,m2q,SM-S947U
+sdk,sm-s947u1,1,1,1,Samsung,Galaxy S26+,m2q,SM-S947U1
+sdk,sm-s947w,1,1,1,Samsung,Galaxy S26+,m2q,SM-S947W
+sdk,sm-s9480,1,1,1,Samsung,Galaxy S26 Ultra,m3q,SM-S9480
+sdk,sm-s948b,1,1,1,Samsung,Galaxy S26 Ultra,m3q,SM-S948B
+sdk,sm-s948e,1,1,0,,,,
+sdk,sm-s948n,1,1,1,Samsung,Galaxy S26 Ultra,m3q,SM-S948N
+sdk,sm-s948u,1,1,1,Samsung,Galaxy S26 Ultra,m3q,SM-S948U
+sdk,sm-s948u1,1,1,1,Samsung,Galaxy S26 Ultra,m3q,SM-S948U1
+sdk,sm-s948w,1,1,1,Samsung,Galaxy S26 Ultra,m3q,SM-S948W
+sdk,t970k,1,1,0,,,,
+sdk,t970m,1,1,0,,,,
+sdk,v2502a,1,1,1,vivo,X300 Pro,PD2502,V2502A
+sdk,v2502da,1,1,1,vivo,X300 Pro 卫星通信版,PD2502,V2502DA
+sdk,v2503,1,1,1,vivo,X200 FE,V2503,V2503
+sdk,v2511,1,1,1,vivo,V60,V2511,V2511
+sdk,v2514,1,1,1,vivo,X300 Pro,V2514,V2514
+sdk,v2521,1,1,2,vivo,Y31 5G,V2521,V2521
+sdk,v2521,1,1,2,vivo,Y31 5G,V2521L,V2521
+sdk,v2538,1,1,1,vivo,V70,V2538,V2538
+sdk,v2571a,1,1,1,vivo,S60,PD2571,V2571A
+control,cph2811,0,0,2,Oppo,Reno15 Pro 5G,OP6293L1,CPH2811
+control,cph2811,0,0,2,Oppo,Reno15 Pro Max 5G,OP6293L1,CPH2811
+control,tecno km9,0,0,2,Tecno,TECNO POVA Slim 5G,TECNO-KM9,TECNO KM9
+control,tecno km9,0,0,2,Tecno,TECNO SPARK Slim 5G,TECNO-KM9,TECNO KM9
+control,xt2343-3,0,0,1,Motorola,moto g54 5G,cancunf,XT2343-3
