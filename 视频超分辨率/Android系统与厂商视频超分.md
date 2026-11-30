@@ -100,6 +100,12 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 [下载逐次时间和帧匹配 CSV](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/bec7cc956add93835b3042e8c6aae20e/compositor-timing-control.csv) · [释放前原画帧 24（PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/3579d3414b6b5fc7f67d9d49c2de2a14/avd-compositor-original-frame024.png) · [释放前回退帧 48（PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dff4df45097feb826ec6e090e3d9e1dd/avd-compositor-fallback-frame048.png)。截图取自 Blender Foundation 的《[Tears of Steel](https://mango.blender.org/sharing/)》（2012，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)），使用上文的裁段、缩小及加黑边实验输入。
 
+**宽屏有边栏时怎么取图（2026-12-01）。** 同一 v2 APK 在无 Google Play 服务的模拟器上以 2424×1080 横屏播放。三场播放结束后读取各自的 Android 视图层级，视频矩形均为 `(252,0)–(2172,1080)`，左右各留 252 像素。用这个矩形裁剪按时间选定的屏幕截图，不缩放、不平移，再与 72 张参考帧匹配：原画命中第 24 帧、请求增强但回退原画命中第 48 帧、重复原画命中第 24 帧。三个错帧对照均被拒绝，两次原画裁出的视频区域逐像素相同。三张截图完成时间的保守上界依次比采样结束早 298.99、116.75、333.61 ms。
+
+第一次原画没有生成应用纹理 PNG，完成回执之后截到的画面也没命中第 24 帧，只有释放前的系统截图命中了它。其余两场回执后的画面虽仍命中，但不能作为释放前的证据。下次 Pixel 实验要分别记录应用取图是否成功、系统截图时间以及当场视频位置；不能把模拟器的 252 像素套用到真机。三场均无 Google 处理回调，本轮不评价增强画质或帧率。
+
+[下载逐场回执摘要、画面匹配和像素摘要（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/21c743267b23aea55c1446a0da3704da/android-vsr-wide-control-20261201.json) · [宽屏原画第 24 帧（完整 PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b10166e42250c6ff9a4b7cde7bf44b85/android-vsr-wide-original-frame024.png) · [宽屏回退原画第 48 帧（完整 PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8af3e640e448a2b07eb0719914b58c4d/android-vsr-wide-fallback-frame048.png)。画面取自上文署名及许可的《Tears of Steel》实验片段。
+
 ## 播放样片：Pixel 原画、Google 增强与实拍输入
 
 前两段来自 Pixel 9a（Android 15）播放同一条 960×540 编号测试片时的两次系统录屏。两段都从源帧 315 播到 495，约 6 秒。左上方黑白条是帧号；视频只保留实际播放区域（1280×720），保留各自原有的帧间隔。录屏本身会改变节奏，两段也经过重新编码：可以用来核对播放内容，不能据此比较画质、吞吐或物理掉帧。

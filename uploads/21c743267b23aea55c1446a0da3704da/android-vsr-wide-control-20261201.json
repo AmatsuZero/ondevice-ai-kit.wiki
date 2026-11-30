@@ -1,0 +1,155 @@
+{
+  "reference_count": 72,
+  "original_A_Aprime_same_roi_pixels": true,
+  "arms": [
+    {
+      "arm": 1,
+      "target": 24,
+      "actual": "original",
+      "callbacks": 0,
+      "view_rect": [
+        252,
+        0,
+        2172,
+        1080
+      ],
+      "pre_headroom_ms": 298.994632,
+      "app_bitmap": "invalid_capture",
+      "results": {
+        "texture": {
+          "unavailable": true,
+          "error": "cat: files/0eea611dd31a425087b97e33be749058.png: No such file or directory"
+        },
+        "pre_expected": {
+          "accepted": true,
+          "best_index": 24,
+          "margin": 4.419189453125
+        },
+        "pre_wrong": {
+          "accepted": false,
+          "best_index": 24,
+          "margin": 4.419189453125
+        },
+        "post_expected": {
+          "accepted": false,
+          "best_index": 11,
+          "margin": 2.1339111328125
+        }
+      },
+      "pixel_sha256": {
+        "pre": "b79d229b06d7c9e52487148053295b94890a3675fdbb61f989d1c669a79e2dcb",
+        "post": "ff6595963df882e14231b0f5ba29a6ce6e34f6cdf912c07d2243db864b04faa9"
+      },
+      "source": "arm-1",
+      "pre_release_full_sha256": "b10166e42250c6ff9a4b7cde7bf44b85bd4421ad3d5961fc69da56baae955381",
+      "post_release_full_sha256": "e1936e95a642b16be59b6e0526eb3050c77770b779ae334386a8f8b880c5d2be"
+    },
+    {
+      "arm": 2,
+      "target": 48,
+      "actual": "original_fallback",
+      "callbacks": 0,
+      "view_rect": [
+        252,
+        0,
+        2172,
+        1080
+      ],
+      "pre_headroom_ms": 116.750593,
+      "app_bitmap": "fallback",
+      "results": {
+        "pre_expected": {
+          "accepted": true,
+          "best_index": 48,
+          "margin": 1.1395263671875
+        },
+        "pre_wrong": {
+          "accepted": false,
+          "best_index": 48,
+          "margin": 1.1395263671875
+        },
+        "post_expected": {
+          "accepted": true,
+          "best_index": 48,
+          "margin": 1.1397705078125
+        },
+        "texture_expected": {
+          "accepted": true,
+          "best_index": 48,
+          "margin": 1.1397705078125
+        }
+      },
+      "pixel_sha256": {
+        "pre": "57173488817ad9bd220a9dd2258a66c1a7b86ed36ab90d202e6ff2f966d76179",
+        "post": "c25a6a57bac9c870071eb7885e90bcce1050f15489d07b03fbb1139de4eb9166",
+        "texture": "342a24e58b5a3a22d4cef302da6b607e434b8c6de2968ec796878466bbb5ee15"
+      },
+      "source": "arm-2",
+      "pre_release_full_sha256": "8af3e640e448a2b07eb0719914b58c4df94862bb7b7b0c5b4f54beca70edc986",
+      "post_release_full_sha256": "1216c153967fcadd1b80f82dedb3a9e9bc14864fac9ec47cba6a4e1107fba4d1"
+    },
+    {
+      "arm": 3,
+      "target": 24,
+      "actual": "original",
+      "callbacks": 0,
+      "view_rect": [
+        252,
+        0,
+        2172,
+        1080
+      ],
+      "pre_headroom_ms": 333.614761,
+      "app_bitmap": "usable_paired_capture",
+      "results": {
+        "pre_expected": {
+          "accepted": true,
+          "best_index": 24,
+          "margin": 4.419189453125
+        },
+        "pre_wrong": {
+          "accepted": false,
+          "best_index": 24,
+          "margin": 4.419189453125
+        },
+        "post_expected": {
+          "accepted": true,
+          "best_index": 24,
+          "margin": 4.41943359375
+        },
+        "texture_expected": {
+          "accepted": true,
+          "best_index": 24,
+          "margin": 4.419677734375
+        }
+      },
+      "pixel_sha256": {
+        "pre": "b79d229b06d7c9e52487148053295b94890a3675fdbb61f989d1c669a79e2dcb",
+        "post": "7fb2c4cad058f61ddcd9d4f520370a376bbd76bb87e743df197a413feabe573a",
+        "texture": "dc92ec3079ce1c015312add4d55e72d0c18df3f8bd0eb96d139d65aee327c1ba"
+      },
+      "source": "arm-3",
+      "pre_release_full_sha256": "b10166e42250c6ff9a4b7cde7bf44b85bd4421ad3d5961fc69da56baae955381",
+      "post_release_full_sha256": "1823ae7a050d4164c7133ea801645535bda2211c363279446054433c72aed984"
+    }
+  ],
+  "experiment": "wide compositor readback control on Android 16 API 36 no-GMS AVD",
+  "frozen_utc": "2026-11-30T23:27:49Z",
+  "screen_px": [
+    2424,
+    1080
+  ],
+  "video_rect_px": [
+    252,
+    0,
+    2172,
+    1080
+  ],
+  "video_rect_size_px": [
+    1920,
+    1080
+  ],
+  "selection_rule": "last pre-release screencap with /proc/uptime end+10ms strictly before sampling_end_mono_ns; frame identity checked after time selection",
+  "quality_scope": "method/geometry only; no Google enhancement callback and no quality score",
+  "references": 72
+}
