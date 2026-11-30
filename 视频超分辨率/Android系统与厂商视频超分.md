@@ -167,6 +167,27 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 [下载四场测量 CSV](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/159b471483a63c2ddcde9a12e14c71cf/media3-switch-audio.csv) · [下载四段 7.5 秒合成音频、逐 10 ms 数据与源音轨校验（ZIP，约 345 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/bda4c0c130e4f9eeceefe554e1514fb0/media3-switch-audio-windows.zip)。压缩包中的 FLAC 保留录屏解码后的电平，未放大音量。研究 APK SHA-256：`555619dbeabf5afb4448b669cdcd9a68bb363254abbcf5ac4a664955430acf04`。
 
+### 播放器重建前后，录屏里的声音与画面相差多少
+
+**这六场无 GMS 模拟器实验没有显示：尝试增强失败后回退，会让声音比直接重建原画多出一个固定的延迟。** 两条路径的录屏里都是先出现亮块、再听到对应短音，而且播放器还没重建时就已存在偏移。上一节的断音时长与这里的声画偏移是两个不同指标。
+
+同一个 Media3 研究 APK 播放一段 30 秒合成片，13 个亮块各配一个不同频率的短音；源文件实测声画标记相差 0–0.67 ms。在独立的 Android 16 无 GMS 模拟器上交错跑了三场直接重建、三场尝试增强。六场均播至片尾；三次增强请求均报 `ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED`，各回退一次。下表是**模拟器录屏中声音起点减去画面 PTS**，单位为 ms，正值表示录到的声音较晚。为避免缺帧影响比较，每列在六场中都使用相同的源帧号。
+
+| 实际场次 | 重建前：帧 29 | 重建后第一个标记：帧 96 | 第二次取图恢复后：五个共同标记的中位数 |
+|---|---:|---:|---:|
+| 1 · 直接原画 | +94 | +89 | +95 |
+| 2 · 尝试增强后回退 | +128 | +103 | +159 |
+| 3 · 尝试增强后回退 | +192 | +159 | +184 |
+| 4 · 直接原画 | +157 | +181 | +187 |
+| 5 · 直接原画 | +130 | +119 | +162 |
+| 6 · 尝试增强后回退 | +197 | +162 | +182 |
+
+**怎样解读。** 六场共 78 个声音标记全部识别；其中 69 个在对应亮块首帧就读到准确编号，另 9 个首次读到的是后续帧，未计偏移。末列固定用 226、549、628、714、789 五帧。相对各场自己的第 29 帧，直接重建的末段变化分别为 +1、+30、+32 ms，失败回退为 +32、−8、−15 ms。这些数据没有分离播放器、虚拟音频和录屏时钟；不能据此给播放器加固定音频补偿，也不能推断成功增强时手机扬声器与面板是否同步。
+
+**如何复核。** 每个亮块用画面内的编号和反码核对，每个音用频率识别，两个声道混为单声道后按原音频包的时间戳定位。另取一场旧的原画对照，单独推迟录音轨 120 ms，13 项结果均相应增加 120 ms。新六场的 69 项有效配对用另一种起音算法复算，最大差约 1 ms。一次在源片 95 ms 即停止的启动预检未计入六场。真机验收应在成功增强的同一部手机上加原画对照，区分录屏音轨与扬声器、屏幕的实际输出。
+
+[下载逐标记 CSV（含未计分项及单列旧对照）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8cf069cf36965d8256bce05524dc24a6/virtual-av-pairs.csv) · [下载复核包：虚拟音轨、时间戳、画面编号采样、同帧对照及复算脚本（约 281 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/efe135a1fcd1445c2756c050090c4f27/media3-marked-output-evidence.zip)。解压后运行 `python3 verify.py`（需 FFmpeg）；六场新数据与旧对照分别统计。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 在主干 `334c9ed8384e` 的 CMP 宿主（`:demo:androidApp`）上，只添加 Google 增强客户端 `16.0.0-beta09`，arm64 debug APK 比原包增加 **33,010 字节（32.24 KiB）**。这是打进宿主的增量；没有调用增强 API，也没有安装 APK 或下载设备侧模块。
