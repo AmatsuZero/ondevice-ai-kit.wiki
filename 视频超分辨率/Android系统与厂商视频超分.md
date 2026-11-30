@@ -94,6 +94,22 @@
 
 [下载全部型号、未匹配键和阴性对照（CSV，约 8 KB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/61b634f80e8b0090a5e027bc3727c62e/google-enhancement-play-models-20261130.csv)。原表更新于 2026-11-29，原始 UTF-16 CSV 的 [Google 对象版本](https://storage.googleapis.com/play_public/supported_devices.csv?generation=1795953874070688)已核对 SHA-256。逐条表中 `scope=sdk` 是增强 SDK 名单，`scope=control` 是额外对照；不要将两类合计成支持数。
 
+### 云真机：先找哪台（2026-11-30）
+
+**在 Android Studio 里先找 Galaxy S25+ 的 `pa2q/36`，其次找 Galaxy S24 的 `e1s/36`。** 下表把[Google 云设备目录](https://docs.cloud.google.com/developer-device-platform/device-catalog)和[官方 Android CLI](https://developer.android.com/tools/agents/android-cli/commands/device_remote)的代号对应到 Play 认证型号，再核对当前研究 APK（beta09）和 beta10 的清单。斜线后是 Android API 级别。两版 SDK 对表内这些候选给出的型号匹配结果相同。
+
+| 要在 Studio 找的机型 | 型号证据 | 对下一次实验的意义 |
+|---|---|---|
+| Galaxy S25+ · `pa2q/36` | 同代号的 6 个 Play 型号全部命中：SM-S9360、SM-S936B、SM-S936N、SM-S936U、SM-S936U1、SM-S936W。 | 首选。另一个同名条目 `pa2qxxx/36` 没有精确代号匹配，不能借用这六个型号的结论。 |
+| Galaxy S24 · `e1s/36` | SM-S921B、SM-S921N 均命中。 | 首选没有库存时选它。名字相同的 `e1q/36` 仅 4/6 命中，拿到后要先看型号。 |
+| Xiaomi 14 · `houji/35` | 同一代号有 23127PN0CG、23127PN0CC，仅前者命中。 | 若要在与 Pixel 9a 同一 Android API 级别测试另一品牌，先核对后缀。CC 版可测回退，不能替代 G 版验证增强。 |
+
+官方 CLI 1.1.16919734 的 `device remote models` 返回 199 个代号/API 组合。与网页目录交叉核对后，158 条属于非 Google 品牌的 Android 实体手机，且列有串流功能。其中 11 条的已知 Play 型号全部命中、10 条部分命中、93 条能映射到 Play 但没有型号命中、44 条无法按厂商和代号精确映射。数量按**代号/API 组合**统计，同一手机不同系统版本可占多条；无法映射保留为未知。CLI 本次只列到 OPPO A38 和 A79 5G，没有 Reno15 或 vivo；[Studio 也提供厂商设备实验室](https://developer.android.com/studio/run/android-device-streaming#available-devices)，所以这不排除其他借机渠道。
+
+这是选机顺序，不代表 Spark 项目实时有库存，也不证明厂商自有 API 或 Google 增强可用。上次归还后 Studio 显示已用约 28/30 分钟，本次只读目录、未预约。下次先在 Studio 核对免费余量；拿到设备先用 `adb shell getprop ro.product.model` 核对实际型号，再查 GMS 增强模块，最后用同片原画／增强对照确认有可见的增强输出。若拿到未命中型号，记录回退并及时归还。
+
+[下载 158 条云机筛选明细（CSV）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dc9900dc5c068cdc5f4f75d011513979/android-streaming-sr-models.csv) · [查询口径、来源和 SHA-256（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/064a7d0d6d24abcf752d41aa961eca4b/android-streaming-sr-sources.json)
+
 ## 下一轮什么结果会改变选型
 
 1. **先补实拍。** 同一设备、同一运动片按原画 A → 只开启超分 B → 原画 A′ 取图。A 先保存基线，只有 B 请求安装模块。每次同时保留应用取图和系统合成截图；先核验帧内容、透明度与视频矩形，再和同帧双三次比较。

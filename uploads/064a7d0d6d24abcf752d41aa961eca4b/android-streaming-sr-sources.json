@@ -1,0 +1,29 @@
+{
+  "asOf": "2026-11-30",
+  "catalogURL": "https://docs.cloud.google.com/developer-device-platform/device-catalog?hl=en",
+  "catalogWebSourceBytes": 229563,
+  "catalogWebSourceSha256": "2fa7b0e326df3ccbc96262045de4f01627a7f8638d93172d5ee443a8b9ba2b9f",
+  "catalogWebRowsAllPlatforms": 274,
+  "cliCommand": "android-cli device remote models",
+  "cliReference": "https://developer.android.com/tools/agents/android-cli/commands/device_remote",
+  "cliListedCodenameAPIPairs": 199,
+  "cliStdoutSha256": "e53555f1e1b62b3c503c0f4aba61f4f6a14bb3800a231fcd00f992861537a387",
+  "playCatalogURL": "https://storage.googleapis.com/play_public/supported_devices.csv?generation=1795953874070688",
+  "playCatalogSha256": "aa7abb922f0b642ac70fc008099c2b365d48e4b8c9eb8f9243d2e655dc96c550",
+  "clientModelListSha256": "cf2a34ef7b3bf2c8511d1106c99851c8029801b5f82f415a1e0e5c449fd13baa",
+  "nonGooglePhysicalStreamingAndroidPhoneRowsConfirmedInCLI": 158,
+  "counts": {
+    "no_listed_match": 93,
+    "unmapped": 44,
+    "all_listed_match": 11,
+    "mixed": 10
+  },
+  "sqlVerifiedCloudPlayPairsIncludingUnmapped": 541,
+  "sql": "SELECT DISTINCT c.id,p.model,coalesce(s.b09,0),coalesce(s.b10,0) FROM cloud c\nLEFT JOIN play p ON lower(c.make)=lower(p.brand) AND lower(c.dev)=lower(p.dev)\nLEFT JOIN sdk s ON lower(p.model)=s.key\nWHERE c.hw='PHYSICAL' AND c.form='PHONE' AND c.os LIKE 'Android %' AND lower(c.make)<>'google'\nAND instr(','||replace(c.product,', ',',')||',', ',Streaming,')>0 ORDER BY 1,2",
+  "sha256csv": "dc9900dc5c068cdc5f4f75d0115139798f431397068e7116f0693b40e7e74509",
+  "differentBeta09VsBeta10MatchesInTheseRows": 0,
+  "limits": "Counts are codename/OS entries, not unique phones or business coverage. Missing aliases are unknown. Catalog and CLI listing do not establish live inventory, Spark quota, SDK availability or runtime success. No reservation.",
+  "officialCliVersion": "1.1.16919734",
+  "lastRecordedSparkMinutesUsed": 28,
+  "liveSparkBalanceCheckedDuringThisCatalogRead": false
+}

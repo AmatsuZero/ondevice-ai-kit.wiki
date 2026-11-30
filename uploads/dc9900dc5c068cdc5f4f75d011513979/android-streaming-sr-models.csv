@@ -1,0 +1,159 @@
+streaming_catalog_id,manufacturer,retail_name,cli_codename_api,play_models_same_brand_codename,beta09_exact_models,beta10_exact_models,status
+a03su-33,Samsung,Galaxy A03s,a03su/33,SM-A037U;SM-A037U1;SM-A037W;SM-S134DL;SM-S135DL,,,no_listed_match
+a03sutfn-33,Samsung,Galaxy A03s,a03sutfn/33,,,,unmapped
+a04s-34,Samsung,Galaxy A04s,a04s/34,SM-A047F;SM-A047M,,,no_listed_match
+a05s-35,Samsung,Galaxy A05s,a05s/35,SM-A057F;SM-A057G;SM-A057M;SM-E145F;SM-M145F,,,no_listed_match
+a05sub-35,Samsung,Galaxy A05s,a05sub/35,,,,unmapped
+a06-35,Samsung,Galaxy A06,a06/35,SM-A065F;SM-A065M,,,no_listed_match
+a13-34,Samsung,Galaxy A13,a13/34,SM-A135F;SM-A135M;SM-A135N;SM-A135U;SM-A135U1,,,no_listed_match
+a13x-33,Samsung,Galaxy A13 5G,a13x/33,SM-A136B;SM-A136M;SM-A136S;SM-A136U;SM-A136U1;SM-A136W;SM-M136B;SM-S136DL,,,no_listed_match
+a14m-34,Samsung,Galaxy A14,a14m/34,SM-A145P;SM-A145R,,,no_listed_match
+a14xmsq-35,Samsung,Galaxy A14 5G,a14xmsq/35,,,,unmapped
+a14xmtfn-35,Samsung,Galaxy A14 5G,a14xmtfn/35,,,,unmapped
+a15-34,Samsung,Galaxy A15,a15/34,SM-A155F;SM-A155M;SM-A155N,,,no_listed_match
+a15x-34,Samsung,Galaxy A15 5G,a15x/34,SM-A1560;SM-A156B;SM-A156E;SM-A156L;SM-A156M;SM-A156U;SM-A156U1;SM-A156W;SM-S156V,,,no_listed_match
+a15x-36,Samsung,Galaxy A15 5G,a15x/36,SM-A1560;SM-A156B;SM-A156E;SM-A156L;SM-A156M;SM-A156U;SM-A156U1;SM-A156W;SM-S156V,,,no_listed_match
+a15xtfn-36,Samsung,Galaxy A15 5G,a15xtfn/36,,,,unmapped
+a16-35,Samsung,Galaxy A16,a16/35,SM-A165F;SM-A165M;SM-A165N,,,no_listed_match
+a16x-34,Samsung,Galaxy A16 5G,a16x/34,SM-A1660;SM-A166B;SM-A166E;SM-A166L;SM-A166M;SM-A166U;SM-A166U1;SM-A166W;SM-S166V,,,no_listed_match
+a16x-36,Samsung,Galaxy A16 5G,a16x/36,SM-A1660;SM-A166B;SM-A166E;SM-A166L;SM-A166M;SM-A166U;SM-A166U1;SM-A166W;SM-S166V,,,no_listed_match
+a16xeea-35,Samsung,Galaxy A16 5G,a16xeea/35,,,,unmapped
+a21-31,Samsung,Galaxy A21,a21/31,SM-A215U;SM-A215U1;SM-A215W;SM-S215DL,,,no_listed_match
+a23xq-34,Samsung,Galaxy A23 5G,a23xq/34,SM-A2360;SM-A236B;SM-A236E;SM-A236M;SM-A236U;SM-A236U1;SM-A236V;SM-S236DL;SM-S237VL,,,no_listed_match
+a26x-36,Samsung,Galaxy A26 5G,a26x/36,SM-A266B;SM-A266U;SM-A266U1;SM-S266V,,,no_listed_match
+a31-31,Samsung,Galaxy A31,a31/31,SM-A315F;SM-A315G;SM-A315N,,,no_listed_match
+a32-33,Samsung,Galaxy A32,a32/33,SM-A325F;SM-A325M;SM-A325N,,,no_listed_match
+a34x-36,Samsung,Galaxy A34 5G,a34x/36,SM-A3460;SM-A346B;SM-A346E;SM-A346M;SM-A346N,,,no_listed_match
+a35x-34,Samsung,Galaxy A35 5G,a35x/34,SM-A3560;SM-A356B;SM-A356E;SM-A356N;SM-A356U;SM-A356U1;SM-A356W;SM-S356V,,,no_listed_match
+a35x-35,Samsung,Galaxy A35 5G,a35x/35,SM-A3560;SM-A356B;SM-A356E;SM-A356N;SM-A356U;SM-A356U1;SM-A356W;SM-S356V,,,no_listed_match
+a35x-36,Samsung,Galaxy A35 5G,a35x/36,SM-A3560;SM-A356B;SM-A356E;SM-A356N;SM-A356U;SM-A356U1;SM-A356W;SM-S356V,,,no_listed_match
+a36xq-35,Samsung,Galaxy A36 5G,a36xq/35,SM-A3660;SM-A366B;SM-A366E;SM-A366N;SM-A366Q;SM-A366U;SM-A366U1;SM-A366W;SM-S366V,,,no_listed_match
+a36xq-36,Samsung,Galaxy A36 5G,a36xq/36,SM-A3660;SM-A366B;SM-A366E;SM-A366N;SM-A366Q;SM-A366U;SM-A366U1;SM-A366W;SM-S366V,,,no_listed_match
+a402so-34,Sony,Xperia 10 VI,A402SO/34,A402SO,,,no_listed_match
+a52xq-34,Samsung,Galaxy A52 5G,a52xq/34,SM-A5260;SM-A526B;SM-A526N;SM-A526U;SM-A526U1;SM-A526W,,,no_listed_match
+a54xue-36,Samsung,Galaxy A54 5G,a54xue/36,,,,unmapped
+a55xzh-36,Samsung,Galaxy A55 5G,a55xzh/36,,,,unmapped
+a56x-35,Samsung,Galaxy A56 5G,a56x/35,SM-A5660;SM-A566B;SM-A566E;SM-A566S;SM-A566U1;SM-A566W,,,no_listed_match
+arcfox-34,Motorola,motorola razr plus 2024,arcfox/34,XT2451-4;motorola razr 40 ultra;motorola razr 50 ultra;motorola razr plus 2023;motorola razr plus 2024;motorola razr plus 2025,,,no_listed_match
+aruba-30,Motorola,moto e20,aruba/30,Lenovo K14;aruba;moto e20,,,no_listed_match
+austin-33,Motorola,moto g 5G (2022),austin/33,moto g 5G (2022);moto g pure,,,no_listed_match
+b0q-33,Samsung,Galaxy S22 Ultra,b0q/33,SM-S9080;SM-S908E;SM-S908N;SM-S908U;SM-S908U1;SM-S908W,SM-S9080;SM-S908E;SM-S908N;SM-S908U;SM-S908U1;SM-S908W,SM-S9080;SM-S908E;SM-S908N;SM-S908U;SM-S908U1;SM-S908W,all_listed_match
+b0q-36,Samsung,Galaxy S22 Ultra,b0q/36,SM-S9080;SM-S908E;SM-S908N;SM-S908U;SM-S908U1;SM-S908W,SM-S9080;SM-S908E;SM-S908N;SM-S908U;SM-S908U1;SM-S908W,SM-S9080;SM-S908E;SM-S908N;SM-S908U;SM-S908U1;SM-S908W,all_listed_match
+b0qksx-36,Samsung,Galaxy S22 Ultra,b0qksx/36,,,,unmapped
+b0qxxx-36,Samsung,Galaxy S22 Ultra,b0qxxx/36,,,,unmapped
+b4qsqw-36,Samsung,Galaxy Z Flip4,b4qsqw/36,,,,unmapped
+b5qsqw-36,Samsung,Galaxy Z Flip5,b5qsqw/36,,,,unmapped
+b5qxeea-36,Samsung,Galaxy Z Flip5,b5qxeea/36,,,,unmapped
+b6q-34,Samsung,Galaxy Z Flip6,b6q/34,SM-F7410;SM-F741B;SM-F741N;SM-F741Q;SM-F741U;SM-F741U1;SM-F741W;SM-W7025,,,no_listed_match
+b6qksx-36,Samsung,Galaxy Z Flip6,b6qksx/36,,,,unmapped
+b6qsqw-36,Samsung,Galaxy Z Flip6,b6qsqw/36,,,,unmapped
+b8q-37,Samsung,Galaxy Z Flip8,b8q/37,SC-55G;SCG40;SM-F7760;SM-F776C;SM-F776Q;SM-F776U;SM-F776U1;SM-F776W;SM-F776Z,,,no_listed_match
+c1q-33,Samsung,Galaxy Note20 5G,c1q/33,SM-N9810;SM-N981N;SM-N981U;SM-N981U1;SM-N981W,,,no_listed_match
+c1qksw-33,Samsung,Galaxy Note20 5G,c1qksw/33,,,,unmapped
+c2q-33,Samsung,Galaxy Note20 Ultra 5G,c2q/33,SM-N9860;SM-N986N;SM-N986U;SM-N986U1;SM-N986W,,,no_listed_match
+c2qksw-33,Samsung,Galaxy Note20 Ultra 5G,c2qksw/33,,,,unmapped
+c2s-33,Samsung,Galaxy Note20 Ultra 5G,c2s/33,SM-N985F;SM-N986B,,,no_listed_match
+cancun-34,Motorola,moto g14,cancun/34,cancun;moto g14,,,no_listed_match
+cuscoi-35,Motorola,moto g96 5G,cuscoi/35,moto g stylus 5G - 2023;moto g96 5G;motorola edge 50 fusion,,,no_listed_match
+dm1q-35,Samsung,Galaxy S23,dm1q/35,SM-S9110;SM-S911B;SM-S911C;SM-S911N;SM-S911U;SM-S911U1;SM-S911W,SM-S9110;SM-S911B;SM-S911N;SM-S911U;SM-S911U1;SM-S911W,SM-S9110;SM-S911B;SM-S911N;SM-S911U;SM-S911U1;SM-S911W,mixed
+dm1q-sm-s911u-36,Samsung,Galaxy S23,dm1q-SM-S911U/36,,,,unmapped
+dm1qcsx-36,Samsung,Galaxy S23,dm1qcsx/36,,,,unmapped
+dm2q-34,Samsung,Galaxy S23+,dm2q/34,SM-S9160;SM-S916B;SM-S916N;SM-S916U;SM-S916U1;SM-S916W,SM-S9160;SM-S916B;SM-S916N;SM-S916U;SM-S916U1;SM-S916W,SM-S9160;SM-S916B;SM-S916N;SM-S916U;SM-S916U1;SM-S916W,all_listed_match
+dm2qksx-36,Samsung,Galaxy S23+,dm2qksx/36,,,,unmapped
+dm3q-34,Samsung,Galaxy S23 Ultra,dm3q/34,SM-S9180;SM-S918B;SM-S918N;SM-S918Q;SM-S918U;SM-S918U1;SM-S918W,SM-S9180;SM-S918B;SM-S918N;SM-S918Q;SM-S918U;SM-S918U1;SM-S918W,SM-S9180;SM-S918B;SM-S918N;SM-S918Q;SM-S918U;SM-S918U1;SM-S918W,all_listed_match
+dm3qksx-36,Samsung,Galaxy S23 Ultra,dm3qksx/36,,,,unmapped
+dubai-34,Motorola,motorola edge 30,dubai/34,moto g200 5G;motorola edge 30,,,no_listed_match
+e1q-34,Samsung,Galaxy S24,e1q/34,SM-S9210;SM-S921E;SM-S921Q;SM-S921U;SM-S921U1;SM-S921W,SM-S9210;SM-S921U;SM-S921U1;SM-S921W,SM-S9210;SM-S921U;SM-S921U1;SM-S921W,mixed
+e1q-36,Samsung,Galaxy S24,e1q/36,SM-S9210;SM-S921E;SM-S921Q;SM-S921U;SM-S921U1;SM-S921W,SM-S9210;SM-S921U;SM-S921U1;SM-S921W,SM-S9210;SM-S921U;SM-S921U1;SM-S921W,mixed
+e1s-36,Samsung,Galaxy S24,e1s/36,SM-S921B;SM-S921N,SM-S921B;SM-S921N,SM-S921B;SM-S921N,all_listed_match
+e2q-36,Samsung,Galaxy S24+,e2q/36,SM-S9260;SM-S926U;SM-S926U1;SM-S926W,SM-S9260;SM-S926U;SM-S926U1;SM-S926W,SM-S9260;SM-S926U;SM-S926U1;SM-S926W,all_listed_match
+e2s-36,Samsung,Galaxy S24+,e2s/36,SM-S926B;SM-S926N,SM-S926B;SM-S926N,SM-S926B;SM-S926N,all_listed_match
+e2sksx-36,Samsung,Galaxy S24+,e2sksx/36,,,,unmapped
+e3q-34,Samsung,Galaxy S24 Ultra,e3q/34,SM-S9280;SM-S928B;SM-S928N;SM-S928Q;SM-S928U;SM-S928U1;SM-S928W,SM-S9280;SM-S928B;SM-S928N;SM-S928U;SM-S928U1;SM-S928W,SM-S9280;SM-S928B;SM-S928N;SM-S928U;SM-S928U1;SM-S928W,mixed
+e3q-36,Samsung,Galaxy S24 Ultra,e3q/36,SM-S9280;SM-S928B;SM-S928N;SM-S928Q;SM-S928U;SM-S928U1;SM-S928W,SM-S9280;SM-S928B;SM-S928N;SM-S928U;SM-S928U1;SM-S928W,SM-S9280;SM-S928B;SM-S928N;SM-S928U;SM-S928U1;SM-S928W,mixed
+e3qcsx-36,Samsung,Galaxy S24 Ultra,e3qcsx/36,,,,unmapped
+e3qksx-36,Samsung,Galaxy S24 Ultra,e3qksx/36,,,,unmapped
+f01l-27,FUJITSU,F-01L,F01L/27,F-01L,,,no_listed_match
+fogona-34,Motorola,moto g play - 2024,fogona/34,moto g play - 2024;motorola edge 40 pro,,,no_listed_match
+fogorow-34,Motorola,moto g24,fogorow/34,moto g24;moto g24 power,,,no_listed_match
+fogos-34,Motorola,moto g34 5G,fogos/34,XT2363-4;moto g34 5G;moto g34 5GP;moto g45 5G;moto g53 5G,,,no_listed_match
+frogger-36,Nothing,Nothing Phone (4a),Frogger/36,A069,,,no_listed_match
+g0q-34,Samsung,Galaxy S22+,g0q/34,SM-S9060;SM-S906E;SM-S906N;SM-S906U;SM-S906U1;SM-S906W,SM-S9060;SM-S906E;SM-S906N;SM-S906U;SM-S906U1;SM-S906W,SM-S9060;SM-S906E;SM-S906N;SM-S906U;SM-S906U1;SM-S906W,all_listed_match
+g0q-36,Samsung,Galaxy S22+,g0q/36,SM-S9060;SM-S906E;SM-S906N;SM-S906U;SM-S906U1;SM-S906W,SM-S9060;SM-S906E;SM-S906N;SM-S906U;SM-S906U1;SM-S906W,SM-S9060;SM-S906E;SM-S906N;SM-S906U;SM-S906U1;SM-S906W,all_listed_match
+g0qksx-36,Samsung,Galaxy S22+,g0qksx/36,,,,unmapped
+gnevan-33,Motorola,moto g stylus (2023),gnevan/33,moto g 5G (2022);moto g stylus (2023),,,no_listed_match
+gta4lwifi-31,Samsung,Galaxy Tab A7,gta4lwifi/31,SM-T500,,,no_listed_match
+gta9pwifi-34,Samsung,Galaxy Tab A9+,gta9pwifi/34,SM-X210;SM-X210R,,,no_listed_match
+gts7lwifi-33,Samsung,Galaxy Tab S7,gts7lwifi/33,SM-T870,,,no_listed_match
+gts7xllite-34,Samsung,Galaxy Tab S7 FE 5G,gts7xllite/34,SM-T735;SM-T735C;SM-T735N;SM-T736B;SM-T736N;SM-T737;SM-T738U,,,no_listed_match
+gts7xlwifi-33,Samsung,Galaxy Tab S7+,gts7xlwifi/33,SM-T970,,,no_listed_match
+gts9fe-34,Samsung,Galaxy Tab S9 FE 5G,gts9fe/34,SM-X516B;SM-X516C;SM-X516N;SM-X518U,,,no_listed_match
+gts9wifi-34,Samsung,Galaxy Tab S9,gts9wifi/34,SM-X710,,,no_listed_match
+guamna-30,Motorola,moto g play (2021),guamna/30,moto g play (2021);moto g play (XT2093DL),,,no_listed_match
+guamp-30,Motorola,moto g(9) play,guamp/30,moto g(9);moto g(9) play,,,no_listed_match
+h8q-37,Samsung,Galaxy Z Fold8,h8q/37,SC-57G;SCG41;SM-F9710;SM-F971B;SM-F971C;SM-F971N;SM-F971Q;SM-F971U;SM-F971U1;SM-F971W;SM-F971Z,,,no_listed_match
+houji-35,Xiaomi,Xiaomi 14,houji/35,23127PN0CC;23127PN0CG,23127PN0CG,23127PN0CG,mixed
+infinix-x6525-33,INFINIX MOBILITY LIMITED,Infinix SMART 8,Infinix-X6525/33,,,,unmapped
+java-30,Motorola,Motorola G20,java/30,Lenovo K13 Note;moto g(20);moto g20,,,no_listed_match
+kansas-35,Motorola,moto g - 2025,kansas/35,moto g - 2025;moto g play - 2024,,,no_listed_match
+lamul-35,Motorola,moto g05,lamul/35,lamu_g;moto g05,,,no_listed_match
+lion-34,Motorola,moto g04,lion/34,lion;moto g04;moto g04s,,,no_listed_match
+lyriq-34,Motorola,motorola edge 40,lyriq/34,moto g 5G (2022);motorola edge 40,,,no_listed_match
+m1q-36,Samsung,Galaxy S26,m1q/36,SC-51G;SCG36;SM-S9420;SM-S942C;SM-S942Q;SM-S942U;SM-S942U1;SM-S942W;SM-S942Z,SM-S9420;SM-S942U;SM-S942U1;SM-S942W,SM-S9420;SM-S942U;SM-S942U1;SM-S942W,mixed
+m2q-36,Samsung,Galaxy S26+,m2q/36,SC-52G;SCG38;SM-S9470;SM-S947C;SM-S947Q;SM-S947U;SM-S947U1;SM-S947W;SM-S947Z,SM-S9470;SM-S947U;SM-S947U1;SM-S947W,SM-S9470;SM-S947U;SM-S947U1;SM-S947W,mixed
+malmo-36,Motorola,moto g85 5G,malmo/36,XT2427-4;moto g85 5G;motorola edge 40 pro,,,no_listed_match
+manaus-34,Motorola,motorola edge 40 neo,manaus/34,motorola edge (2022);motorola edge 40 neo,,,no_listed_match
+maui-33,Motorola,moto g play - 2023,maui/33,,,,unmapped
+o1q-34,Samsung,Galaxy S21 5G,o1q/34,SM-G9910;SM-G991Q;SM-G991U1;SM-G991W,,,no_listed_match
+o1q-35,Samsung,Galaxy S21 5G,o1q/35,SM-G9910;SM-G991Q;SM-G991U1;SM-G991W,,,no_listed_match
+o1s-35,Samsung,Galaxy S21 5G,o1s/35,SM-G991B;SM-G991N,,,no_listed_match
+op535dl1-34,OnePlus,OnePlus Nord CE 2 Lite 5G,OP535DL1/34,CPH2381;CPH2409,,,no_listed_match
+op5552l1-34,OnePlus,OnePlus 10T 5G,OP5552L1/34,CPH2413;CPH2415;CPH2417;CPH2419,,,no_listed_match
+op573dl1-34,OPPO,A79 5G,OP573DL1/34,A303OP;CPH2553;CPH2557,,,no_listed_match
+op5759l1-34,OPPO,A38,OP5759L1/34,CPH2579,,,no_listed_match
+p3q-35,Samsung,Galaxy S21 Ultra 5G,p3q/35,SM-G9980;SM-G998U;SM-G998U1;SM-G998W,,,no_listed_match
+p3s-35,Samsung,Galaxy S21 Ultra 5G,p3s/35,SM-G998B;SM-G998N,,,no_listed_match
+pa1qksx-36,Samsung,Galaxy S25,pa1qksx/36,,,,unmapped
+pa1qsqw-36,Samsung,Galaxy S25,pa1qsqw/36,,,,unmapped
+pa2q-36,Samsung,Galaxy S25+,pa2q/36,SM-S9360;SM-S936B;SM-S936N;SM-S936U;SM-S936U1;SM-S936W,SM-S9360;SM-S936B;SM-S936N;SM-S936U;SM-S936U1;SM-S936W,SM-S9360;SM-S936B;SM-S936N;SM-S936U;SM-S936U1;SM-S936W,all_listed_match
+pa2qxxx-36,Samsung,Galaxy S25+,pa2qxxx/36,,,,unmapped
+pa3q-35,Samsung,Galaxy S25 Ultra,pa3q/35,SM-S9380;SM-S938B;SM-S938N;SM-S938Q;SM-S938U;SM-S938U1;SM-S938W;SM-S938Z,SM-S9380;SM-S938B;SM-S938N;SM-S938U;SM-S938U1;SM-S938W,SM-S9380;SM-S938B;SM-S938N;SM-S938U;SM-S938U1;SM-S938W,mixed
+pa3q-36,Samsung,Galaxy S25 Ultra,pa3q/36,SM-S9380;SM-S938B;SM-S938N;SM-S938Q;SM-S938U;SM-S938U1;SM-S938W;SM-S938Z,SM-S9380;SM-S938B;SM-S938N;SM-S938U;SM-S938U1;SM-S938W,SM-S9380;SM-S938B;SM-S938N;SM-S938U;SM-S938U1;SM-S938W,mixed
+penang-34,Motorola,moto g53 5G,penang/34,XT2335-3;moto g stylus 5G (2022);moto g53 5G;moto g53j 5G;moto g53s 5G;moto g53y 5G,,,no_listed_match
+psq-35,Samsung,Galaxy S25 Edge,psq/35,SM-S9370;SM-S937B;SM-S937N;SM-S937U;SM-S937U1;SM-S937W,,,no_listed_match
+psqsqw-36,Samsung,Galaxy S25 Edge,psqsqw/36,,,,unmapped
+q2qsqw-35,Samsung,Galaxy Z Fold3 5G,q2qsqw/35,,,,unmapped
+q4qksx-36,Samsung,Galaxy Z Fold4,q4qksx/36,,,,unmapped
+q5q-34,Samsung,Galaxy Z Fold5,q5q/34,SM-F9460;SM-F946B;SM-F946N;SM-F946Q;SM-F946U;SM-F946U1;SM-F946W,,,no_listed_match
+q5qksx-36,Samsung,Galaxy Z Fold5,q5qksx/36,,,,unmapped
+q6q-34,Samsung,Galaxy Z Fold6,q6q/34,SM-F9560;SM-F956B;SM-F956N;SM-F956Q;SM-F956U;SM-F956U1;SM-F956W,,,no_listed_match
+q6qksx-36,Samsung,Galaxy Z Fold6,q6qksx/36,,,,unmapped
+q6qsqw-36,Samsung,Galaxy Z Fold6,q6qsqw/36,,,,unmapped
+q7mq-36,Samsung,Galaxy Z TriFold,q7mq/36,SM-F9680;SM-F968B;SM-F968N;SM-F968U1,,,no_listed_match
+r0q-36,Samsung,Galaxy S22,r0q/36,SM-S9010;SM-S901E;SM-S901N;SM-S901U;SM-S901U1;SM-S901W,SM-S9010;SM-S901E;SM-S901N;SM-S901U;SM-S901U1;SM-S901W,SM-S9010;SM-S901E;SM-S901N;SM-S901U;SM-S901U1;SM-S901W,all_listed_match
+r0qcsx-36,Samsung,Galaxy S22,r0qcsx/36,,,,unmapped
+r0qksx-36,Samsung,Galaxy S22,r0qksx/36,,,,unmapped
+r11q-34,Samsung,Galaxy S23 FE,r11q/34,SM-S7110;SM-S711U;SM-S711U1;SM-S711W,,,no_listed_match
+r11qcs-36,Samsung,Galaxy S23 FE,r11qcs/36,,,,unmapped
+r11s-36,Samsung,Galaxy S23 FE,r11s/36,SM-S711B;SM-S711N,,,no_listed_match
+r8q-33,Samsung,Galaxy S20 FE 5G,r8q/33,SM-G780G;SM-G7810;SM-G781B;SM-G781N;SM-G781U;SM-G781U1;SM-G781V;SM-G781W,,,no_listed_match
+r8qcsx-33,Samsung,Galaxy S20 FE 5G,r8qcsx/33,,,,unmapped
+r8qksx-33,Samsung,Galaxy S20 FE 5G,r8qksx/33,,,,unmapped
+r9q-36,Samsung,Galaxy S21 FE 5G,r9q/36,SM-G9900;SM-G990B;SM-G990B2;SM-G990U;SM-G990U1;SM-G990U2;SM-G990U3;SM-G990W;SM-G990W2,,,no_listed_match
+r9q-sm-g990u-36,Samsung,Galaxy S21 FE 5G,r9q-SM-G990U/36,,,,unmapped
+r9q2csx-36,Samsung,Galaxy S21 FE 5G,r9q2csx/36,,,,unmapped
+re58c2-35,realme,realme C53,RE58C2/35,RMX3760,,,no_listed_match
+rmx3231-30,realme,RMX3231,RMX3231/30,RMX3231,,,no_listed_match
+sc-51c-36,Samsung,Galaxy S22,SC-51C/36,SC-51C,,,no_listed_match
+sc-51e-36,Samsung,Galaxy S24,SC-51E/36,SC-51E,,,no_listed_match
+sc-53c-36,Samsung,Galaxy A53 5G,SC-53C/36,SC-53C,,,no_listed_match
+scg13-36,Samsung,Galaxy S22,SCG13/36,SCG13,,,no_listed_match
+sh-01l-28,SHARP,AQUOS sense2 SH-01L,SH-01L/28,SH-01L,,,no_listed_match
+t2q-34,Samsung,Galaxy S21+ 5G,t2q/34,SM-G9960;SM-G996U;SM-G996U1;SM-G996W,,,no_listed_match
+t2q-35,Samsung,Galaxy S21+ 5G,t2q/35,SM-G9960;SM-G996U;SM-G996U1;SM-G996W,,,no_listed_match
+tecno-bf6-31,TECNO,TECNO POP 7,TECNO-BF6/31,TECNO BF6,,,no_listed_match
+tecno-bg6-33,TECNO MOBILE LIMITED,SPARK Go 2024,TECNO-BG6/33,,,,unmapped
+tecno-ki5k-31,TECNO,TECNO SPARK 10C,TECNO-KI5k/31,TECNO KI5k,,,no_listed_match
+xcover7-34,Samsung,Galaxy XCover7,xcover7/34,SM-G556B,,,no_listed_match
+y2q-33,Samsung,Galaxy S20+ 5G,y2q/33,SM-G9860;SM-G986N;SM-G986U;SM-G986U1;SM-G986W,,,no_listed_match
+z3q-33,Samsung,Galaxy S20 Ultra 5G,z3q/33,SM-G9880;SM-G988N;SM-G988Q;SM-G988U;SM-G988U1;SM-G988W,,,no_listed_match
