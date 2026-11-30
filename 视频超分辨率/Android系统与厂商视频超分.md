@@ -21,6 +21,7 @@
 | 问题 | 同机对照 | 可以据此判断什么 |
 |---|---|---|
 | 合成静帧是否更接近参考？ | 同帧端侧原画 **24.64 dB**，Google 增强 **32.03 dB**；相同参考下的主机双三次 **35.81 dB**。 | 增强高于这次原画，低于这次插值对照。静帧仅测一帧；不同读图路径的几何也会影响分数。 |
+| 连续播放的合成帧更接近高清吗？ | 25 个匹配源帧的 720p 录屏中，原画 **37.77 dB**、Google 增强 **35.18 dB**（各自中位数）；增强 0/25 胜。 | 单张应用截图的收益没有在这组系统录屏复现；两者不能混算，实拍仍待有效增强画面。 |
 | 540p/30 编号片能否持续呈现？ | 无录屏、原片第 1–29 秒：原画 **840 / 28 = 30.00 次/秒**，增强 **764 / 28 = 27.29 次/秒**；关联呈现间隔 ≥55 ms 分别 **0 / 76 段**。 | 这是应用窗口与 SurfaceFlinger 关联的呈现事件。已提交的窗口帧虽均准时，仍存在长间隔。不能把差额直接称为面板丢帧。 |
 | 运动实拍画质能打分吗？ | 同一个目标帧，两次原画一致；增强有 25 个可与源时间匹配的回调，但应用取回的 PNG 全透明。 | 增强实拍**不评分**。时间戳相符不能替代非透明且内容对齐的画面。 |
 | 首次打开能立刻用吗？ | 同型号两次预约：一次约 **20 秒**就绪，另一次 **110 秒**内查询 37 次仍未安装、未进入播放。 | 首播不能等待模块；两次观察不能推算安装成功率。 |
@@ -40,6 +41,29 @@
 | 下段 (1296, 816) | ![下段 (1296, 816) 参考](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/1f2e54e258f05cfc8086c1d3aaa57185/crop-3-reference.png) | ![下段 (1296, 816) 原画](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/e3a9c1305cc8ffe9cf95eec5e130727e/crop-3-original.png) | ![下段 (1296, 816) Google](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b390272b06d941c81ad4695ba9525bad/crop-3-google.png) | ![下段 (1296, 816) 双三次](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b88db8e3e29c38fbe751e32eebc6b74c/crop-3-bicubic.png) |
 
 **下载完整 1920 × 1080 PNG：** [高清参考](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/5887bca9df36c3bde43a1caf884512bc/synthetic-reference.png) · [Pixel 原画 A / A′](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/696f65e01ce3f50fcc02dccbd32da9da/synthetic-original.png) · [Pixel Google 增强 B](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b70763e470e1c26083a55f30fd4fa81f/synthetic-google.png) · [主机双三次](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/5b16f7aa8ed14e7982ba390be23d7446/synthetic-bicubic.png)。两次原画文件字节一致。上表 24.64 / 32.03 / 35.81 dB 来自完整图，不是裁切区域的分数；本图也不能代表运动画质。
+
+### 连续播放的合成编号片：25 个同帧录屏与高清参考
+
+**在 Pixel 9a 的这段 540p/30 合成片上，Google 增强没有把 720p 系统录屏变得更接近高清参考。** 25 个配对源帧中，增强的亮度 PSNR 全部低于同机原画；逐对差值中位数为 **−2.58 dB**（范围 −3.20 至 −2.19）。这回答的是播放和录屏整条路径上的结果。上一项应用纹理截图的单帧增益不能外推到这里；两项并非同一素材、输出尺寸或取图方式。
+
+| 720p 输出，25 帧中位数 | 亮度 PSNR（dB，越高越好） | 亮度平均绝对误差（码值，越低越好） |
+|---|---:|---:|
+| 同机原画录屏 | 37.77 | 0.996 |
+| 同机 Google 增强录屏 | 35.18 | 1.169 |
+| 主机双线性插值 | 39.04 | 0.735 |
+| 主机双三次插值 | 40.36 | 0.631 |
+
+**配对和参考。** 先从原始 1080p 长测片重建 540p 输入：原工程的 `scale=960:540`、H.264 CRF 21、复制音轨命令，在 FFmpeg 9.0.2 下得到与存档逐字节相同的 2,501,076 字节文件（SHA-256 `e698bee8…fa67dcb`）。9.1 的重建不相同，未用作评分输入。编号版从该低清片生成。复用事先规定的每秒一个源帧号 `15 + 30k`；105、555、585、855、885 因缺失或重复排除，没有替补。其余 25 个编号在实际输入和两路原始录屏的码块中均独立解出。把高清参考故意错配到下一帧，25 次主机双三次的误差都变大。
+
+从 1616×720 原始 H.264 录屏固定裁出 (168, 0, 1280, 720) 视频区域，比较区为其中 [16, 96, 1264, 624)，不含编号和边框。直接使用有限范围 8 位 Y 码值，PSNR 峰值按 255 统一计算；高清参考以双三次缩至同一尺寸。改用 Pillow BOX 缩参考，增强仍为 0/25 胜，中位差 −2.48 dB。主机插值从同一编号输入直接生成，未经过设备合成和录屏编码；不能据此给手机上的插值后端排名。
+
+![第 15 帧同一区域的亮度：左上高清参考、右上 Pixel 原画、左下主机双三次、右下 Pixel 增强](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/f382de5302d670292db0146d88f0e76d/pixel9a-motion-pattern-frame015.png)
+
+**怎么看图。** 第一个合格源帧是 15；只按高清参考的边缘强度选取同一 256×160 区域（720p 视频内左上角 784, 416），四幅均为原大小的灰度码值。表格按完整比较区评分，不按此局部评分。
+
+[逐帧 CSV](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8c34b7fcc05a6cd58ecab3940615ead4/pixel9a-motion-pattern-scores.csv) · [下载复核包：175 张无损裁图、源文件哈希、完整测量脚本与汇总（8.8 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/f7257828f471e663667aa0edb108e7e1/pixel9a-motion-pattern-evidence.zip)。解压后用安装了 Pillow 的 Python 运行 `python3 verify.py`，可从裁图重算两种参考、五条路径的 250 项结果。
+
+**选型含义：** 这 25 个编号来自同一段合成片，不是 25 个独立场景。系统录屏还包含缩放和有损编码（原画约 6.01、增强约 6.78 Mbit/s），无法把差值全部归给增强算法，也不是手机物理面板或实拍运动的质量结论。现有证据支持 Demo 继续默认原画；下一次真机仍应在同场实拍中保留增强有效画面和原画对照。
 
 ### 运动实拍对照：为什么没有增强分数
 
