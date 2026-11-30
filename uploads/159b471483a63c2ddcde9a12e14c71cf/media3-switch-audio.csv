@@ -1,0 +1,5 @@
+trial,mode,apk_pause_request_ms,second_pause_request_ms,replacement_first_frame_after_checkpoint_ms,fallbacks,output_max_abs_frame_pts_discontinuity_ms,frames_with_pts_discontinuity_gt_2ms,output_low_switch_ms,output_low_second_ms,later_low_segments_ge50ms,baseline_rms,source_nominal_hz,steady_dominant_hz_425_to_455,steady_energy_pct_at_dominant_hz,clip_first_decoded_sample,switch_low_pts_span_ms,switch_sensitivity_min_ms,switch_sensitivity_max_ms
+1,control,658,174,483,0,337.78,526,620,130,0,67.9,440,441,28.8,32193,619.1,600,620
+2,attempt,930,180,750,1,114.78,523,910,160,0,67.81,440,439,30.8,54684,901.2,900,920
+3,attempt,875,183,701,1,39.78,555,870,150,0,67.8,440,439,58.7,60417,875.9,860,870
+4,control,739,178,561,0,183.78,557,710,160,0,67.82,440,437,22.8,51156,692.4,700,720

@@ -126,6 +126,23 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 [下载 158 条云机筛选明细（CSV）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dc9900dc5c068cdc5f4f75d011513979/android-streaming-sr-models.csv) · [查询口径、来源和 SHA-256（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/064a7d0d6d24abcf752d41aa961eca4b/android-streaming-sr-sources.json)
 
+## 模拟器回退原画时，声音停了多久
+
+在没有 Google Play 服务的 Android 16（API 36）模拟器上，同一 APK 播放一段带连续 440 Hz 测试音的 30 秒视频，约第 3 秒暂停并重建播放器。**即使直接恢复原画，也有 620、710 ms 的低电平；先尝试 Google 增强、报错后再恢复原画，两场分别为 910、870 ms。** 四场都播到了片尾。这说明当前探针能恢复播放，但这条重建路径会打断音频；不能用它估算产品无取证暂停时的断音，也不能推算真机增强耗时。
+
+| 场次（执行顺序） | 恢复路径 | 应用暂停至请求播放 | 录音中切换低电平 | 第二次只暂停取图的低电平 |
+| --- | --- | ---: | ---: | ---: |
+| 1 | 直接原画 | 658 ms | 620 ms | 130 ms |
+| 2 | 增强失败 → 原画 | 930 ms | 910 ms | 160 ms |
+| 3 | 增强失败 → 原画 | 875 ms | 870 ms | 150 ms |
+| 4 | 直接原画 | 739 ms | 710 ms | 160 ms |
+
+**怎么量的。** 用 Emulator 控制台的 `screenrecord` 录制模拟器输出，解码 WebM 内的 Vorbis 音轨为单声道 44.1 kHz PCM。以每场 10 ms 窗的 RMS 中位数为基线：低于 5% 且连续至少 50 ms 算一段低电平。在起音后 2.5–4.8 秒内寻找开始的最长低电平。源音轨的全部 10/20 ms 窗都高于自身基线的 10%；四场恢复后的 10–25 秒区段均未再检出 ≥50 ms 的低电平。改用 20 ms 窗及 2% / 10% 阈值复算，四场的切换时长分别落在 600–620、900–920、860–870、700–720 ms。
+
+**测量边界。** Media3 1.12.0-rc01 研究 APK 在切换前和新播放器首帧之后，各故意等待 150 ms 再截图；第二次暂停只取图，没有重建。两场尝试增强均报 `ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED`，各回退一次。表中时长按录音样本数计算，没有在容器时间戳间隙补零；按切换低电平两端的容器时间戳计算，四场分别约 619、901、876、692 ms。音轨为等频纯音，无法据此判定声音相对画面提前或落后，也无法识别是否重播了某一段。下轮真机应去掉取证用的暂停，并使用可定位的声音与画面标记。
+
+[下载四场测量 CSV](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/159b471483a63c2ddcde9a12e14c71cf/media3-switch-audio.csv) · [下载四段 7.5 秒合成音频、逐 10 ms 数据与源音轨校验（ZIP，约 345 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/bda4c0c130e4f9eeceefe554e1514fb0/media3-switch-audio-windows.zip)。压缩包中的 FLAC 保留录屏解码后的电平，未放大音量。研究 APK SHA-256：`555619dbeabf5afb4448b669cdcd9a68bb363254abbcf5ac4a664955430acf04`。
+
 ## 下一轮什么结果会改变选型
 
 1. **先补实拍。** 同一设备、同一运动片按原画 A → 只开启超分 B → 原画 A′ 取图。A 先保存基线，只有 B 请求安装模块。每次同时保留应用取图和系统合成截图；先核验帧内容、透明度与视频矩形，再和同帧双三次比较。
