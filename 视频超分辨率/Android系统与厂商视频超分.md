@@ -51,6 +51,36 @@
 
 片源：《Tears of Steel》（2012），© Blender Foundation，来自 [影片分享页](https://mango.blender.org/sharing/)，许可 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。测试使用裁取的短片，经缩小、加黑边和重编码；此处展示播放器取回的一帧。合成测试图与电影片段分开评价。
 
+## 播放样片：Pixel 原画、Google 增强与实拍输入
+
+前两段来自 Pixel 9a（Android 15）播放同一条 960×540 编号测试片时的两次系统录屏。两段都从源帧 315 播到 495，约 6 秒。左上方黑白条是帧号；视频只保留实际播放区域（1280×720），保留各自原有的帧间隔。录屏本身会改变节奏，两段也经过重新编码：可以用来核对播放内容，不能据此比较画质、吞吐或物理掉帧。
+
+### Pixel 9a 原画录屏
+
+播放器关闭增强，显示 540p 编号测试片。
+
+[![点击封面打开：Pixel 9a 原画录屏](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/979fca09e9388e969bb5f7e8ba6af2c3/pixel9a-original-poster.png)](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/40f9b45baa8b207f3c9abb07b659c577/pixel9a-original.mp4)
+
+[打开或下载 MP4 · 1280×720 · 约 6 秒 · 0.97 MB](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/40f9b45baa8b207f3c9abb07b659c577/pixel9a-original.mp4)
+
+### Pixel 9a Google 增强录屏
+
+同一台手机、同一段输入，播放器启用 Google 增强。
+
+[![点击封面打开：Pixel 9a Google 增强录屏](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/4c5bf2cdd71a71575c6157df6fa34ac1/pixel9a-google-poster.png)](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/eec911b4c5d4ab9545ff70ec3204f9d9/pixel9a-google.mp4)
+
+[打开或下载 MP4 · 1280×720 · 约 6 秒 · 1.12 MB](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/eec911b4c5d4ab9545ff70ec3204f9d9/pixel9a-google.mp4)
+
+### 运动实拍输入：《Tears of Steel》
+
+这是送入播放器的 960×540、24 fps 测试片。实拍增强的纹理读图全透明，目前没有可用于比较的增强输出视频。
+
+[![点击封面打开：运动实拍输入：《Tears of Steel》](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/479a48f72921bcff5b4e9a332f559963/tears-of-steel-input-poster.png)](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/6ae73ca85af6611bdf8fcfcd9fed5c76/tears-of-steel-input.mp4)
+
+[打开或下载 MP4 · 960×540 · 3 秒 · 0.42 MB](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/6ae73ca85af6611bdf8fcfcd9fed5c76/tears-of-steel-input.mp4)
+
+实拍片段来源：© Blender Foundation，《[Tears of Steel](https://mango.blender.org/sharing/)》（2012），[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。本实验截取 3 秒、去声、加黑边、缩小并重新编码。
+
 ## 海外借机：同名手机可能是不同型号
 
 **第一选择是 OPPO CPH2813。** [印度 Reno15 Pro Mini 5G](https://www.oppo.com/in/smartphones/series-reno/reno15-pro-mini/specs/) 和[越南 Reno15 Pro 5G](https://www.oppo.com/vn/smartphones/series-reno/reno15-pro/specs/)都是这个型号；[印度 Reno15 Pro 5G](https://www.oppo.com/in/smartphones/series-reno/reno15-pro/specs/) 却是 **CPH2811**。两款印度机器都用 Dimensity 8450，但只有 Mini 命中 Google 增强客户端的 beta09 / beta10 型号清单。能借两台就用同片验证增强和原画回退；若只有印度 Pro，不把它当作 Google 正例。借机时记录系统读出的型号和地区 ROM。
