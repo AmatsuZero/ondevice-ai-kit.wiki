@@ -167,6 +167,23 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 [下载四场测量 CSV](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/159b471483a63c2ddcde9a12e14c71cf/media3-switch-audio.csv) · [下载四段 7.5 秒合成音频、逐 10 ms 数据与源音轨校验（ZIP，约 345 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/bda4c0c130e4f9eeceefe554e1514fb0/media3-switch-audio-windows.zip)。压缩包中的 FLAC 保留录屏解码后的电平，未放大音量。研究 APK SHA-256：`555619dbeabf5afb4448b669cdcd9a68bb363254abbcf5ac4a664955430acf04`。
 
+## CMP Android Demo：引入 Google 客户端会增加多少包体
+
+在主干 `334c9ed8384e` 的 CMP 宿主（`:demo:androidApp`）上，只添加 Google 增强客户端 `16.0.0-beta09`，arm64 debug APK 比原包增加 **33,010 字节（32.24 KiB）**。这是打进宿主的增量；没有调用增强 API，也没有安装 APK 或下载设备侧模块。
+
+| 同一份源码，按实际构建顺序 | APK（字节） | 相对原包 | DEX 中定义的类 |
+| --- | ---: | ---: | ---: |
+| A1：原包 | 82,696,210 | — | 23,109 |
+| B：添加增强客户端，同时解析到新版 basement | 82,729,220 | +33,010 | 23,173 |
+| C：仅把已有的 basement 从 18.4.0 升到 18.9.0 | 82,712,586 | +16,376 | 23,125 |
+| A2：恢复原依赖 | 82,696,210 | 0 | 23,109 |
+
+**增量来自哪里。** 把 B 与 C 比，运行时依赖图只多增强客户端，APK 又增加 **16,634 字节**，DEX 多 48 个类，其中包括 `EnhancementClient`。B 相对 A1 的 33,010 字节中，ZIP 各条目的压缩后长度之和增加 25,747 字节，余下 7,263 字节在条目数据以外。四包均为 16 个 DEX；9 个原生库文件和 30 个 assets 条目逐一核对均未改变，打包后的 manifest 也相同（minSdk 26、targetSdk 36）。
+
+**如何排除增量打包的干扰。** 首轮复用同一应用构建目录时，即使撤回依赖，APK 仍比原包多出 6,367,881 字节，而所有 ZIP 条目的长度、压缩方式及 CRC 都已恢复。这一轮不计入结果。表中四次构建各自从空的应用模块输出目录开始，使用相同的 JDK 17、Gradle 9.4.1、AGP 9.1.0 和 arm64 参数；A1 与 A2 的整包 SHA-256 完全相同。此结果不能推算 release/R8、AAB 商店下载体积、首次设备侧模型流量或启用后的画质。
+
+[下载四场包体 CSV](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/eb1e31da2475ca8d527d3f90556f9e71/cmp-beta09-arm64-debug.csv) · [下载复核资料：依赖与 DEX 类清单差异、变更条目哈希、构建条件和分析脚本（约 6 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/afa98a3d4614a13ed5fc77ee0a88db19/cmp-beta09-arm64-evidence.zip)。
+
 ## 下一轮什么结果会改变选型
 
 1. **先补实拍。** 同一设备、同一运动片按原画 A → 只开启超分 B → 原画 A′ 取图。A 先保存基线，只有 B 请求安装模块。每次同时保留应用取图和系统合成截图；先核验帧内容、透明度与视频矩形，再和同帧双三次比较。
