@@ -145,6 +145,8 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 | [MediaUnit 开发者服务](https://open.oppomobile.com/newservice/capability?pagename=mediaunit) | 有申请入口；页面给出的开发指南是 K 歌耳返和视频 ROI 编码。后者在直播或通话**编码时**改善指定区域。 | 这个申请入口没有注明授予**播放时**的视频超分。 |
 | [AI Unit / AI Boost 视频算法及接入资料](https://open.oppomobile.com/newservice/capability?pagename=ai) | 官网将超分列入视频算法。2020 年 12 月的 AI Unit 2.0 业务说明也列出它，同时说明该次公测只先开放部分视觉能力。核对包目录中的 17 个算法指南分类，视频项是风格化；对应示例传入 Bitmap 做风格转换。 | 这份历史资料没有给出专门的播放超分接入指南。AI Boost 指南讲的是加载和运行模型。两者都不能代替当前海外播放 SDK、样例和授权。 |
 
+**开发者服务曾有明确地区限制。** [OPPO 2020 年开发者大会英文公告，注 1](https://www.oppo.com/en/newsroom/press/oppo-elevates-multi-device-Intelligent-experiences-in-collaboration-with-partners-and-developers/)写明：当时公布的七个引擎中，除 CameraUnit 和 Hyper Boost 外，其余仅在中国提供；这包括 MediaUnit 和 AIUnit。这个历史条件不能当作今天的海外政策，也不与新加坡零售机的相册／YouTube 增强功能矛盾。申请前仍需确认具体引擎、国家／地区和 ROM。
+
 **怎么借机。** 要验证 OPPO 自有能力，可找[新加坡 Find X3 Pro，CPH2173](https://www.oppo.com/sg/smartphones/series-find-x/find-x3-pro/specs/)，记录实际 ColorOS 版本。先关闭色彩增强，用系统相册播放同一段本地 480p 片，比较清晰度开／关；再在普通研究 APK 里做同样的开／关对照。相册也观察不到差异时，该轮无从判断 App 准入。若相册有差异、研究包没有，只能记录该型号、该 ROM 和该包的结果。应用取帧与屏幕实际展示分别判断。若要测的是 **Google** 接口，CPH2173 不在本次研究的 beta09、beta10 型号表中，应优先找前文已核对的 CPH2813。
 
 **选型：** OPPO 的系统功能有厂商证据（E1）；自研海外播放器主动调用的开放状态仍为 UNKNOWN，不计入已确认覆盖。下一步向厂商核实具体 API/版本、国际 ROM、包名或签名准入，以及能否将输出交回自有 Surface。本轮未提交申请。[下载核验记录：来源、文档摘要校验值、接入包目录范围与型号对照](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d35fb72239941be1b2a923372b341bb7/oppo-video-enhancement-sources.json)。
