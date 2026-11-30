@@ -27,6 +27,30 @@
 
 [下载分阶段时间窗 CSV（约 14 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/f677fc6198a23e785e2111b17d813a68/pixel9a-stage-windows.csv)。复算呈现率：取 `stage=sfAssociated`、`fromSec=1`、`toSec=29`；比较无录屏原画 `a-trace` 与增强 `b-trace` 的 `events / 28`。`ge55ms` 为相邻事件间隔达到 55 ms 的次数。“呈现率”不能替代画质、音画同步、功耗或温升结论。
 
+## 同帧截图：原画、Google 增强和主机插值
+
+### 合成测试片，第 60 帧（2.000 秒）
+
+从同一张 1080p 参考画面的上、中、下三段各选一处边缘丰富的 160 × 96 区域，再从四条路径的完整 PNG 裁出相同坐标。选区只根据参考图确定。点击下方原图可以按像素查看。
+
+| 选区（左上角） | 1080p 参考 | Pixel 原画 | Pixel Google 增强 | 主机双三次 |
+|---|---|---|---|---|
+| 上段 (1136, 16) | ![上段 (1136, 16) 参考](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/46613b58121b402eea393c7770859bd6/crop-1-reference.png) | ![上段 (1136, 16) 原画](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/9ff43bfdd7baffd64496049cbec2b07c/crop-1-original.png) | ![上段 (1136, 16) Google](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/f3476ade841835761ce4f972a7567487/crop-1-google.png) | ![上段 (1136, 16) 双三次](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/7012befe663699620d53366a08a1be94/crop-1-bicubic.png) |
+| 中段 (1456, 360) | ![中段 (1456, 360) 参考](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/5514fafb3be2a92bfaf9f7c5afbda81c/crop-2-reference.png) | ![中段 (1456, 360) 原画](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/5f45adae2b7631f60c54b3728e096f7e/crop-2-original.png) | ![中段 (1456, 360) Google](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/2bd0a6fbbbc7161400e7bb975de73810/crop-2-google.png) | ![中段 (1456, 360) 双三次](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/05771aed6af4b4b3bdc1164fddb25797/crop-2-bicubic.png) |
+| 下段 (1296, 816) | ![下段 (1296, 816) 参考](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/1f2e54e258f05cfc8086c1d3aaa57185/crop-3-reference.png) | ![下段 (1296, 816) 原画](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/e3a9c1305cc8ffe9cf95eec5e130727e/crop-3-original.png) | ![下段 (1296, 816) Google](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b390272b06d941c81ad4695ba9525bad/crop-3-google.png) | ![下段 (1296, 816) 双三次](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b88db8e3e29c38fbe751e32eebc6b74c/crop-3-bicubic.png) |
+
+**下载完整 1920 × 1080 PNG：** [高清参考](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/5887bca9df36c3bde43a1caf884512bc/synthetic-reference.png) · [Pixel 原画 A / A′](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/696f65e01ce3f50fcc02dccbd32da9da/synthetic-original.png) · [Pixel Google 增强 B](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b70763e470e1c26083a55f30fd4fa81f/synthetic-google.png) · [主机双三次](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/5b16f7aa8ed14e7982ba390be23d7446/synthetic-bicubic.png)。两次原画文件字节一致。上表 24.64 / 32.03 / 35.81 dB 来自完整图，不是裁切区域的分数；本图也不能代表运动画质。
+
+### 运动实拍对照：为什么没有增强分数
+
+![电影测试片第 24 帧，Pixel 9a 原画；这是应用纹理回读，不是系统界面截图。](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/e88b06e1c48ec3c2c5706a7cda58683a/motion-original.png)
+
+**上图是原画 A：** 540p、24 fps 测试片，目标为第 24 帧（1.000 秒）；A 与 A′ 的 PNG 字节一致。**本次增强 B 没有可比较的画面：** 下载的原始 PNG 中，1920 × 1080 个像素的 alpha 全为 0。若图片查看器显示白色、黑色或棋盘格，那是透明背景，不能据此判断用户看到黑屏，也不能给增强画质打分。
+
+[下载运动帧原画 A / A′](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/e88b06e1c48ec3c2c5706a7cda58683a/motion-original.png) · [下载增强 B 的原始全透明回读（PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/73563fe1bf91bb348d13b7c3ef793b08/motion-google-readback.png)。
+
+片源：《Tears of Steel》（2012），© Blender Foundation，来自 [影片分享页](https://mango.blender.org/sharing/)，许可 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。测试使用裁取的短片，经缩小、加黑边和重编码；此处展示播放器取回的一帧。合成测试图与电影片段分开评价。
+
 ## 海外借机：同名手机可能是不同型号
 
 **第一选择是 OPPO CPH2813。** [印度 Reno15 Pro Mini 5G](https://www.oppo.com/in/smartphones/series-reno/reno15-pro-mini/specs/) 和[越南 Reno15 Pro 5G](https://www.oppo.com/vn/smartphones/series-reno/reno15-pro/specs/)都是这个型号；[印度 Reno15 Pro 5G](https://www.oppo.com/in/smartphones/series-reno/reno15-pro/specs/) 却是 **CPH2811**。两款印度机器都用 Dimensity 8450，但只有 Mini 命中 Google 增强客户端的 beta09 / beta10 型号清单。能借两台就用同片验证增强和原画回退；若只有印度 Pro，不把它当作 Google 正例。借机时记录系统读出的型号和地区 ROM。
