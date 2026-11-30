@@ -24,6 +24,7 @@
   - [图像理解与问答](图像理解与问答)
   - [短视频内容理解](短视频内容理解)
   - [视频超分辨率](视频超分辨率)
+    - [Android 系统与厂商视频超分](https://github.com/AmatsuZero/ondevice-ai-kit/wiki/Android%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%8E%82%E5%95%86%E8%A7%86%E9%A2%91%E8%B6%85%E5%88%86)
 
 ### 状态与记录
 
