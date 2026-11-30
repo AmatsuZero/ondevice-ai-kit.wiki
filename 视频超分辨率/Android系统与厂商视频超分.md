@@ -159,6 +159,16 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 **选型：** OPPO 的系统功能有厂商证据（E1）；自研海外播放器主动调用的开放状态仍为 UNKNOWN，不计入已确认覆盖。下一步向厂商核实具体 API/版本、国际 ROM、包名或签名准入，以及能否将输出交回自有 Surface。本轮未提交申请。[下载核验记录：来源、文档摘要校验值、接入包目录范围与型号对照](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d35fb72239941be1b2a923372b341bb7/oppo-video-enhancement-sources.json)。
 
+### Snapdragon：能力查询可能读到随包的参考配置
+
+Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/blob/15517d711b0fba934458dda17c16d2c825610479/video/README.md)提供编解码扩展及能力查询。检查固定提交 `15517d711b0f` 的 [SM8550 / kalama 参数文件](https://github.com/qualcomm/android-on-snapdragon/blob/15517d711b0fba934458dda17c16d2c825610479/video/libraries/QtiVideoExt/src/main/assets/QMediaCodecCapabilities_sm8550_kalama.json)，18 个编解码器条目中，12 个解码器条目列有 `vendor.qti-ext-vpp-ais`；其中包括 mode、width、height 等字段。**这给出下一次骁龙借机可查的线索，还不能认定已找到普通播放器的超分开关。** `mode` 只有字符串类型、范围 ANY 和空 values，没有列出可用字符串；这份文件也没有说明 AIS 与超分的对应关系、缩放倍率、画面输出或权限合同。secure 解码器名字出现在表内，也不能据此推断 DRM 增强可用。
+
+**先确认查询来源。** [能力查询实现](https://github.com/qualcomm/android-on-snapdragon/blob/15517d711b0fba934458dda17c16d2c825610479/video/libraries/QtiVideoExt/src/main/java/qti/video/QMediaCodecCapabilities.java#L52)会在提供 Context、且随包文件名匹配 `Build.BOARD` 或 `Build.SOC_MODEL` 时直接读取内置 JSON。该 JSON 的目标是 Android 13 的 SM8550 开发构建；在零售机上看到这些结果，可能只是读取了参考表。另一路实时查询先要求解码器暴露两个 `vendor.qti-ext-caps-query-*` 参数，再通过配置与输出格式取回范围；它不是每台骁龙都保证具备的能力。
+
+拿到骁龙真机时，先记录实际型号、ROM 和所用解码器，再独立读取 [MediaCodec 的实际厂商参数清单](https://developer.android.com/reference/android/media/MediaCodec#getSupportedVendorParameters())，并标明后续范围查询来自静态文件还是设备。若只读到参考表，保留为资料证据；有实际参数后仍需取得合法取值和处理合同，再做同片开关对照。当前没有骁龙真机结果，不能据此扩大已确认覆盖率。
+
+[下载源码核查摘要、18 个条目及文件 SHA-256](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/635ebf2ced37e1dec05d582700ef7a32/qualcomm-vpp-source-inspection.json)。
+
 ### 云真机：先找哪台（2026-11-30）
 
 **在 Android Studio 里先找 Galaxy S25+ 的 `pa2q/36`，其次找 Galaxy S24 的 `e1s/36`。** 下表把[Google 云设备目录](https://docs.cloud.google.com/developer-device-platform/device-catalog)和[官方 Android CLI](https://developer.android.com/tools/agents/android-cli/commands/device_remote)的代号对应到 Play 认证型号，再核对当前研究 APK（beta09）和 beta10 的清单。斜线后是 Android API 级别。两版 SDK 对表内这些候选给出的型号匹配结果相同。

@@ -1,0 +1,287 @@
+{
+  "asOf": "2026-12-01",
+  "kind": "official-source-inspection-not-device-runtime",
+  "repository": "qualcomm/android-on-snapdragon",
+  "commit": "15517d711b0fba934458dda17c16d2c825610479",
+  "target": {
+    "board": "kalama",
+    "model": "SM8550",
+    "system.build": "qti/qssi/qssi:13/TKQ1.220807.001/laurchen09141654:userdebug/test-keys",
+    "vendor.build": "qti/kalama/kalama:13/TKQ1.220807.001/laurchen11141143:userdebug/test-keys"
+  },
+  "sources": [
+    {
+      "path": "QMediaCodecCapabilities.java",
+      "sha256": "8c04db7b2e46a34c9dd2f16d55c40c1bc6a8df1725a328903e52093812d0ad24"
+    },
+    {
+      "path": "QMediaCodecCapabilities_sm8550_kalama.json",
+      "sha256": "74c9692374989639f87adb6ba8deea954ac06005cded333d4c2d59f1604179a9"
+    },
+    {
+      "path": "QMediaExtensions.java",
+      "sha256": "7908b8da9cb4c70a7f0c26bebe020ddcdfad09664831671c3295727a965d5b5d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e3964aefc5bd9952828b048b3e528ee04bee97fe5c9fe8036b129faa65097672"
+    }
+  ],
+  "codecEntries": [
+    {
+      "codec": "c2.qti.av1.decoder",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.av1.decoder.low_latency",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.av1.decoder.secure",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.avc.decoder",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.avc.decoder.low_latency",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.avc.decoder.secure",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.avc.encoder",
+      "hasVpp": false,
+      "aisFields": []
+    },
+    {
+      "codec": "c2.qti.avc.encoder.secure",
+      "hasVpp": false,
+      "aisFields": []
+    },
+    {
+      "codec": "c2.qti.heic.encoder",
+      "hasVpp": false,
+      "aisFields": []
+    },
+    {
+      "codec": "c2.qti.hevc.decoder",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.hevc.decoder.low_latency",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.hevc.decoder.secure",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.hevc.encoder",
+      "hasVpp": false,
+      "aisFields": []
+    },
+    {
+      "codec": "c2.qti.hevc.encoder.cq",
+      "hasVpp": false,
+      "aisFields": []
+    },
+    {
+      "codec": "c2.qti.hevc.encoder.secure",
+      "hasVpp": false,
+      "aisFields": []
+    },
+    {
+      "codec": "c2.qti.vp9.decoder",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.vp9.decoder.low_latency",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    },
+    {
+      "codec": "c2.qti.vp9.decoder.secure",
+      "hasVpp": true,
+      "aisFields": [
+        "bypass",
+        "classification",
+        "height",
+        "mode",
+        "roi-enable",
+        "roi-height",
+        "roi-width",
+        "roi-xstart",
+        "roi-ystart",
+        "vqa-enable",
+        "width"
+      ]
+    }
+  ],
+  "aisModeDescriptor": {
+    "datatype": "STRING",
+    "values": [],
+    "valuestype": "ANY"
+  },
+  "proof": {
+    "legacyAssetChosenWhen": "Context present and asset filename contains Build.BOARD or Build.SOC_MODEL",
+    "legacySource": "context.getAssets().open(fileName)",
+    "liveRangeQueryPrerequisite": [
+      "vendor.qti-ext-caps-query-input.value",
+      "vendor.qti-ext-caps-query-output.value"
+    ],
+    "liveRangeQueryFilter": "[\"vendor.*\"]"
+  },
+  "limits": [
+    "No Snapdragon runtime checked",
+    "ANY string range does not enumerate accepted mode strings",
+    "No verified AIS-to-super-resolution semantic contract",
+    "Secure codec entries do not prove DRM enhancement support",
+    "Counts are codec entries, not physical devices or coverage"
+  ]
+}
