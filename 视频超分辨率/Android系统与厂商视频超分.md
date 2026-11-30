@@ -175,6 +175,14 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 **选型：** OPPO 的系统功能有厂商证据（E1）；自研海外播放器主动调用的开放状态仍为 UNKNOWN，不计入已确认覆盖。下一步向厂商核实具体 API/版本、国际 ROM、包名或签名准入，以及能否将输出交回自有 Surface。本轮未提交申请。[下载核验记录：来源、文档摘要校验值、接入包目录范围与型号对照](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d35fb72239941be1b2a923372b341bb7/oppo-video-enhancement-sources.json)。
 
+### 三星 ProScaler：显示能放大，播放器能否控制？
+
+在首发的 Galaxy S25、S25+、S25 Ultra 三款中，三星[英国产品页](https://www.samsung.com/uk/smartphones/galaxy-s25/)明确写明 S25+ 和 Ultra 有 ProScaler，基础款 S25 没有。三星称它能改善显示缩放，最高可达 QHD+，取决于屏幕分辨率设置。[发布说明及脚注 11、12](https://news.samsung.com/global/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion)里的「提升 40%」来自相对 Galaxy S24 系列的厂商 PSNR 测试，不是同一台手机开启和关闭 ProScaler 的差值，也不能用作 Demo 的画质成绩。
+
+[三星的 Video brightness](https://www.samsung.com/us/support/answer/ANS10001572/)调节亮度和色彩，不是 ProScaler 的独立开关。在本次核查的[Galaxy 移动 SDK 入口](https://developer.samsung.com/mobile/galaxy-sdk-getting-started.html)及上述产品资料里，未找到普通 APK 请求 ProScaler、读取当前启用状态或取回增强帧的接口。**证据 E1：机型显示能力有官方资料；自研播放器主动接入、在该包播放时是否生效及所在的取图位置均为未知。** 基础款 S25 即使命中 Google 增强客户端名单，也不能作为三星 ProScaler 的正例。
+
+**借机决定。** Pixel 9a 的实拍复测仍优先。若另有免费时间做跨品牌的 Google 实验，已有目录中的 S25+（`pa2q/36`）兼具两条资料线索，可在同次预约记录实际 SKU、系统分辨率、应用视频矩形和取图方式。要评价三星本身，须固定播放器、片源、显示模式并取得可验证的独立开关或厂商诊断；只切 FHD+/QHD+ 会同时改变输出像素数，不能隔离 ProScaler 的作用。如果手上只有云机串流或应用截图且取样位置未知，结论记作「本次不可判定」，不单独消耗 Spark 分钟比较这两档。
+
 ### Snapdragon：能力查询可能读到随包的参考配置
 
 Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/blob/15517d711b0fba934458dda17c16d2c825610479/video/README.md)提供编解码扩展及能力查询。检查固定提交 `15517d711b0f` 的 [SM8550 / kalama 参数文件](https://github.com/qualcomm/android-on-snapdragon/blob/15517d711b0fba934458dda17c16d2c825610479/video/libraries/QtiVideoExt/src/main/assets/QMediaCodecCapabilities_sm8550_kalama.json)，18 个编解码器条目中，12 个解码器条目列有 `vendor.qti-ext-vpp-ais`；其中包括 mode、width、height 等字段。**这给出下一次骁龙借机可查的线索，还不能认定已找到普通播放器的超分开关。** `mode` 只有字符串类型、范围 ANY 和空 values，没有列出可用字符串；这份文件也没有说明 AIS 与超分的对应关系、缩放倍率、画面输出或权限合同。secure 解码器名字出现在表内，也不能据此推断 DRM 增强可用。
@@ -195,7 +203,7 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 ### 云真机：先找哪台（2026-11-30）
 
-**在 Android Studio 里先找 Galaxy S25+ 的 `pa2q/36`，其次找 Galaxy S24 的 `e1s/36`。** 下表把[Google 云设备目录](https://docs.cloud.google.com/developer-device-platform/device-catalog)和[官方 Android CLI](https://developer.android.com/tools/agents/android-cli/commands/device_remote)的代号对应到 Play 认证型号，再核对当前研究 APK（beta09）和 beta10 的清单。斜线后是 Android API 级别。两版 SDK 对表内这些候选给出的型号匹配结果相同。
+**如有免费余量验证非 Pixel 机型的 Google 增强，在 Android Studio 里先找 Galaxy S25+ 的 `pa2q/36`，其次找 Galaxy S24 的 `e1s/36`。** 下表把[Google 云设备目录](https://docs.cloud.google.com/developer-device-platform/device-catalog)和[官方 Android CLI](https://developer.android.com/tools/agents/android-cli/commands/device_remote)的代号对应到 Play 认证型号，再核对当前研究 APK（beta09）和 beta10 的清单。斜线后是 Android API 级别。两版 SDK 对表内这些候选给出的型号匹配结果相同。
 
 | 要在 Studio 找的机型 | 型号证据 | 对下一次实验的意义 |
 |---|---|---|
