@@ -122,6 +122,23 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 复现这组实验所需的 Kotlin 读图探针、Google 模块检查工具、主机采集与帧匹配脚本，以及三段有署名的测试素材，已收录在研究分支的提交 `7a0aa00` 中。README 列出了两个 APK 的构建方法、历史签名对应的摘要和采集器支持的设备。[查看源码与复现步骤](https://github.com/AmatsuZero/ondevice-ai-kit/tree/7a0aa00b6aff8e5810e80dad48c1c022583f9dc1/probes/android-google-sr-readback)
 
+### 五个研究探针的源码与复核（2026-12-01）
+
+[五个项目的源码、构建命令和采集步骤](https://github.com/AmatsuZero/ondevice-ai-kit/tree/87a2cbd24d8c4053a66db2627423f2550da3ca78/probes/android-google-sr-readback)（提交 `87a2cbd`）。现在可以分别复现 Android 16 画质服务查询、原生 Surface 同帧取图、30 秒播放节奏、Media3 预览，以及 Media3 增强失败时恢复原画。它们都在研究分支，SDK 和 CMP Demo 的行为没有改变。
+
+| 验证 | 实测结果 | 能说明什么 |
+| --- | --- | --- |
+| 从源码构建 | 用历史输入构建，五项都成功。框架、原生 Surface、Media3 恢复三个 APK 的 SHA-256 与历史包相同；另两个 APK 的 103 / 144 个条目逐项字节相同、签名证书一致，ZIP 条目顺序不同。 | 五个探针均可重建；其中两个不能声明整包逐字节相同。 |
+| 从零生成测试片 | 换到独立目录，按 README 生成 960×540 编号片，读回第 0 到 899 帧，900/900 按序。五项均再次构建成功，四个用片 APK 内的素材与新输入逐字节相同。 | 900 帧是对输入文件的检查，不是设备呈现了 30 fps。 |
+| Android 16 画质服务 | 无 GMS 的 API 36 手机模拟器返回 `manager=ABSENT`，全局状态和超分参数均为 `UNKNOWN`。 | 这个系统镜像无法实测框架增强；不能外推到其他手机或电视。 |
+| Media3 回退原画 | 第一次在 0 ms 收到 `ACTIVITY_STOPPED`，没有截图。确认设备解锁、前台就绪后重测：3015 ms 保存位置，增强因不支持而回退一次；三张图帧号依次为 **92 → 91 → 128**，三个播放器实例全部释放。 | 这次恢复后能继续播放。播放器报告 `STATE_ENDED`，终点为 **30005 ms**；协议要求恰好 30000 ms，只有这一项未过，故整体验收仍为 **false**。5 ms 是终点位置偏差，不能用来衡量卡顿。 |
+
+**恢复过程三张截图**（从左至右：切换前、回退后暂停、恢复播放后；合成测试片，非 Pixel 超分对比）：
+
+![无 GMS 模拟器中恢复前后的三个画面：第 92、91、128 帧](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/f0241c279ba37b9f656cdaef44ccd537/media3-fallback-frames-20261201.png)
+
+[下载原尺寸截图、运行事件、逐帧 CSV 和构建摘要（ZIP，约 376 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/e8b56b225fd124d316d38bf880977929/android-platform-probes-20261201.zip)。按包内 README 和源码中的校验脚本可独立重算，本次从打包后的截图复算，结果 JSON 与原件逐字节一致。包内也单列两场历史复核：终点分别为 30044 / 30049 ms，按同一协议也没有通过终点判定。**Pixel 9a 的运动实拍原画 → 增强 → 原画仍待同帧真机对照。**
+
 ## 播放样片：Pixel 原画、Google 增强与实拍输入
 
 前两段来自 Pixel 9a（Android 15）播放同一条 960×540 编号测试片时的两次系统录屏。两段都从源帧 315 播到 495，约 6 秒。左上方黑白条是帧号；视频只保留实际播放区域（1280×720），保留各自原有的帧间隔。录屏本身会改变节奏，两段也经过重新编码：可以用来核对播放内容，不能据此比较画质、吞吐或物理掉帧。
