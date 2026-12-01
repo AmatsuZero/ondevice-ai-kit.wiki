@@ -308,6 +308,20 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载 158 条云机筛选明细（CSV）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dc9900dc5c068cdc5f4f75d011513979/android-streaming-sr-models.csv) · [查询口径、来源和 SHA-256（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/064a7d0d6d24abcf752d41aa961eca4b/android-streaming-sr-sources.json)
 
+### Studio 的免费分钟用完后，哪些真机还能测？（2026-12-02）
+
+**要补原实验，先查 Pcloudy 的 Pixel 9a / Android 15；要扩展到非 Pixel，首选三星官网。** Pcloudy [机型页](https://www.pcloudy.com/mobile-app-testing-on-google-pixel-10a/)列出 Pixel 9a / Android 15，[试用入口](https://www.pcloudy.com/mobile-device-lab/)标明无需信用卡，[设备隧道](https://www.pcloudy.com/app-testing-during-your-dev-cycle-developer-tool-to-access-real-devices-on-cloud/)支持本机 ADB 和文件拉取。三项是公开的产品能力；未证明免费账号能同时选到该机型、使用隧道、下载 Google 增强模块。先查这三项与可用分钟，再跑 A/B/A′。
+
+直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
+
+| 可选渠道 | 免费条件及能回答的问题 |
+|---|---|
+| AWS Device Farm | [官方报价](https://aws.amazon.com/device-farm/pricing/)列出限时的一次性 1,000 设备分钟，用完按 0.17 美元/分钟。[Device Connect](https://docs.aws.amazon.com/devicefarm/latest/developerguide/device-connect-support.html) 支持本地 ADB，只适用于按量计费的公开 Android 真机。先确认账号有足够可用试用分钟，再查远程会话是否实际有 Pixel 9a / API 35；未确认余额或机型不预约。 |
+| Firebase Test Lab 批量测试 | [配额页](https://firebase.google.com/docs/test-lab/usage-quotas-pricing)将 Spark 每天至多 5 次实体机测试与每月 30 分钟串流分列，但[控制台入门](https://firebase.google.com/docs/test-lab/android/firebase-console)要求 Blaze。原项目无账单能否提交尚未验证。批量测试还需测试 APK，在设备端编排三场并导出原始 PNG 和回执；不能直接运行现有主机采集脚本。新平台 [Device Run 有 tegu-35 实体机](https://docs.cloud.google.com/developer-device-platform/device-run/android-instrument)，但[要求项目启用结算](https://firebase.google.com/docs/test-lab/migrate-faq)。 |
+| 华为 AppGallery Connect 云调试 | 用于单独验证 **HMS AV Pipeline**。[官方 FAQ](https://developer.huawei.com/consumer/en/doc/appgallery-connect-guides/agc-clouddebug-faq-0000001058073610/)说明实名认证后有 24 小时免费时长，剩余少于 2 小时可申请延长；[设备申请说明](https://developer.huawei.com/consumer/en/doc/appgallery-connect-Guides/agc-clouddebug-debugequip-0000001122212029/)明确提供实体机。[HMS Toolkit 文档](https://developer.huawei.com/consumer/en/doc/tools-guides/cloud-debugging-0000001051084360/)限定其云调试入口在欧洲和俄罗斯可用。先核实已有账号入口、可安装 Android APK 的系统及适配芯片；不能用这一渠道的华为结果替代 Google Pixel 验收。 |
+
+换机后先检查实际型号、系统、GMS 与模块状态，再验证研究 APK 的私有回执和原始 PNG 能通过 ADB 取回。现有采集器的真机检查严格限定 Pixel 9a / API 35；其他机型需单独增加并验证设备检查。只有在同一台设备、同一素材上依次取得原画 A、实际增强 B、重复原画 A′，且释放前截图内容命中同一源帧，才评价这台设备的增强画质。远程网页预览仅供操作。本次只核查公开资料，未开通试用或预约设备。
+
 ## 模拟器回退原画时，声音停了多久
 
 在没有 Google Play 服务的 Android 16（API 36）模拟器上，同一 APK 播放一段带连续 440 Hz 测试音的 30 秒视频，约第 3 秒暂停并重建播放器。**即使直接恢复原画，也有 620、710 ms 的低电平；先尝试 Google 增强、报错后再恢复原画，两场分别为 910、870 ms。** 四场都播到了片尾。这说明当前探针能恢复播放，但这条重建路径会打断音频；不能用它估算产品无取证暂停时的断音，也不能推算真机增强耗时。
