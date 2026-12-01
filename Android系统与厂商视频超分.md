@@ -365,6 +365,18 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 播放器要求 Android 返回 **1 / 3**（BT.709 / SDR Video）。主机在两份原件中都读到了 BT.709 矩阵，但这不等于原色和传递特性齐全；原件制作记录也明确写着原素材未指定色彩标签。保留它们用于已有的探针和主机画质对照。下次为**独立播放器**预约前，先用色彩来源明确且带 AAC 的实拍片验证输入，再在 Pixel 做同文件、同帧的原画→增强→原画对照。本项没有调用 Google 增强，也没有使用云真机分钟。
 
+### 已通过播放器输入检查的实拍片：戈达德园区航拍
+
+**实拍输入 MP4 · 960×540、2.4024 秒、72 帧。** [打开或下载录像（280 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/76fd2872971f138c8323eccfe6a60258/goddard-540p.mp4)。素材：NASA/Francis Reddy，[NASA Goddard Space Flight Center · Building 21 Corner Sunset 原始航拍](https://svs.gsfc.nasa.gov/14483/)。从 1080p 原片保留前 72 帧，按面积缩小后编码为 H.264，添加 AAC 静音；源视频原色、传递特性和矩阵均明确为 BT.709。帧率 30000/1001；不用于测音画同步。
+
+**实际播放器通过了哪一关？** 在 API 37 模拟器上，Android 读到 BT.709/SDR（1/3）及 AAC；从系统选片器打开后，独立播放器显示原画，“尝试 Google”按钮可用，短片播到结束。下图是来自视频视图的两次截图。这次没有启动增强会话。
+
+[![模拟器原画播放：两次视频区域截图](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/ce1a4cca6a8ab6ea549e11a2e3efa810/goddard-playback.jpg)](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/ce1a4cca6a8ab6ea549e11a2e3efa810/goddard-playback.jpg)
+
+**上真机前锁定的画质对照帧：第 24、49 帧**（从 0 起，分别约 0.801 秒、1.635 秒）。在同一主机把 540p 双三次放大到 1080p，与原片中央 1920×800 区域的同帧比较，灰度 PSNR 分别为 **34.21、34.23 dB**。这只是插值基线。三个镜头各测前 72 帧，同一匹配门槛下这段有 7 帧可用，另两段分别为 1 和 6 帧。此片的第 48 帧在主机对照中更像第 49 帧，未计分；不因画面相似而放宽门槛。
+
+**评分负对照。** 把第 24 帧当第 49 帧，或清空第 24 帧的 alpha 而保留正确的 RGB，都不得产生 PSNR。单独运行历史帧匹配脚本会忽略 alpha，给后一张透明图打出 34.21 dB；复核入口先检查图像完全不透明，再做内容匹配，两项都已拒绝。[下载离线复核包（含 540p 片、1080p 参考、两次截图、72 帧筛查、脚本及四组校验，约 5.3 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/ffe5bfea1836bbb02b4b4b70694fae46/goddard-player-evidence.zip)。解压后运行 `python3 verify.py`（需 FFmpeg、ffprobe 和 Pillow）。上 Pixel 后沿用同一 MP4、同一目标帧和门槛；未取得有效增强画面就不报告增强分数。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
