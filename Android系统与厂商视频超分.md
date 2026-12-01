@@ -11,7 +11,7 @@
 | [Google Play services · Surface 模式](https://developer.android.com/media/ai-enhancement/surface-mode-lifecycle) | 把 MediaCodec 解码输出接入增强会话的输入 Surface，单独请求视频放大，再输出到显示 Surface。 | Pixel 9a / Android 15 / SDK beta09 有真机对照。型号支持、模块就绪、实际输出是三道独立检查。任一步失败都应继续原画。 |
 | AndroidX Media3 | 可通过增强会话装饰器接入 Google 服务。 | 无 GMS 模拟器上已验证失败后从保存位置恢复原画；未取得 Media3 路线的真机增强输出，不能把使用 Media3 的设备另算一遍。 |
 | [荣耀 Video Kit](https://developer.honor.com/cn/docs/11023/guides/ai-video-enhance-guide) | 官方 HEVC 样例给 MediaFormat 设置 `honor.video.aisr.enable`，再配置解码器。 | 文档把 540p 归为自适应锐化；验证低清超分应另用 288p。已核地区表只列中国大陆，无海外零售机实测。 |
-| [华为 HMS AV Pipeline](https://developer.huawei.com/consumer/en/doc/Media-Guides/video-super-resolution-pipeline-0000001110501562/) | 官方 Java 播放样例有开启与关闭增强的两条路径。 | 样例已编译，已核对成品有准备播放器和启停增强的调用。缺匹配华为真机；DevEco 模拟器不能证明麒麟处理器上的画质、帧率或海外可用性。 |
+| [华为 HMS AV Pipeline](https://developer.huawei.com/consumer/en/doc/Media-Guides/video-super-resolution-pipeline-0000001110501562/) | 官方 Java 播放样例有开启与关闭增强的两条路径。 | 样例已编译，已核对成品有准备播放器和启停增强的调用。CMP Demo 现有 minSdk 26 无法合包；在 API 28 对照中完整视频配置净增 14.48 MiB。缺匹配华为真机；DevEco 模拟器不能证明麒麟处理器上的画质、帧率或海外可用性。 |
 | [OPPO O1 超感画质引擎](https://www.oppo.com/sg/smartphones/series-find-x/find-x3-pro/) | 新加坡 Find X3 Pro 的清晰度开关适配相册、YouTube。 | 开发者资料提到解码后的 DSP 超分；自研包主动开关与海外准入尚未核实。MediaUnit 公开的 ROI 编码是另一项能力。 |
 | [小米视频工具箱](https://www.mi.com/uk/support/faq/details/KA-733477/)及其他显示增强 | 部分机型的系统工具箱可以给指定播放器提供选项。小米英国资料提到 VLC，可作对照。 | 尚未证实自研 APK 有公开开关，或能取得系统处理后的帧。对 Samsung、MediaTek 等也不能用显示功能或 SoC 宣传折算 App 覆盖率。 |
 
@@ -317,6 +317,28 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 **如何复核。** 六次构建保持同一份播放代码、资源、构建工具和签名，以 1,048,576 字节为 1 MiB。七个 AAR 已与华为 Maven 公布的文件逐个核对。另从固定上游提交和公开依赖按 README 在空目录重建，完整样例与 D 组的签名 APK 逐字节一致。[构建配置与复现命令](https://github.com/AmatsuZero/ondevice-ai-kit/tree/8662bd5aca929eb9827d3a48377b14b286a4116f/probes/android-huawei-avpipeline) · [下载六次大小、逐模块摘要、ZIP 条目差异与输入来源](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/580f69f8c3663f7e3bb31f1dd80c6b72/huawei-avpipeline-size-20261201.zip)。
 
 这给选型提供的是**随包交付的大小预算**：做视频对照可先把声音检测从实验配置中单列。A/B 能编译不代表目标手机能在线取得所缺模块，C 能编译也不代表能在华为手机输出增强画面。仍须在匹配的设备上用同片做关 → 开 → 关对照。
+
+### 在实际 CMP Demo 中：最低版本、包体与权限（2026-12-01）
+
+**当前 Demo 的最低版本是 Android 8.0（API 26），无法直接加入这版华为客户端。** 在同一份 CMP 宿主上，只加客户端、以及加齐视频模块，两组都在合并 manifest 时失败，没有生成 APK：`avpipelinesdk:6.0.0.302` 声明最低 API 28。没有使用 `tools:overrideLibrary`。以下只在隔离构建中将最低版本提高到 Android 9（API 28），正式 Demo 和 SDK 配置未改。
+
+| 最低 API | CMP arm64 debug 配置 | 签名 APK 大小（字节） | 相比上一配置 |
+| ---: | --- | ---: | ---: |
+| 26 | 当前 Demo，不带华为 | 82,696,210 | 基线 |
+| 26 | 仅客户端 / 客户端 + 基础 + CV | 均未出包 | manifest 拒绝 |
+| 28 | A1，不带华为 | 105,501,094 | API 28 的对照基线 |
+| 28 | B，加入客户端 | 105,681,550 | +176.23 KiB |
+| 28 | C，再加基础模块 | 114,117,241 | +8.05 MiB |
+| 28 | D，再加 CV 视频模块，不含声音检测 | 120,689,061 | +6.27 MiB |
+| 28 | A2，撤回全部华为依赖 | 105,501,094 | 与 A1 逐字节一致 |
+
+**同为 API 28，完整视频配置比空白宿主增加 15,187,967 字节（14.48 MiB）。** 如果直接和当前 API 26 原包相比，会看到 36.23 MiB 的差距。其中 21.75 MiB 在没有任何华为依赖时就已出现：这批 debug 包的 16 个 DEX 从 ZIP 压缩存储变为未压缩存储。上节官方样例的 14.32 MiB 是从已带客户端开始算的。上述数字均为 APK 文件大小，不能直接用作 release 或商店下载量。
+
+**依赖和权限。** 同为 API 28，运行时依赖从 185 个变为 191 个，增加 6 个华为组件，原组件没有被替换，`appcompat` 仍为 1.6.1；编译时组件从 96 个变为 113 个。完整包增加 146 个 DEX 类，原宿主的 9 个 arm64 原生库和 30 项 assets 字节不变。4 个嵌套模块 APK 均与华为 AAR 中的原件一致。客户端新增对 `com.huawei.hms`、`com.huawei.hwid` 的包查询；基础模块还带入了没有 `maxSdkVersion` 限定的 `android.permission.READ_EXTERNAL_STORAGE` 声明。这里只检查了最终 manifest，没有观察到应用请求或获准该权限。
+
+**选型影响。** 保留正式 Demo 的 API 26 支持。拿到匹配的华为真机后，先用独立实验包在同一段实拍上做原画 → 增强 → 原画对照，再决定是否值得接入。这次只验证了构建和包内容，没有测华为真机画质、帧率或海外可用性。
+
+[固定版本的实验配置与复现命令](https://github.com/AmatsuZero/ondevice-ai-kit/tree/fb1857b74e7c80bd396d3833310971c45e64534b/probes/android-huawei-avpipeline/cmp-package) · [下载实测证据（ZIP，约 141 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b1674d974cbed6c1619fd3f25cacdcfc/cmp-huawei-avpipeline-package-20261201.zip)。解压后运行 `python3 verify.py` 可复核两组最低版本失败记录、包体差值、权限和 DEX 压缩方式；包内含依赖图及文件摘要，不含 APK 或 AAR。
 
 ## 下一轮什么结果会改变选型
 
