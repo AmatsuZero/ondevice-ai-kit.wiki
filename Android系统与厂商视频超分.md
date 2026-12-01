@@ -377,6 +377,16 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 **评分负对照。** 把第 24 帧当第 49 帧，或清空第 24 帧的 alpha 而保留正确的 RGB，都不得产生 PSNR。单独运行历史帧匹配脚本会忽略 alpha，给后一张透明图打出 34.21 dB；复核入口先检查图像完全不透明，再做内容匹配，两项都已拒绝。[下载离线复核包（含 540p 片、1080p 参考、两次截图、72 帧筛查、脚本及四组校验，约 5.3 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/ffe5bfea1836bbb02b4b4b70694fae46/goddard-player-evidence.zip)。解压后运行 `python3 verify.py`（需 FFmpeg、ffprobe 和 Pillow）。上 Pixel 后沿用同一 MP4、同一目标帧和门槛；未取得有效增强画面就不报告增强分数。
 
+**读图脚本复核。** 上述 ZIP 保留历史脚本；ZIP 的 `verify.py` 会先拒绝透明图。研究分支的[现行帧匹配脚本与回归测试](https://github.com/AmatsuZero/ondevice-ai-kit/tree/76deaed578df9cb57852cd5f22141e9d5eaa6fe2/probes/android-google-sr-readback/scripts)（`76deaed`）已把 alpha 检查放进匹配器本身。本轮直接用已发布 ZIP 的原始图片重跑：第 24、49 帧分别为 **34.2069、34.2333 dB**；错帧及保留正确 RGB 的全透明图都被拒绝且不输出 PSNR。
+
+### 96 秒循环片：只用于会话切换预检
+
+[下载 960×540 长片（MP4，11.4 MB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/531c1ebb20fb1afa1d29cc26b5432fe3/goddard-540p-seamless40.mp4)。它把上面的 **72 帧实拍输入无重编码重复 40 次**，另配 AAC 静音；共 2,880 帧、96.096 秒，SHA-256 为 `531c1ebb20fb1afa1d29cc26b5432fe3595771e7f4aa3b693af342da0a98db4c`。逐帧解码内容与原 72 帧循环一致，显示时间戳间隔为 33.366–33.367 ms。它给会话切换留出时间，**不能**用于评价自然运动节奏、温升，或凭重复画面唯一定位某一轮的帧。最终同帧画质对照仍用上方原始短片。
+
+在本地 API 37 `Medium_Phone` 模拟器（型号 `sdk_gphone16k_arm64`）预检：**GMS 存在**，输入可打开且“尝试 Google”按钮可用；点击后应用提示“设备不支持 Google 视频增强；原画继续播放”。三张原始截图的视频 Surface 区域有变化，但增强未激活，故这里只记录不支持后的播放路径，不计任何增强画质或性能分数。
+
+[查看请求后原始截图](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/aa5f8a788ea4b8fcbed82edd12f800b0/loop-valid-after.png) · [下载三张截图、模拟器状态及循环片制作回执（ZIP，约 2.16 MB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/2b2a341ac411bbe0b7edf79a024d930e/goddard-loop-preflight-20261201.zip)。下一次在支持机型上先核实际型号、模块和长片的播放路径，再以短片采集原画 A → Google 增强 B → 原画 A′；只有 B 有可见且同帧的有效画面，才进入评分。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
