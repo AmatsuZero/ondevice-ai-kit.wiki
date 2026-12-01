@@ -265,6 +265,8 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 **何时再看余额。** 本机 Android Studio（build `262.10968.63.2622.17032966`）按洛杉矶当地每月 1 日零点开始统计月度用量。对这次换月，即 **北京时间 2026-12-01 16:00**。离线直接调用随 Studio 安装的客户端：北京时间 12 月 1 日 00:00 和 15:59:59 仍归入 11 月，16:00:00 和 16:00:01 归入 12 月。复核入口是 `directaccess.jar` 中 `CloudClient.getQuotaUsageAndLimit` 调用的 `getTimestampAtMonthStartMidnightInPT`。这是 IDE 的用量估算窗口；官方未承诺服务端在同一秒恢复额度。到时在原 Spark 项目的 Device Manager 顶部 → **Firebase** → 当前项目 核对实际余量，再预约。
 
+**换月后现场核对（北京时间 2026-12-01 16:19）。** 两次打开原项目的 Studio 配置窗口，套餐均为 Spark，已用和剩余分钟均显示 `--`。同一项目的 [Cloud Testing API 配额页](https://console.cloud.google.com/apis/api/testing.googleapis.com/quotas?project=android-vsr-research)中，Spark 的 Android Studio 实体设备串流行显示上限 **30 分钟**、当前用量 **28 分钟（93.33%）**，按页面数字只余 **2 分钟**。[查看当时的配额行截图](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/08a58997ff5e2bd2518e16de133dd781/spark-monthly-quota-20261201.png)。客户端换月不等于后台已补足额度；这些读数也无法区分后台重置与监控数据更新时间。本轮没有预约 Pixel 9a。后续按显示的免费余量决定是否启动原画 → 增强 → 原画三场采集，不用旧用量或 Blaze 行推算。
+
 [下载 158 条云机筛选明细（CSV）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dc9900dc5c068cdc5f4f75d011513979/android-streaming-sr-models.csv) · [查询口径、来源和 SHA-256（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/064a7d0d6d24abcf752d41aa961eca4b/android-streaming-sr-sources.json)
 
 ## 模拟器回退原画时，声音停了多久
