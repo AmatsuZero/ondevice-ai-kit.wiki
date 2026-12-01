@@ -284,7 +284,7 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 **换月后现场核对（北京时间 2026-12-01 16:19）。** 两次打开原项目的 Studio 配置窗口，套餐均为 Spark，已用和剩余分钟均显示 `--`。同一项目的 [Cloud Testing API 配额页](https://console.cloud.google.com/apis/api/testing.googleapis.com/quotas?project=android-vsr-research)中，Spark 的 Android Studio 实体设备串流行显示上限 **30 分钟**、当前用量 **28 分钟（93.33%）**，按页面数字只余 **2 分钟**。[查看当时的配额行截图](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/08a58997ff5e2bd2518e16de133dd781/spark-monthly-quota-20261201.png)。客户端换月不等于后台已补足额度；这些读数也无法区分后台重置与监控数据更新时间。本轮没有预约 Pixel 9a。后续按显示的免费余量决定是否启动原画 → 增强 → 原画三场采集，不用旧用量或 Blaze 行推算。
 
-北京时间 **2026-12-01 17:08** 再查同一 Spark 行，仍显示上限 **30**、已用 **28（93.33%）**。按页面数值余 2 分钟，低于实拍三场采集预留的 5 分钟；本次未预约。
+北京时间 **2026-12-01 17:08、18:19** 两次核对同一 Spark 行，仍显示上限 **30**、已用 **28（93.33%）**。按页面数值余 2 分钟，低于实拍三场采集预留的 5 分钟；本次未预约。
 
 [下载 158 条云机筛选明细（CSV）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dc9900dc5c068cdc5f4f75d011513979/android-streaming-sr-models.csv) · [查询口径、来源和 SHA-256（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/064a7d0d6d24abcf752d41aa961eca4b/android-streaming-sr-sources.json)
 
@@ -352,6 +352,18 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 **怎么运行。** 使用[固定提交的独立示例](https://github.com/AmatsuZero/ondevice-ai-kit/tree/5f268630101f9dc30d1ea23b9658ef36543ff444/examples/android-realtime-sr)，在仓库根运行 `./gradlew -PenableRealtimeSrDemo=true -PenableGoogleSr=true :examples:android-realtime-sr:assembleDebug`。实验包 ID 为 `io.ondeviceai.realtimesr.demo.google`；从系统选片器选择上面的输入规格，然后点击“尝试 Google”。普通包仍是 API 26 起，实验包是 API 30 起。两包分别通过 45、49 个 JVM 测试及 lint；普通包 SHA-256 与改动前逐字节一致。正式 SDK 和 CMP 默认播放器未改动。
 
 [下载四张原始截图、帧号复核脚本、测试包源码及验收记录（ZIP，约 1.10 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/736ff6b19b3bbe224ac12d5866bcbaad/google-player-fallback-evidence.zip)。解压后运行 `python3 verify_capture.py`（需要 Pillow）。实验包 SHA-256：`5b517ca710715c235f34b5fc5789775fa6deaf4fcec2363721c384c7e6fcfbe2`。下一步是在支持的 Pixel 上用**这个播放器**实测真实会话输出，并比较同一素材、同一帧的原画和增强画面；这里只证明拒绝增强和恢复原画的行为。
+
+### 预约 Pixel 前：哪些实拍片能直接导入？
+
+2026-12-01，用本地 API 37 模拟器的 Android `MediaExtractor` 读取了上文两份《Tears of Steel》运动片段，对照独立播放器实际的输入检查。两份都是 960×540、H.264、24 fps、72 帧（3 秒）；**两份都未通过输入检查**。在这台模拟器上，只给探针原片补一轨 AAC 静音仍然不够。
+
+| 输入（同一场景） | AAC | Android 读到的色彩标准 / 传递特性 | 能否进入增强尝试 |
+| --- | --- | --- | --- |
+| 上文「运动实拍输入」原件（SHA-256 前缀 `6ae73ca8`） | 无 | 71 / 未提供 | 否 |
+| 原件复制视频轨、仅加 AAC 静音 | 有 | 71 / 未提供 | 否 |
+| 上文荣耀表内的「540p AVC MP4」（`4255e05c`） | 有 | 未提供 / 未提供 | 否 |
+
+播放器要求 Android 返回 **1 / 3**（BT.709 / SDR Video）。主机在两份原件中都读到了 BT.709 矩阵，但这不等于原色和传递特性齐全；原件制作记录也明确写着原素材未指定色彩标签。保留它们用于已有的探针和主机画质对照。下次为**独立播放器**预约前，先用色彩来源明确且带 AAC 的实拍片验证输入，再在 Pixel 做同文件、同帧的原画→增强→原画对照。本项没有调用 Google 增强，也没有使用云真机分钟。
 
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
