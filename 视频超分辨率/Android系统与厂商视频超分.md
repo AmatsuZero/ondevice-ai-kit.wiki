@@ -116,6 +116,10 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 [下载逐场回执摘要、画面匹配和像素摘要（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/21c743267b23aea55c1446a0da3704da/android-vsr-wide-control-20261201.json) · [宽屏原画第 24 帧（完整 PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b10166e42250c6ff9a4b7cde7bf44b85/android-vsr-wide-original-frame024.png) · [宽屏回退原画第 48 帧（完整 PNG）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8af3e640e448a2b07eb0719914b58c4d/android-vsr-wide-fallback-frame048.png)。画面取自上文署名及许可的《Tears of Steel》实验片段。
 
+**增强模块不可用，还能留下原画对照吗？（2026-12-01）** 本次把模块检查移到原画之后。Android 16 无 GMS 模拟器先播放运动实拍，在 2400×1080 屏幕上按当场视频区域裁剪；从 72 张参考中独立匹配，释放前截图命中预定第 24 帧（1.000 秒）。计入设备时钟的 10 ms 读数精度后，截图至少早于采样结束 45.2 ms。仅请求增强时才检查模块；该场返回 `GMS_UNAVAILABLE / SERVICE_INVALID (9)`，没有开始增强播放或截图，也没有执行第三场原画。第一场截图和收据均保留。
+
+同一次读图里，原画的纹理更新通知可能还停在上一帧。为此，原画按设备时间选图，再用参考视频核对帧号；增强仍要求截图从目标帧的 Google 回调之后开始，并在释放前采样窗口内完成。这里仅验证了失败路径，Pixel 运动实拍的增强画质仍待真机对照。[下载本次完整原画截图、时间区间、帧匹配与模块状态（ZIP，1.56 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/45938459f0cb23620904ba40a242f34a/android-vsr-original-before-module-20261201.zip)。
+
 ## 播放样片：Pixel 原画、Google 增强与实拍输入
 
 前两段来自 Pixel 9a（Android 15）播放同一条 960×540 编号测试片时的两次系统录屏。两段都从源帧 315 播到 495，约 6 秒。左上方黑白条是帧号；视频只保留实际播放区域（1280×720），保留各自原有的帧间隔。录屏本身会改变节奏，两段也经过重新编码：可以用来核对播放内容，不能据此比较画质、吞吐或物理掉帧。
