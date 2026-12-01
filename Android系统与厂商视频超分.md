@@ -343,6 +343,12 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 **同一实验包在 TECNO KM9 真机上。** 2026-12-01，Android 15 / API 35，Google Play services 25.10.36。可用性探针通过本机 GMS 检查，随后设备支持查询返回 `UNSUPPORTED`，未进入模块检查、下载或增强会话。该 beta09 在本地匹配设备型号；系统当时有 VPN 网络，未设置全局 HTTP 代理，这不会改变型号判断。本次没有测试该应用访问 Google 下载服务器的连通性。[下载真机原始探针回执](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/90539fc9811b8a9aedd11cc836545ad7/tecno-km9-player-probe.json)。
 
+**这台真机拒绝增强后，播放和暂停是否都保持？** 用同一实验包和编号片，直接从播放器选片并点击按钮，没有注入故障。播放中点击“尝试 Google”，系统合成截图在点击前解出第 **86、117** 帧，提示设备不支持后解出第 **156、203** 帧。另一次先暂停再点增强：点击前后及稍后均为第 **103** 帧，三张视频区域的 RGB 像素完全一致；手动点“播放”后读到第 **139** 帧。失败没有让正在播放的视频从头重播，也没有把已暂停的视频自动播起来。暂停时提示仍写“原画继续播放”，这句文案和实际状态不符。未测音频中断、连续掉帧或增强画质。
+
+![TECNO KM9 实测：播放中请求前后、暂停中请求后以及手动恢复后的画面](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/1df519c9fdc657a82a5235b01b04a87f/km9-playback-samples.png)
+
+该 ROM 的无障碍树把视频节点显示为普通 View；用 Activity 原生视图树交叉确认 SurfaceView 的固定范围后裁图，没有调整取景寻找帧号。[下载八张真机视频区域截图、状态文字和复核脚本（ZIP，约 1.32 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/10e0f54c24d62016e24a80e3ec6f7cba/km9-player-fallback.zip)。解压后运行 `python3 verify.py`（需要 Pillow），可复算帧号和暂停画面的像素散列。
+
 **怎么运行。** 使用[固定提交的独立示例](https://github.com/AmatsuZero/ondevice-ai-kit/tree/5f268630101f9dc30d1ea23b9658ef36543ff444/examples/android-realtime-sr)，在仓库根运行 `./gradlew -PenableRealtimeSrDemo=true -PenableGoogleSr=true :examples:android-realtime-sr:assembleDebug`。实验包 ID 为 `io.ondeviceai.realtimesr.demo.google`；从系统选片器选择上面的输入规格，然后点击“尝试 Google”。普通包仍是 API 26 起，实验包是 API 30 起。两包分别通过 45、49 个 JVM 测试及 lint；普通包 SHA-256 与改动前逐字节一致。正式 SDK 和 CMP 默认播放器未改动。
 
 [下载四张原始截图、帧号复核脚本、测试包源码及验收记录（ZIP，约 1.10 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/736ff6b19b3bbe224ac12d5866bcbaad/google-player-fallback-evidence.zip)。解压后运行 `python3 verify_capture.py`（需要 Pillow）。实验包 SHA-256：`5b517ca710715c235f34b5fc5789775fa6deaf4fcec2363721c384c7e6fcfbe2`。下一步是在支持的 Pixel 上用**这个播放器**实测真实会话输出，并比较同一素材、同一帧的原画和增强画面；这里只证明拒绝增强和恢复原画的行为。
