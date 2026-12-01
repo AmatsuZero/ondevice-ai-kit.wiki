@@ -182,6 +182,25 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 [下载全部型号、未匹配键和阴性对照（CSV，约 8 KB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/61b634f80e8b0090a5e027bc3727c62e/google-enhancement-play-models-20261130.csv)。原表更新于 2026-11-29，原始 UTF-16 CSV 的 [Google 对象版本](https://storage.googleapis.com/play_public/supported_devices.csv?generation=1795953874070688)已核对 SHA-256。逐条表中 `scope=sdk` 是增强 SDK 名单，`scope=control` 是额外对照；不要将两类合计成支持数。
 
+### 荣耀：同一段实拍，288p 测超分、540p 测锐化
+
+[荣耀 Video Kit 接入指南](https://developer.honor.com/cn/docs/11023/guides/ai-video-enhance-guide)的示例在配置 HEVC 解码器前设置 `honor.video.aisr.enable`。指南将不高于 360p 的输入列为智能超分，又将 360p–720p 列为自适应锐化。两段区间在 360p 相交，因此选 288p 与 540p 分别验证。[超分能力说明](https://developer.honor.com/cn/docs/11023/guides/introduction)列出 MagicOS 7.2 及以上，[服务地区表](https://developer.honor.com/cn/docs/11023/guides/support-regions)只列中国大陆。用于 CMP 实时超分的 [CodecPlayer](https://github.com/AmatsuZero/ondevice-ai-kit/blob/a18d1366e95565382ca5dc56b493cae5df4a89a1/examples/android-realtime-sr/src/main/kotlin/io/ondeviceai/realtimesr/CodecPlayer.kt#L80)则选择 AVC 视频和 AAC 音轨。官方 HEVC 路径和当前宿主所需的 AVC 路径须分别实测。
+
+下表可直接下载同一段运动实拍的四份输入。**分数是未启用任何手机增强时的主机双三次基线**：每一帧和同帧高清原片相比，表中为 72 帧亮度 PSNR 的中位数。即使同分辨率，换用另一份编码文件也会改变分数；因此一次「关 → 开 → 关」须使用同一文件。
+
+| 输入及设备验证目的 | 官方示例编码 HEVC | CMP 当前编码 AVC |
+| --- | --- | --- |
+| 512×288 · 验证低清超分 | [288p HEVC MP4](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d1cbc19cd789a4bac86b00743fa49b1b/motion-288p-hevc.mp4) · 34.09 dB | [288p AVC MP4](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/c9dec2b1d59d905c1a96b9b1623bd080/motion-288p-h264.mp4) · 33.80 dB |
+| 960×540 · 验证自适应锐化 | [540p HEVC MP4](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/fabf8b723b3e9223c50f0c3efc7a4842/motion-540p-hevc.mp4) · 38.51 dB | [540p AVC MP4](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/4255e05c805e41f1ec53b5fdf7afce61/motion-540p-h264.mp4) · 38.07 dB |
+
+**第 24 帧（1.000 秒），同一处细节。** 从左至右：高清参考、288p HEVC、288p AVC、540p HEVC、540p AVC。都是主机解码的亮度图。显示裁块固定为原尺寸 320×180，未用裁块挑分或计分。
+
+[![第 24 帧主机亮度对照：参考及两种分辨率、两种编码](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/30bf4a35126456d79807a44c1ce6f794/honor-host-frame024.png)](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/30bf4a35126456d79807a44c1ce6f794/honor-host-frame024.png)
+
+**怎么复核。** 每个 3 秒文件内的 72 个显示时间戳均为 `n/24` 秒。主机将每帧双三次放大，在排除信箱黑边后的 1920×800 区域比较 8 位 Y 码值，PSNR 峰值取 255。另用缩略图在全部 72 张高清参考中寻找误差最小的一张，四组共 **288/288** 唯一匹配预期帧号。逐帧误差换算的 PSNR 与 FFmpeg 独立计算的 Y 分数全部在 0.0051 dB 以内。[下载逐帧 CSV、独立复算结果、第 24 帧无损亮度参考、输入摘要和复核步骤（ZIP，约 541 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/3cea743caa320b68059835fe76f7c02f/honor-sr-input-evidence-20261201.zip)。素材取自 Blender Foundation 的《[Tears of Steel](https://mango.blender.org/sharing/)》（2012，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)）第 51–54 秒，加黑边、缩小、重新编码，音轨为合成静音。
+
+**上机顺序。** 先在匹配的荣耀手机上用 288p HEVC，保持同一文件、解码器和显示设置，按参数 0、1、0 三次重新配置解码器，保留第 24 帧的实际画面；再用 540p HEVC 判断锐化，最后换 AVC 核实 Demo 兼容性。配置成功或两种编码观感不同，都不能证明手机开启了超分。本轮未测荣耀手机，不能判断效果、帧率、普通 APK 准入或海外覆盖。
+
 ### OPPO：系统相册能增强，自研播放器也能用吗？
 
 **有已适配的第三方播放器，但尚未核实普通海外 APK 如何主动开启超分。** [新加坡 Find X3 Pro 产品页](https://www.oppo.com/sg/smartphones/series-find-x/find-x3-pro/)的注 9 把两项开关分得很清楚：画面清晰度增强（Video Image Sharpener）列出相册和 YouTube；色彩增强只列 YouTube。[中国 Find X3 系列产品页](https://www.oppo.com/cn/smartphones/series-find-x/find-x3-series/)的注 11–13 则列出相册、腾讯视频、优酷等已适配超清增强的应用。不要把中国区应用名单套到海外 ROM，也不要用色彩或对比度变化证明超分生效。
