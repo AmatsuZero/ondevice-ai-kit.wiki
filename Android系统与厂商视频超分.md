@@ -103,6 +103,10 @@
 
 用 14 组离线输入复核：5 个曾被误判为可评分的构造样本全部被拒绝（含全透明、仅一个半透明像素及透明色）；有效区域完全不透明的 8 组输出与旧版逐字节一致，含应拒绝的错帧。另 1 组是上方真实 Pixel 增强回读，活动区域 **1,536,000 / 1,536,000** 像素全透明，仍不计分。两次原画都命中第 24 帧；本次没有新手机采样。[14 组逐项结果、输入和脚本摘要（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/80b1b81d012876337937ac8a32f56c99/pixel-motion-visibility-controls-20261201.json) · [修正后的匹配器及回归测试](https://github.com/AmatsuZero/ondevice-ai-kit/tree/76deaed578df9cb57852cd5f22141e9d5eaa6fe2/probes/android-google-sr-readback/scripts)。
 
+**同帧评分为什么要先核对显示区域。** 重新从已归档的第 24 帧 PNG 计算亮度 PSNR：在同一 1920×800 活动区域，主机双线性为 **35.80 dB**、双三次为 **36.15 dB**、Lanczos 为 **36.05 dB**。Pixel 原画 A 和 A′ 均为 **23.30 dB**，增强 B 仍全透明，不评分。
+
+仅改变主机双三次图的高度、保持顶边和参考图不动，1080 行的 **36.15 dB** 在 1072 行时降至 **23.13 dB**，在 1088 行时为 **23.90 dB**。单凭分数相近不能认定手机少显示 8 行：另一段编号片的 25 对录屏帧中，原画和增强都在正常高度下更接近各自的录屏。因此，下次原画、增强、重复原画都按采集时记录的视频矩形裁取；若几何不一致，分别报告，不按最高分事后缩放。[下载此帧基线、PNG 摘要、误差平方和及独立录屏对照编号（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/b8fb30c040761261d6f921c859c51f40/pixel9a-motion-frame24-controls.json)。
+
 ### 模块何时能用：Pixel 9a 的五次冷启动记录
 
 五次探针均在 Pixel 9a、Android 15、GMS 26.44.32 上运行，初次查询模块均未安装。四次在启动后 **4.841、19.897、20.027、24.242 秒**写下模块就绪回执；另一次 **110.006 秒**超时，37 次查询都未安装，没有进入播放。不同预约可能分到不同实体，这些时间不能用来估算安装成功率或制定通用超时。
@@ -279,6 +283,8 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 **何时再看余额。** 本机 Android Studio（build `262.10968.63.2622.17032966`）按洛杉矶当地每月 1 日零点开始统计月度用量。对这次换月，即 **北京时间 2026-12-01 16:00**。离线直接调用随 Studio 安装的客户端：北京时间 12 月 1 日 00:00 和 15:59:59 仍归入 11 月，16:00:00 和 16:00:01 归入 12 月。复核入口是 `directaccess.jar` 中 `CloudClient.getQuotaUsageAndLimit` 调用的 `getTimestampAtMonthStartMidnightInPT`。这是 IDE 的用量估算窗口；官方未承诺服务端在同一秒恢复额度。到时在原 Spark 项目的 Device Manager 顶部 → **Firebase** → 当前项目 核对实际余量，再预约。
 
 **换月后现场核对（北京时间 2026-12-01 16:19）。** 两次打开原项目的 Studio 配置窗口，套餐均为 Spark，已用和剩余分钟均显示 `--`。同一项目的 [Cloud Testing API 配额页](https://console.cloud.google.com/apis/api/testing.googleapis.com/quotas?project=android-vsr-research)中，Spark 的 Android Studio 实体设备串流行显示上限 **30 分钟**、当前用量 **28 分钟（93.33%）**，按页面数字只余 **2 分钟**。[查看当时的配额行截图](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/08a58997ff5e2bd2518e16de133dd781/spark-monthly-quota-20261201.png)。客户端换月不等于后台已补足额度；这些读数也无法区分后台重置与监控数据更新时间。本轮没有预约 Pixel 9a。后续按显示的免费余量决定是否启动原画 → 增强 → 原画三场采集，不用旧用量或 Blaze 行推算。
+
+北京时间 **2026-12-01 17:08** 再查同一 Spark 行，仍显示上限 **30**、已用 **28（93.33%）**。按页面数值余 2 分钟，低于实拍三场采集预留的 5 分钟；本次未预约。
 
 [下载 158 条云机筛选明细（CSV）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dc9900dc5c068cdc5f4f75d011513979/android-streaming-sr-models.csv) · [查询口径、来源和 SHA-256（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/064a7d0d6d24abcf752d41aa961eca4b/android-streaming-sr-sources.json)
 

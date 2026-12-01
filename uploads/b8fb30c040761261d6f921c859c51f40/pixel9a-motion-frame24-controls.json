@@ -1,0 +1,137 @@
+{
+  "scene": "Tears of Steel, motion / 24 fps / frame 24 indexed from 0 / 1000 ms",
+  "source_input_sha256": "6ae73ca85af6611bdf8fcfcd9fed5c76c462c75d12bca392968557cb3fbbc1e4",
+  "reference_png_sha256": "f1a295bb67b6d69c9e8be6bfe8102177170f4c640a431359a8a6adbac704c681",
+  "roi_ltrb_exclusive": [
+    0,
+    140,
+    1920,
+    940
+  ],
+  "scoring": "Pillow BT.709 grayscale (0.2126, 0.7152, 0.0722); crop fixed active rectangle; reject nonopaque ROI",
+  "method": "Historical captures, rescored 2026-12-01. Top-left anchored height perturbation applies only to the host bicubic grayscale image; it is not a correction to any phone output. PSNR = 10 log10(255^2 * n / sse).",
+  "observations": {
+    "host_bilinear": {
+      "png_sha256": "c06119e3449cdf0192bcf9fbbae6e32ff64a069cca681a07402382535d76f848",
+      "n": 1536000,
+      "sse": 26273083,
+      "psnr_db": 35.79960538747769
+    },
+    "host_bicubic": {
+      "png_sha256": "e3489164380f7d30e35d0c5c54d79467b7c86c63604e2cf4671c674aef7f6f07",
+      "n": 1536000,
+      "sse": 24214666,
+      "psnr_db": 36.153930934908736
+    },
+    "host_bicubic_height_1072": {
+      "n": 1536000,
+      "sse": 486104261,
+      "psnr_db": 23.127421486164547
+    },
+    "host_bicubic_height_1088": {
+      "n": 1536000,
+      "sse": 406996919,
+      "psnr_db": 23.89880454970526
+    },
+    "host_lanczos": {
+      "png_sha256": "0bf0f7a01d249981b0c004b4250f2c994fc85dc2899efd9e2d9f496315abe9d5",
+      "n": 1536000,
+      "sse": 24804766,
+      "psnr_db": 36.04936442163104
+    },
+    "A": {
+      "actual_route": "original",
+      "png_sha256": "e88b06e1c48ec3c2c5706a7cda58683aca371d4803ac2cbe52d1656412442a1a",
+      "roi_alpha_range": [
+        255,
+        255
+      ],
+      "n": 1536000,
+      "sse": 467236103,
+      "psnr_db": 23.29935183538044
+    },
+    "B": {
+      "actual_route": "upscale",
+      "png_sha256": "73563fe1bf91bb348d13b7c3ef793b0882d66895c4b7e7081fb6d0f8260566ff",
+      "roi_alpha_range": [
+        0,
+        0
+      ],
+      "status": "non_opaque_video_roi: not scored"
+    },
+    "A_repeat": {
+      "actual_route": "original",
+      "png_sha256": "e88b06e1c48ec3c2c5706a7cda58683aca371d4803ac2cbe52d1656412442a1a",
+      "roi_alpha_range": [
+        255,
+        255
+      ],
+      "n": 1536000,
+      "sse": 467236103,
+      "psnr_db": 23.29935183538044
+    }
+  },
+  "separate_numbered_recording_control": {
+    "scope": "Two screen recordings of a separate numbered clip, full evaluation region only. MAE relative to host luma; not HR PSNR.",
+    "a-record": {
+      "matched_ids": [
+        15,
+        45,
+        75,
+        135,
+        165,
+        195,
+        225,
+        255,
+        285,
+        315,
+        345,
+        375,
+        405,
+        435,
+        465,
+        495,
+        525,
+        615,
+        645,
+        675,
+        705,
+        735,
+        765,
+        795,
+        825
+      ],
+      "comparisons_with_lower_error_at_1080_than_both_perturbations": 25
+    },
+    "b-record": {
+      "matched_ids": [
+        15,
+        45,
+        75,
+        135,
+        165,
+        195,
+        225,
+        255,
+        285,
+        315,
+        345,
+        375,
+        405,
+        435,
+        465,
+        495,
+        525,
+        615,
+        645,
+        675,
+        705,
+        735,
+        765,
+        795,
+        825
+      ],
+      "comparisons_with_lower_error_at_1080_than_both_perturbations": 25
+    }
+  }
+}
