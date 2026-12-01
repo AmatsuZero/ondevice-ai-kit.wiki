@@ -301,6 +301,23 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载四场包体 CSV](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/eb1e31da2475ca8d527d3f90556f9e71/cmp-beta09-arm64-debug.csv) · [下载复核资料：依赖与 DEX 类清单差异、变更条目哈希、构建条件和分析脚本（约 6 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/afa98a3d4614a13ed5fc77ee0a88db19/cmp-beta09-arm64-evidence.zip)。
 
+## 华为 AV Pipeline：随包视频模块增加多少体积
+
+以[华为官方 Java 播放样例](https://github.com/HMS-Core/hms-av-pipeline-demo/tree/ae4602ba9f5848bb94970cfa4f1fd9084fe34e2d/java)做对照，**同时内置基础模块和 CV 视频模块，比只保留客户端多 14.32 MiB**。如果已带基础模块，单加 CV 是 **6.27 MiB**。这是签名 debug APK 的实际文件大小。A 组已经含华为客户端和样例 UI，因此这组数字不能代替 CMP Demo 从零接入的增量，也不是商店下载大小。
+
+| 包内配置 | APK（MiB） | 比上一行多（MiB） | 内含模块 APK |
+| --- | ---: | ---: | ---: |
+| A：Java 客户端、AIDL 和 dynamic-api | 8.16 | — | 0 |
+| B：A + 本地加载器、基础框架与播放器 | 16.21 | 8.05 | 3 |
+| C：B + CV 视频模块 | 22.48 | 6.27 | 4 |
+| D：C + 声音事件检测（完整样例） | 29.90 | 7.42 | 5 |
+
+**宿主只打 arm64 能缩小这个包吗？** 给 C 仅加宿主 `abiFilters 'arm64-v8a'` 后，成品仍是 **23,570,753 字节**，整包 SHA-256 与 C 相同。再移除过滤并干净重建，第三个包也逐字节相同。外层 APK 的 `lib/` 没有原生库；框架、播放器和 CV 的原生库在 `assets/dynamic_modules/` 下的模块 APK 内，每个都保留 `arm64-v8a`、`armeabi-v7a` 两套，模块本身和官方 AAR 中对应入口逐字节一致。宿主的 ABI 过滤没有裁剪这些模块。本轮未改动或重签厂商模块。
+
+**如何复核。** 六次构建保持同一份播放代码、资源、构建工具和签名，以 1,048,576 字节为 1 MiB。七个 AAR 已与华为 Maven 公布的文件逐个核对。另从固定上游提交和公开依赖按 README 在空目录重建，完整样例与 D 组的签名 APK 逐字节一致。[构建配置与复现命令](https://github.com/AmatsuZero/ondevice-ai-kit/tree/8662bd5aca929eb9827d3a48377b14b286a4116f/probes/android-huawei-avpipeline) · [下载六次大小、逐模块摘要、ZIP 条目差异与输入来源](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/580f69f8c3663f7e3bb31f1dd80c6b72/huawei-avpipeline-size-20261201.zip)。
+
+这给选型提供的是**随包交付的大小预算**：做视频对照可先把声音检测从实验配置中单列。A/B 能编译不代表目标手机能在线取得所缺模块，C 能编译也不代表能在华为手机输出增强画面。仍须在匹配的设备上用同片做关 → 开 → 关对照。
+
 ## 下一轮什么结果会改变选型
 
 1. **先补实拍。** 同一设备、同一运动片按原画 A → 只开启超分 B → 原画 A′ 取图。A 先保存基线，只有 B 请求安装模块。每次同时保留应用取图和系统合成截图；先核验帧内容、透明度与视频矩形，再和同帧双三次比较。
