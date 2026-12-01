@@ -29,6 +29,19 @@
 
 [下载分阶段时间窗 CSV（约 14 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/f677fc6198a23e785e2111b17d813a68/pixel9a-stage-windows.csv)。复算呈现率：取 `stage=sfAssociated`、`fromSec=1`、`toSec=29`；比较无录屏原画 `a-trace` 与增强 `b-trace` 的 `events / 28`。`ge55ms` 为相邻事件间隔达到 55 ms 的次数。“呈现率”不能替代画质、音画同步、功耗或温升结论。
 
+### 两次纹理更新相隔较久时，增强回调还在到达吗？
+
+无录屏的 Pixel 9a 增强场中，有 76 段相邻 TextureView 更新相隔至少 55 ms，实际范围为 65.43–67.57 ms。**其中 67 段仍收到 Google 增强回调，40 段收到两个或三个；全部 76 段都收到了两次 MediaCodec 渲染通知。** 同一场另外 687 段较短间隔各收到了一个 MediaCodec 通知。无录屏原画对照的 839 段相邻更新没有长间隔，每段也都只收到一个 MediaCodec 通知。
+
+| 两次纹理更新之间收到的 Google 回调数 | 0 个 | 1 个 | 2 个 | 3 个 |
+| --- | ---: | ---: | ---: | ---: |
+| 无录屏增强：长间隔（≥55 ms，76 段） | 9 | 27 | 34 | 6 |
+| 无录屏增强：其余间隔（687 段） | 99 | 457 | 125 | 6 |
+
+测量取原片第 1–29 秒。对每对相邻纹理通知 L、R，按应用在同一单调时钟上实际收到通知的时刻，统计 (L,R] 内的 Google 和 MediaCodec 回调。一次回调不保证产生一次可见的画面更新；这些通知无法定位哪一帧没有显示，也不足以把原因归给 GPU、调度或温控。录屏组单独保留，不与上表合并。
+
+[下载逐事件、逐间隔 CSV 及 SQLite 复算脚本（约 99 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d7f1c3363a9590a03e14c1f8bc2e6e54/pixel9a-texture-callback-intervals-20261201.zip)。附件含四场原始运行标识及回执 SHA-256。解压后运行 `sqlite3 :memory: < verify.sql`，前三项差异计数应均为 0。
+
 ## 同帧截图：原画、Google 增强和主机插值
 
 ### 合成测试片，第 60 帧（2.000 秒）
