@@ -125,6 +125,16 @@
 
 [下载三次预约的模块事件、A 回执与传输错误（ZIP，7.9 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/58f769a778fd85efb45964d45174c203/pixel-vsr-evidence-20261201.zip)。SHA-256：`e055e6bfe8073b293b4d843b3262ff04704222ffa060bdeea20d56afd6b56fc4`。包内将后续 `MODULE_READY` 与 PNG 超时标为**根据命令输出转录**，未冒充为另存的原始设备文件；原始探针 JSON/JSONL、主机 A 回执及精简模块日志另列在清单中。
 
+### 主机读图慢时，原画截图还能保住吗？（2026-12-02）
+
+在同一台 Android 16（API 36）无 GMS 模拟器上两次实际播放《Tears of Steel》的同一段运动片，都在主机开始读取应用 PNG 前额外等 **16 秒**。旧采集器在等待期间持续截图，录到第 89 号（共 90 张），只留最后 24 张。按时间本应选择的第 9 号系统截图已经被删：应用原画 PNG 传输成功，系统截图拉取失败，流程停在 A。
+
+改为**设备看到本次播放的终态 JSON 就停止滚动截图**。相同延迟下共录 13 张，保住了第 10 号截图：计入时钟读数的 10 ms 精度后，它至少比应用采样结束早 **2.74 ms**。先按时间选图，再按当场视图从 2400×1080 屏幕裁出 `(240,0)–(2160,1080)`，不缩放。系统截图和独立的应用纹理在有效画面内均完全不透明，两张图各自与 72 张高清参考比对，均命中**第 24 帧**（从 0 起，1.000 秒）。B 的模块检查返回 `GMS_UNAVAILABLE / SERVICE_INVALID (9)`，未开始增强播放，A′ 未运行。本次只验证主机慢读时原画可保留，未模拟云端断连，也没有测出增强收益。
+
+**前一次设备信息更正。** 先前保存的 1,559,288 字节原画 PNG 来自**带 GMS 的 API 37 Medium_Phone**，不是本次无 GMS 的 API 36 模拟器。对那张既有 PNG 独立复核也命中第 24 帧。12 月 2 日查看原 Spark 项目时，Studio 显示已用 30 分钟、剩 0 分钟；当天这轮未预约 Pixel。待同项目有足够免费时间，再做真机原画 A → 实际增强 B → 原画 A′。
+
+[下载两场时间记录、原始系统截图与应用纹理、匹配结果和复核说明（ZIP，3.05 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/e1d8bc8d58b4eb9ddf0009cc7aaa732a/android-vsr-slow-readback-20261202.zip) · [查看本次采集脚本及复现说明](https://github.com/AmatsuZero/ondevice-ai-kit/tree/c8234e932bf52205cc4b90d75db6d370c6d03657/probes/android-google-sr-readback)。ZIP SHA-256：`4a2e1ad6e09a2c775d6e2906bff22f7446b01616e4589ce694055264a5f60de4`。截图取自 Blender Foundation 的《[Tears of Steel](https://mango.blender.org/sharing/)》（[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)），沿用本页的裁段、缩小及加黑边输入。
+
 ### 在释放视频会话前验证屏幕截图
 
 Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第 24 帧的应用纹理全透明，当时没有同场的屏幕截图。v2 探针先结束读图，再释放解码器、增强会话和输出 Surface，最后才写完成回执。因此，只在回执后截图，无法判断空画面是在释放之前还是之后出现。下午那次 Pixel v2 预约在模块就绪前超时，没有进入播放。
