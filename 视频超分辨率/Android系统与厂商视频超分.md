@@ -120,6 +120,8 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 
 同一次读图里，原画的纹理更新通知可能还停在上一帧。为此，原画按设备时间选图，再用参考视频核对帧号；增强仍要求截图从目标帧的 Google 回调之后开始，并在释放前采样窗口内完成。这里仅验证了失败路径，Pixel 运动实拍的增强画质仍待真机对照。[下载本次完整原画截图、时间区间、帧匹配与模块状态（ZIP，1.56 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/45938459f0cb23620904ba40a242f34a/android-vsr-original-before-module-20261201.zip)。
 
+复现这组实验所需的 Kotlin 读图探针、Google 模块检查工具、主机采集与帧匹配脚本，以及三段有署名的测试素材，已收录在研究分支的提交 `7a0aa00` 中。README 列出了两个 APK 的构建方法、历史签名对应的摘要和采集器支持的设备。[查看源码与复现步骤](https://github.com/AmatsuZero/ondevice-ai-kit/tree/7a0aa00b6aff8e5810e80dad48c1c022583f9dc1/probes/android-google-sr-readback)
+
 ## 播放样片：Pixel 原画、Google 增强与实拍输入
 
 前两段来自 Pixel 9a（Android 15）播放同一条 960×540 编号测试片时的两次系统录屏。两段都从源帧 315 播到 495，约 6 秒。左上方黑白条是帧号；视频只保留实际播放区域（1280×720），保留各自原有的帧间隔。录屏本身会改变节奏，两段也经过重新编码：可以用来核对播放内容，不能据此比较画质、吞吐或物理掉帧。
