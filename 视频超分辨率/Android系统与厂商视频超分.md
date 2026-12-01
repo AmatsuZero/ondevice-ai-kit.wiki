@@ -236,7 +236,7 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 官方 CLI 1.1.16919734 的 `device remote models` 返回 199 个代号/API 组合。与网页目录交叉核对后，158 条属于非 Google 品牌的 Android 实体手机，且列有串流功能。其中 11 条的已知 Play 型号全部命中、10 条部分命中、93 条能映射到 Play 但没有型号命中、44 条无法按厂商和代号精确映射。数量按**代号/API 组合**统计，同一手机不同系统版本可占多条；无法映射保留为未知。CLI 本次只列到 OPPO A38 和 A79 5G，没有 Reno15 或 vivo；[Studio 也提供厂商设备实验室](https://developer.android.com/studio/run/android-device-streaming#available-devices)，所以这不排除其他借机渠道。
 
-这是选机顺序，不代表 Spark 项目实时有库存，也不证明厂商自有 API 或 Google 增强可用。上次归还后 Studio 显示已用约 28/30 分钟，本次只读目录、未预约。下次先在 Studio 核对免费余量；拿到设备先用 `adb shell getprop ro.product.model` 核对实际型号，再查 GMS 增强模块，最后用同片原画／增强对照确认有可见的增强输出。若拿到未命中型号，记录回退并及时归还。
+这是选机顺序，不代表 Spark 项目实时有库存，也不证明厂商自有 API 或 Google 增强可用。北京时间 **2026-12-01 10:59**，在 Android Studio 的 Configure Device Streaming 窗口重新核对：项目 `android-vsr-research` 为 Spark Plan，显示 **28 mins used**。按该套餐的 30 分钟月额度估算还剩约 2 分钟，不够本次运动实拍三场对照，因此未预约。下次先在 Studio 核对免费余量；拿到设备先用 `adb shell getprop ro.product.model` 核对实际型号，再查 GMS 增强模块，最后用同片原画／增强对照确认有可见的增强输出。若拿到未命中型号，记录回退并及时归还。
 
 **换实验室不会多一份免费时长。** [Firebase 的 Spark 配额](https://firebase.google.com/docs/test-lab/usage-quotas-pricing)是每个项目每月 30 分钟；[Android Studio 官方说明](https://developer.android.com/studio/run/android-device-streaming)说明除非另有标明，Samsung、OPPO、Xiaomi 等合作实验室的分钟也计入 Device Streaming 用量。设备出现在目录里，不等于项目已获得该实验室准入；首次使用可能需项目所有者接受条款。
 
