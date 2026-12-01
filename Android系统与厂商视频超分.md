@@ -326,6 +326,25 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载逐标记 CSV（含未计分项及单列旧对照）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8cf069cf36965d8256bce05524dc24a6/virtual-av-pairs.csv) · [下载复核包：虚拟音轨、时间戳、画面编号采样、同帧对照及复算脚本（约 281 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/efe135a1fcd1445c2756c050090c4f27/media3-marked-output-evidence.zip)。解压后运行 `python3 verify.py`（需 FFmpeg）；六场新数据与旧对照分别统计。
 
+## 独立 Google 实验播放器：增强不可用时，原画是否接着播？
+
+**实测：接着播。** 2026-12-01，在没有安装 Google Play services 的 Android 16（API 36）模拟器上，独立播放器先用实际的 `CodecPlayer` 播放 960×540、30 fps 的 H.264/AAC、BT.709 SDR 编号片。点击“尝试 Google”，系统可用性接口返回 `9 / SERVICE_INVALID`；没有创建增强会话。点击前两张系统截图解出第 **75、97** 帧，点击后解出第 **122、160** 帧。按系统 UI 树给出的同一视频区域裁切，每个读数均通过同步码和反码检查。这证明观察点上的原画向前播放；未测点击瞬间有无掉帧或音频间断。
+
+![模拟器系统截图，左为请求前第 97 帧，右为服务不可用后第 122 帧](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/c2c12fb89879dd864e26a7c661c1c0a9/google-player-original-fallback.png)
+
+**解码器已经切换后才失败怎么办？** 以下是同一模拟器上单独测试包的故障注入。测试会话把原画显示 Surface 直接交给实际的 Android 解码器，没有执行 Google 增强。
+
+| 注入时机 | 检查到的结果 |
+| --- | --- |
+| 模块未就绪，尚未交接解码器 | 返回原画；仍是同一实例，没有重开。 |
+| 已连接并播放，重复送达错误 | 0.950666 秒发起交接，2.206666 秒触发错误；新原画解码器的实际 seek 目标为 **2.206666 秒**，随后进度到 2.694666 秒。重复错误没有第二次重开。 |
+| 暂停时已交接、尚未收到格式回调，主动触发超时处理 | 原画 seek 回 **2.694666 秒**，在 400 ms 检查窗口内保持暂停，测试会话仅释放一次。 |
+| Activity 已关闭，旧回调及重复会话迟到 | 状态保持关闭；重复交付的同一迟到会话只释放一次。已连接时收到处理回调也不会显示“可见增强已验证”。 |
+
+**怎么运行。** 使用[固定提交的独立示例](https://github.com/AmatsuZero/ondevice-ai-kit/tree/5f268630101f9dc30d1ea23b9658ef36543ff444/examples/android-realtime-sr)，在仓库根运行 `./gradlew -PenableRealtimeSrDemo=true -PenableGoogleSr=true :examples:android-realtime-sr:assembleDebug`。实验包 ID 为 `io.ondeviceai.realtimesr.demo.google`；从系统选片器选择上面的输入规格，然后点击“尝试 Google”。普通包仍是 API 26 起，实验包是 API 30 起。两包分别通过 45、49 个 JVM 测试及 lint；普通包 SHA-256 与改动前逐字节一致。正式 SDK 和 CMP 默认播放器未改动。
+
+[下载四张原始截图、帧号复核脚本、测试包源码及验收记录（ZIP，约 1.10 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/736ff6b19b3bbe224ac12d5866bcbaad/google-player-fallback-evidence.zip)。解压后运行 `python3 verify_capture.py`（需要 Pillow）。实验包 SHA-256：`5b517ca710715c235f34b5fc5789775fa6deaf4fcec2363721c384c7e6fcfbe2`。下一步是在支持的 Pixel 上用**这个播放器**实测真实会话输出，并比较同一素材、同一帧的原画和增强画面；这里只证明拒绝增强和恢复原画的行为。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
