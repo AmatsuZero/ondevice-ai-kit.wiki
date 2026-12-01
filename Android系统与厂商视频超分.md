@@ -341,6 +341,8 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 | 暂停时已交接、尚未收到格式回调，主动触发超时处理 | 原画 seek 回 **2.694666 秒**，在 400 ms 检查窗口内保持暂停，测试会话仅释放一次。 |
 | Activity 已关闭，旧回调及重复会话迟到 | 状态保持关闭；重复交付的同一迟到会话只释放一次。已连接时收到处理回调也不会显示“可见增强已验证”。 |
 
+**同一实验包在 TECNO KM9 真机上。** 2026-12-01，Android 15 / API 35，Google Play services 25.10.36。可用性探针通过本机 GMS 检查，随后设备支持查询返回 `UNSUPPORTED`，未进入模块检查、下载或增强会话。该 beta09 在本地匹配设备型号；系统当时有 VPN 网络，未设置全局 HTTP 代理，这不会改变型号判断。本次没有测试该应用访问 Google 下载服务器的连通性。[下载真机原始探针回执](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/90539fc9811b8a9aedd11cc836545ad7/tecno-km9-player-probe.json)。
+
 **怎么运行。** 使用[固定提交的独立示例](https://github.com/AmatsuZero/ondevice-ai-kit/tree/5f268630101f9dc30d1ea23b9658ef36543ff444/examples/android-realtime-sr)，在仓库根运行 `./gradlew -PenableRealtimeSrDemo=true -PenableGoogleSr=true :examples:android-realtime-sr:assembleDebug`。实验包 ID 为 `io.ondeviceai.realtimesr.demo.google`；从系统选片器选择上面的输入规格，然后点击“尝试 Google”。普通包仍是 API 26 起，实验包是 API 30 起。两包分别通过 45、49 个 JVM 测试及 lint；普通包 SHA-256 与改动前逐字节一致。正式 SDK 和 CMP 默认播放器未改动。
 
 [下载四张原始截图、帧号复核脚本、测试包源码及验收记录（ZIP，约 1.10 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/736ff6b19b3bbe224ac12d5866bcbaad/google-player-fallback-evidence.zip)。解压后运行 `python3 verify_capture.py`（需要 Pillow）。实验包 SHA-256：`5b517ca710715c235f34b5fc5789775fa6deaf4fcec2363721c384c7e6fcfbe2`。下一步是在支持的 Pixel 上用**这个播放器**实测真实会话输出，并比较同一素材、同一帧的原画和增强画面；这里只证明拒绝增强和恢复原画的行为。

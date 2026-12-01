@@ -1,0 +1,12 @@
+{
+  "apkSha256": "5b517ca710715c235f34b5fc5789775fa6deaf4fcec2363721c384c7e6fcfbe2",
+  "probe": {
+    "runId": "8bb954fbe58f4c6fa38b88ac50b8e304",
+    "width": 1920,
+    "height": 1080,
+    "state": "UNSUPPORTED",
+    "detail": "This device is not supported.",
+    "sdkInt": 35,
+    "gmsVersion": "25.10.36 (260400-739992411)"
+  }
+}
