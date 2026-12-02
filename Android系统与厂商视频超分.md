@@ -310,7 +310,15 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 ### Studio 的免费分钟用完后，哪些真机还能测？（2026-12-02）
 
-**要补原实验，先查 Pcloudy 的 Pixel 9a / Android 15；要扩展到非 Pixel，首选三星官网。** Pcloudy [机型页](https://www.pcloudy.com/mobile-app-testing-on-google-pixel-10a/)列出 Pixel 9a / Android 15，[试用入口](https://www.pcloudy.com/mobile-device-lab/)标明无需信用卡，[设备隧道](https://www.pcloudy.com/app-testing-during-your-dev-cycle-developer-tool-to-access-real-devices-on-cloud/)支持本机 ADB 和文件拉取。三项是公开的产品能力；未证明免费账号能同时选到该机型、使用隧道、下载 Google 增强模块。先查这三项与可用分钟，再跑 A/B/A′。
+**Pcloudy 免费试用能连接 Pixel 9 Pro XL / Android 16；这次没有找到原实验的 Pixel 9a / Android 15。** [公开机型页](https://www.pcloudy.com/mobile-app-testing-on-google-pixel-10a/)列有 9a，但新注册的 Free Trial 账号在 Real Devices → All Locations 下搜索 `Pixel 9a` 返回 `No matching devices found`。改搜 `Pixel`，可以选中 Pixel 9 Pro XL 的 Android 14、16 两个条目；本次只连接了 Android 16 的 IND-WEST 真机。该结果只代表检查时的账号库存。
+
+| 这次实际检查了什么 | 结果 |
+|---|---|
+| 免费分钟和归还 | 启动前手动真机剩 30 分钟，单场最多 30 分钟。归还并刷新 Dashboard 后，手动剩 **28 分钟**、活动连接 **0**。自动化另列 30 分钟、单场最多 10 分钟，不并入手动余额。 |
+| 设备和 GMS | 会话网页 ADB 的 `adb shell getprop ro.product.model` → `Pixel 9 Pro XL`；`ro.product.device` → `komodo`；`ro.build.version.sdk` → `36`。`adb shell pm path com.google.android.gms` 返回已安装的 APK 路径。研究 APK 的 beta09 包内含 `pixel 9 pro xl`；均不能代替增强模块的运行回执。 |
+| 本机 ADB 与原图 | 免费会话中显示 `More tabs → QConnect → Establish QConnect Tunnel` 和 macOS Apple Silicon CLI 下载入口。[官方操作说明](https://www.pcloudy.com/docs/mobile-app-testing/advanced/qconnect-local-adb-tunnel)要求会话、账号 access key 和临时 IP 放行。**只验证了网页 ADB；尚未验证本机隧道连接、私有回执及原始 PNG 拉取**。 |
+
+9 Pro XL 后续单列样本：先实际检查模块是否就绪，再采集运动片原画 A → 增强 B → 原画 A′。原 9a 的设备检查和结论保持独立；网页串流画面不作画质证据。
 
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
 
@@ -320,7 +328,7 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 | Firebase Test Lab 批量测试 | [配额页](https://firebase.google.com/docs/test-lab/usage-quotas-pricing)将 Spark 每天至多 5 次实体机测试与每月 30 分钟串流分列，但[控制台入门](https://firebase.google.com/docs/test-lab/android/firebase-console)要求 Blaze。原项目无账单能否提交尚未验证。批量测试还需测试 APK，在设备端编排三场并导出原始 PNG 和回执；不能直接运行现有主机采集脚本。新平台 [Device Run 有 tegu-35 实体机](https://docs.cloud.google.com/developer-device-platform/device-run/android-instrument)，但[要求项目启用结算](https://firebase.google.com/docs/test-lab/migrate-faq)。 |
 | 华为 AppGallery Connect 云调试 | 用于单独验证 **HMS AV Pipeline**。[官方 FAQ](https://developer.huawei.com/consumer/en/doc/appgallery-connect-guides/agc-clouddebug-faq-0000001058073610/)说明实名认证后有 24 小时免费时长，剩余少于 2 小时可申请延长；[设备申请说明](https://developer.huawei.com/consumer/en/doc/appgallery-connect-Guides/agc-clouddebug-debugequip-0000001122212029/)明确提供实体机。[HMS Toolkit 文档](https://developer.huawei.com/consumer/en/doc/tools-guides/cloud-debugging-0000001051084360/)限定其云调试入口在欧洲和俄罗斯可用。先核实已有账号入口、可安装 Android APK 的系统及适配芯片；不能用这一渠道的华为结果替代 Google Pixel 验收。 |
 
-换机后先检查实际型号、系统、GMS 与模块状态，再验证研究 APK 的私有回执和原始 PNG 能通过 ADB 取回。现有采集器的真机检查严格限定 Pixel 9a / API 35；其他机型需单独增加并验证设备检查。只有在同一台设备、同一素材上依次取得原画 A、实际增强 B、重复原画 A′，且释放前截图内容命中同一源帧，才评价这台设备的增强画质。远程网页预览仅供操作。本次只核查公开资料，未开通试用或预约设备。
+换机后先检查实际型号、系统、GMS 与模块状态，再验证研究 APK 的私有回执和原始 PNG 能通过 ADB 取回。现有采集器的真机检查严格限定 Pixel 9a / API 35；其他机型需单独增加并验证设备检查。只有在同一台设备、同一素材上依次取得原画 A、实际增强 B、重复原画 A′，且释放前截图内容命中同一源帧，才评价这台设备的增强画质。远程网页预览仅供操作。其他平台的账号库存及试用条件仍以实际登录结果为准。
 
 ## 模拟器回退原画时，声音停了多久
 
