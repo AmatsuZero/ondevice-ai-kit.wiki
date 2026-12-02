@@ -333,6 +333,18 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载原始纹理、两张系统截图、模块与播放回执、逐帧匹配及 SHA-256 清单（ZIP，5.90 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/c344a0a1c109769a85feefa594a7428f/pcloudy-pixel9proxl-20261202.zip)。五张应用纹理只保存一份相同的原始字节，逐场映射见包内 `index.json`。ZIP SHA-256：`c344a0a1c109769a85feefa594a7428f7965874d507653bfc4b9b8a647ad2549`。素材：Blender Foundation 的《[Tears of Steel](https://mango.blender.org/sharing/)》，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。这组是 9 Pro XL 的独立记录，Pixel 9a / API 35 的原定复测仍待同型号。
 
+**会话超时诊断：离线验收（2026-12-02）。** [研究探针与复测命令](https://github.com/AmatsuZero/ondevice-ai-kit/tree/8fcc2cc05f06ec3f6c0d31195d9572e94a2a907e/probes/android-google-sr-readback)分别记录 Task 完成监听器和创建、失败、断开、销毁回调。决策仍为等待 Task 最多 10 秒，再等回调最多 2 秒；若这时超时且无会话，继续播放原画，额外观察不改变选路。时间从调用提交算起，不代表 Google 服务内部耗时。
+
+| API 36 模拟器，受控注入 | 实际观测 |
+|---|---|
+| 创建回调和 Task 都晚到 | 12.009 秒决定回退；13.506 秒收到创建回调，14.510 秒观察到 Task 成功；25.001 秒结束，仍是原画。 |
+| 整个观察窗无创建信号 | 12.014 秒决定回退，到 25.001 秒均未收到，能与上一种情况区分。 |
+| 另五种时序 | 及时成功、明确失败（状态 13）、取消、仅 Task 在两次等待之间到达、仅创建回调到达，均按原来的选路规则记录；另核对了断开和销毁回调。 |
+
+未注入的研究 APK 在同一无 GMS 模拟器上完成原画和请求增强两场：分别记录原画、回退；均为未尝试创建会话。模拟器中出现的成功信号只验证探针，未产生 Google 超分画质证据。本轮没有预约云机，Pixel 上两次历史超时的原因仍未确定。下次在模块已就绪的 Pixel 9 Pro XL 先采一场 `--session-timing --modes upscale`，取得实际增强输出后再做画面对照。
+
+[下载七场注入时序、两场正式调试 APK 对照、校验脚本和 SHA-256 清单（ZIP，约 27 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/9c7d5b67d1aa0900b18f20bafdbf009b/android-session-timing-offline-20261202.zip)。
+
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
 
 | 可选渠道 | 免费条件及能回答的问题 |
