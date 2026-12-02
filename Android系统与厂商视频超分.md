@@ -345,6 +345,20 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载七场注入时序、两场正式调试 APK 对照、校验脚本和 SHA-256 清单（ZIP，约 27 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/9c7d5b67d1aa0900b18f20bafdbf009b/android-session-timing-offline-20261202.zip)。
 
+### Pixel 9 Pro XL 真机：25 秒内未收到增强会话信号（2026-12-02）
+
+在 Pcloudy 免费真机 `Pixel 9 Pro XL / komodo / Android 16（API 36）` 上复测一场。Google Play 服务为 `26.45.31`，使用同一版 SDK `16.0.0-beta09` 的研究 APK。模块探针用 **165 ms** 确认模块已安装，播放探针通过 GMS 与设备支持检查，随后用 `960×540`、`SURFACE`、请求超分的配置调用 `createSession`。下列时间从调用提交起算。
+
+| 时间 | 真机回执 |
+| --- | --- |
+| 10.003 秒 | `Tasks.await` 返回 `TimeoutException`，未取得会话。 |
+| 12.005 秒 | 额外等待回调结束，仍无可用会话；播放器选择 `original_fallback`。 |
+| 25.000 秒 | 观察结束，未观察到 Task 完成或会话生命周期回调；增强帧回调 **0**。 |
+
+这场复测把判定范围从此前约 12 秒延长到 25 秒。这个观察窗内没有测到延迟返回，超时根因仍未确定。导出的 `1920×1080` PNG 是回退后的应用纹理原画，目标 PTS 为 `1,000,000 μs`；它与前一轮五份已匹配到第 24 帧的 PNG 哈希一致。本场没有增强图、系统合成截图或画质评分。后续优先用本地支持机型或另一家云真机做对照；拿到实际增强帧后再做原画 → 增强 → 原画的同帧比较。
+
+[下载设备与模块回执、播放时序、回退原画 PNG 和 SHA-256 清单（ZIP，约 1.50 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/214e797c07b69ebf5148944190c6c2d2/pcloudy-pixel9proxl-session-timing-20261202.zip)。ZIP SHA-256：`214e797c07b69ebf5148944190c6c2d26c7c626eb5beff9f9b8e73c33a27bf89`。素材同上，为 Blender Foundation 的《Tears of Steel》（CC BY 3.0）。
+
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
 
 | 可选渠道 | 免费条件及能回答的问题 |
