@@ -316,9 +316,22 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 |---|---|
 | 免费分钟和归还 | 启动前手动真机剩 30 分钟，单场最多 30 分钟。归还并刷新 Dashboard 后，手动剩 **28 分钟**、活动连接 **0**。自动化另列 30 分钟、单场最多 10 分钟，不并入手动余额。 |
 | 设备和 GMS | 会话网页 ADB 的 `adb shell getprop ro.product.model` → `Pixel 9 Pro XL`；`ro.product.device` → `komodo`；`ro.build.version.sdk` → `36`。`adb shell pm path com.google.android.gms` 返回已安装的 APK 路径。研究 APK 的 beta09 包内含 `pixel 9 pro xl`；均不能代替增强模块的运行回执。 |
-| 本机 ADB 与原图 | 免费会话中显示 `More tabs → QConnect → Establish QConnect Tunnel` 和 macOS Apple Silicon CLI 下载入口。[官方操作说明](https://www.pcloudy.com/docs/mobile-app-testing/advanced/qconnect-local-adb-tunnel)要求会话、账号 access key 和临时 IP 放行。**只验证了网页 ADB；尚未验证本机隧道连接、私有回执及原始 PNG 拉取**。 |
+| 本机 ADB 与原图 | 免费会话中显示 `More tabs → QConnect → Establish QConnect Tunnel` 和 macOS Apple Silicon CLI 下载入口。[官方操作说明](https://www.pcloudy.com/docs/mobile-app-testing/advanced/qconnect-local-adb-tunnel)要求会话、账号 access key 和临时 IP 放行。第一场只查网页 ADB；第二场用官方 Apple Silicon CLI 和设备端 RSA 授权实测了本机隧道（见下）。 |
 
-9 Pro XL 后续单列样本：先实际检查模块是否就绪，再采集运动片原画 A → 增强 B → 原画 A′。原 9a 的设备检查和结论保持独立；网页串流画面不作画质证据。
+**第二场：本机 QConnect 已连通，模块能安装，两次增强请求都在创建会话时回退。** 同一台 `Pixel 9 Pro XL / komodo / API 36`，GMS 版本 `26.45.31`，SDK beta09。模块初查未安装；收到下载完成、安装完成回调后，第 **15.799 秒**由 `isModuleInstalled()` 复核为真。
+
+| 运动片，统一目标为零起算第 24 帧 | 设备回执与原图 |
+|---|---|
+| 首轮 A → B → A′ | A、A′ 都是原画。B 报设备支持、模块已安装，但 `createSession` 的任务在探针的 10 秒等待窗内超时；另等 2 秒也没有可用会话，实际为 `original_fallback`，增强帧回调 0。三张应用原始 PNG 均经本机 `adb pull` 校验，帧匹配均为 24。 |
+| 同一次预约，模块已经就绪后再测 | A 正常；B 再次在同一步超时并回退，增强帧回调 0。A′ 已发起，终态 JSON 的 `adb pull` 失败，这一场未验证。 |
+
+两轮成功取回的 **5 张应用纹理 PNG 字节完全相同**，均为原画。首轮另取回 A、A′ 的释放前系统截图（2992×1344）；B 没有目标增强回调，因此没有选取 B 的系统截图。**这证明免费真机能用官方 ADB 安装 APK、回读私有文件和原始图；没有测到这台手机的超分收益。** `Timed out waiting for Task` 是探针等待超时，不足以判断手机永久不支持、模块损坏或网络异常。下次优先给 `createSession` 的任务与回调各记独立到达时间，区分迟到和未返回，再占用免费的 21 分钟。第二场已归还，刷新后手动真机剩 **21 分钟**，活动连接为 **0**。
+
+**原画第 24 帧（小图预览；两次 B 都回退，未获得增强示例）**
+
+![Pcloudy Pixel 9 Pro XL 原画第 24 帧，缩略图](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/c344a0a1c109769a85feefa594a7428f/pcloudy-first-original.png)
+
+[下载原始纹理、两张系统截图、模块与播放回执、逐帧匹配及 SHA-256 清单（ZIP，5.90 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/c344a0a1c109769a85feefa594a7428f/pcloudy-pixel9proxl-20261202.zip)。五张应用纹理只保存一份相同的原始字节，逐场映射见包内 `index.json`。ZIP SHA-256：`c344a0a1c109769a85feefa594a7428f7965874d507653bfc4b9b8a647ad2549`。素材：Blender Foundation 的《[Tears of Steel](https://mango.blender.org/sharing/)》，[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。这组是 9 Pro XL 的独立记录，Pixel 9a / API 35 的原定复测仍待同型号。
 
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
 
