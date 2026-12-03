@@ -403,6 +403,8 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 三场都没有 ≥55 ms 的间隔。增强场全段收到 898 个可与提交时间匹配的回调；未匹配两帧都在开头（源 PTS 0 和 33,333 μs），中间 28 秒的 840 帧都有匹配回调。三场前后的 Android 热状态均为 0（系统未报告热限制）。因此这一场增强的平均呈现次数与原画相同，但呈现更不均匀。窗口呈现与增强回调分别计数，不能把缺回调直接记为面板丢帧。本次未验证音画同步、长时热稳定性或 CMP Demo。
 
+**预热切换的首帧判定。** 复算上述三场回执，原画 A 与 A′ 各有 897/898 次纹理更新时间戳精确匹配解码器提交的调度时间戳。增强场的 Google 回调参数换回纳秒口径后，按微秒精度匹配 898/898；但该场 896 次 `TextureView` 更新的时间戳与任意解码器调度时间戳均不精确相等（0/896）。此结果只证明这组探针的精确匹配规则不能直接用于 Google 输出纹理；不表示增强丢了 896 帧，也未测出固定时差。双 Surface 实验应分别记录处理回调与目标纹理更新，最终用可读源帧编号验收显示切换，并用独立音频捕获核对是否断音。
+
 [下载三场逐次呈现间隔与回执（ZIP，约 27 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/16cfa441be2510f957d277ac2c5f69a1/pixel9proxl-cadence-20261203.zip)。
 
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
