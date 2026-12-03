@@ -552,7 +552,26 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 ![同一台 Pixel 上的画面间隔与测试音衰减](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/74299132b50390dbfe784c888b069731/pixel9proxl-google-switch-timing-20261203.png)
 
-[下载三场逐帧编号、音频电平、测试片与复测脚本（ZIP，约 3.4 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8f0cb1b4af00c271289221005069472d/pixel9proxl-google-switch-timing-20261203.zip)。下一步先把解码器释放、重开、Google 首帧和实际换帧的时刻分开量，确认哪些等待能通过预热或保留现有音频播放缩短，再评估 CMP 接入。
+[下载三场逐帧编号、音频电平、测试片与复测脚本（ZIP，约 3.4 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8f0cb1b4af00c271289221005069472d/pixel9proxl-google-switch-timing-20261203.zip)。切换分段结果见下一小节。
+
+### 本地 Pixel 9 Pro XL：切换停顿发生在哪一段（2026-12-03）
+
+同一台真机、同一独立 APK（提交 `180c476`），再做四场「原画 → Google → 原画」。两场用原编号片（8.333 秒一个关键帧）；两场把同样的 900 个编号画面重编码为 0.5 秒一个关键帧，AAC 轨直接复制。四场都观察到 Google 回调并手动切回，测量前后 Android thermal status 均为 0。
+
+| 编号片 / 场次 | 切入 Google：画面停顿 | 切回原画：画面停顿 | 切入：测试音低电平 | 切回：测试音低电平 |
+| --- | ---: | ---: | ---: | ---: |
+| 8.333 秒 / 1 | 2,927 ms | 1,112 ms | 270 ms | 370 ms |
+| 8.333 秒 / 2 | 2,983 ms | 1,333 ms | 310 ms | 400 ms |
+| 0.5 秒 / 3 | 2,986 ms | 400 ms | 270 ms | 420 ms |
+| 0.5 秒 / 4 | 2,961 ms | 362 ms | 290 ms | 360 ms |
+
+**切入 Google。** 旧 AVC 输出 Surface 断开后，约 104–127 ms 内就出现新 AAC 解码器输出缓冲就绪日志（新 AVC 的对应日志更早）。随后约 2.20 秒才出现 Google `TfLiteGpuDelegate_New` 日志，再过 609–650 ms 录屏才读到一个不同的源帧编号。四场的 Google 图加载日志到 GPU delegate 日志均约 2.4 秒；缩短关键帧间距没有减少这段约 3 秒的画面停顿。下一步优先验证能否让 Google 在独立输出 Surface 上预热，等新画面真正可用再移交显示。
+
+**切回原画。** 长关键帧间隔下，新 AAC 输出缓冲日志至换帧还等 915–1,160 ms；短间隔下只等 181–195 ms。实验播放器每次重开会从前一个关键帧开始解码并丢弃目标位置之前的视频帧，结果支持这段追帧工作是切回停顿的重要来源。短间隔版本也重编码了视频，两组各两场，不能把差值全部归给关键帧间距。音频低电平未随画面同步缩短；另一个验证方向是切路由时保留 AAC 解码、AudioTrack 和时钟。
+
+**测量口径。** 用两条手机端 monotonic 日志夹住每次 ADB 点击；保留 scrcpy 编码器原始设备 PTS，与录制容器逐包回验（差异 ≤0.51 ms 是容器时间量化误差）。画面停顿从录到旧编号至下一个不同编号，期间持续录到旧帧。缓冲与 GPU delegate 日志是阶段标记；未直接记录 Google 第一次帧回调、视频解码的第一个合格帧或物理屏幕显示时刻。音频取数字播放捕获中的 440 Hz 分量，部分低电平区间与 3–10 ms 包间隔重叠。本轮不评价同帧画质。
+
+[下载分段时间线、四场逐帧编号与音频电平、独立复算脚本（ZIP，约 108 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/5d11b4bfc9ec2a727c52f9584583ef9c/pixel9proxl-google-switch-stages-20261203.zip)。
 
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
