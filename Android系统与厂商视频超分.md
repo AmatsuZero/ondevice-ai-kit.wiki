@@ -538,6 +538,22 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载六张视频区域原始裁图、APK/片源哈希和脱敏验证回执（ZIP，约 4.8 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/80779b306be892560450039683eb2dad/local-pixel9proxl-player-roundtrip-20261203.zip)。截图是功能证据，未对齐源帧，不用于计算增强画质；未测切换瞬间停顿、丢帧或音频间断。通过范围仅为独立实验包，CMP 播放页和 SDK 未接入这条路径。
 
+### 本地 Pixel 9 Pro XL：切换停帧与音频间隔（2026-12-03）
+
+**双向切换仍有明显停顿，不宜直接作为 CMP 播放页的默认切换。** 同台 Pixel 9 Pro XL（Android 16、GMS 26.45.31），复用独立实验包（提交 180c476）。输入改为 960×540 / 30 fps / 30 秒合成编号片，加连续 440 Hz AAC；输入 900 个编号全部按序读回。用 scrcpy 只录应用的视频矩形，并通过 Android 播放捕获复制内部音频；没有开麦克风。三场测量前后 Android thermal status 都为 0。另有一场被附近设备提示打断，剔除。
+
+| 场次 | 切入 Google：画面未换帧 | 切入 Google：测试音低电平 | 切回原画：画面未换帧 | 切回原画：测试音低电平 |
+| --- | ---: | ---: | ---: | ---: |
+| 一直播原画（对应两个时间窗） | 65 ms | 未检出 | 57 ms | 未检出 |
+| 双向切换 1 | 2,889 ms | 250 ms | 1,239 ms | 400 ms |
+| 双向切换 2 | 3,085 ms | 270 ms | 1,180 ms | 400 ms |
+
+**测量口径。** 画面取切换附近录制中两个不同有效源帧编号之间的最长间隔；两场各有 51–109 个中间采样仍是同一旧帧（四段分别为 86、53、109、51），不是录制整段缺样。切回时第一张新编号较旧编号回退 1–2 帧；没有量长期声画同步。音频按 10 ms 窗测量 440 Hz 分量，连续至少 50 ms 低于该场中位幅度 20 dB 算一段。第一次切回的 400 ms 中与一个 10 ms 音频包时间缺口重叠；第二次切回复现 400 ms，同窗未见该缺口。录制时钟用于计算长度，ADB 点击标记只用于定位附近窗口。此结果含录制开销，不是面板扫描、扬声器听感或增强画质结论。
+
+![同一台 Pixel 上的画面间隔与测试音衰减](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/74299132b50390dbfe784c888b069731/pixel9proxl-google-switch-timing-20261203.png)
+
+[下载三场逐帧编号、音频电平、测试片与复测脚本（ZIP，约 3.4 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/8f0cb1b4af00c271289221005069472d/pixel9proxl-google-switch-timing-20261203.zip)。下一步先把解码器释放、重开、Google 首帧和实际换帧的时刻分开量，确认哪些等待能通过预热或保留现有音频播放缩短，再评估 CMP 接入。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
