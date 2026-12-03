@@ -583,6 +583,16 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载双路计数、两轮逐帧编号、数字音频标记和测量回执（ZIP）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/da27e8f7b79d6be363cc222d6af57006/pixel9proxl-dual-surface-preflight-20261203.zip)。录制只反映捕获的画面和内部数字音频；不推导面板或扬声器时序。
 
+### 双 Surface 预热：模拟器验收（2026-12-03）
+
+[独立 debug 播放器实验 `e4cbe59`](https://github.com/AmatsuZero/ondevice-ai-kit/commit/e4cbe59b52b7e5bb97c4b416c065432bda6e9cbe)新增「预热切入」。原播放器继续输出画面，保留 AAC 解码、AudioTrack 和音频时钟；第二路只解码 AVC 给 Google。匹配到本次请求的送帧回调，并观察到随后更新且有内容的 Google 纹理，才交换两个预览的位置和大小；切回时直接恢复仍在运行的原画。此处的回调和纹理检查只决定能否尝试切入，不证明显示了同一源帧。
+
+- **原画回退（API 37 模拟器）**：点击前读到 61、84 帧，点击预热后读到 96 帧，提示设备不支持 Google 增强后仍读到 158、181 帧，且可再次尝试。截图只能证明这些采样点的原画继续更新。
+- **切换布局（模拟器注入显示决定）**：切入时两个实际 TextureView 保留原有纹理，切回时原画纹理、原播放器和 AudioTrack 仍是原实例，原画时钟继续前进。这项测试未调用 Google，也未采集音频波形。
+- **构建检查**：debug APK、56 项单测和 Lint 通过（0 错误、9 警告）。实验独立于 CMP Demo 和 SDK。
+
+[下载模拟器截图、帧号、构建回执和复测脚本（ZIP，约 1.2 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/66747a24700f83129c61f67badb879c4/emulator-prewarm-validation-20261203.zip)。等 Pixel 9 Pro XL 可用后，用上面的同一带编号和音频标记片，实测切入和切回至少两场，并测取消和失败回退。目标是切换附近最长换帧间隔 ≤100 ms、编号不倒退，且数字 440 Hz 无连续 ≥50 ms 的低电平。点击到首张有效增强画面、切换停顿和音画偏移分开报告。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
