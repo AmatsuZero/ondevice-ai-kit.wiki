@@ -368,14 +368,18 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 | 检查 | 本地实测 |
 | --- | --- |
 | GMS 与机型 | `SUCCESS`，`isDeviceSupported=true`；查询时增强模块未安装。 |
-| 模块安装 | 请求后 **90.441 秒**收到 `INSTALL_CALLBACK_ERROR`（`Install failed: INTERNAL_ERROR`）；最终查询仍未安装。 |
+| 模块安装 | 从发出安装请求到回调 **90.257 秒**，收到 `INSTALL_CALLBACK_ERROR`（`Install failed: INTERNAL_ERROR`）；最终查询仍未安装。 |
 | 原画回读 | 单独请求原画，`actual_route=original`，PTS `1,000,000 μs`。USB 回读得到 **1920×1080 RGBA PNG / 1,572,906 字节**；在 72 帧参考中命中零起算第 **24** 帧（`accepted=true, exact=false`）。 |
 | 增强效果 | 模块未就绪，本次没有调用 `createSession`，没有增强帧或画质分数。 |
 
 原画 PNG 的 SHA-256 为 `c0b136cb8a688d1d4c5e76e9271c91eb2ec5fcee941f80437191ec2acefaf7aa`，与[前一场云机证据包](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/214e797c07b69ebf5148944190c6c2d2/pcloudy-pixel9proxl-session-timing-20261202.zip)中的 `original-fallback-frame-24.png` 字节完全一致，可下载同一份 PNG 复核。两场卡在不同步骤：云机模块已就绪但会话超时；本地机尚未装好模块。
 
-本地这场未走 VPN。Wi‑Fi 显示 `VALIDATED`，但 ADB shell 对两个 Google Play 域名的 TCP/443 抽测失败，下载域名 `dl.google.com` 可连。这个抽测不能确认 Play 服务的实际下载路径，也不能把 `INTERNAL_ERROR` 归因于网络或 Android 版本。下一场先换到能访问 Google Play 的网络，用同一探针复测模块；模块就绪后再测会话，取得有效增强帧后才做同帧画质对照。
+本地这场未走 VPN。Wi‑Fi 显示 `VALIDATED`，但 ADB shell 对两个 Google Play 域名的 TCP/443 抽测失败，下载域名 `dl.google.com` 可连。这个抽测不能确认 Play 服务的实际下载路径，也不能把 `INTERNAL_ERROR` 归因于网络或 Android 版本。
 
+
+**同机 VPN 对照。** 装上并连接 VPN 后，Android 显示 VPN `CONNECTED / VALIDATED`，此前未通过的 `play.googleapis.com:443` 与 `play-fe.googleapis.com:443` 在同一手机的 shell 抽测中均通过，`dl.google.com:443` 两场均通过。仍用同一探针和 GMS 版本，安装请求发出后 **1.075 秒**收到同一个 `INTERNAL_ERROR`，复查模块仍未安装；没有调用 `createSession`。这次网络切换改善了抽测连通性，但未解决模块安装，仍无法从回执确定 GMS 的实际下载路径或错误根因。也没有证据表明需要升级 Android。下一步先检查 Play 商店的设备认证和官方提供的 Play 服务更新状态，再决定是否新增对照。
+
+[下载无设备序列号和网络配置的两场对照回执（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/3b5ebb55b9669333042a8b3a377f57b6/local-pixel9proxl-module-network-20261203.json)。时间从各探针的安装请求记到错误回调；回执也列出了探针启动后的终态时间。
 
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
 

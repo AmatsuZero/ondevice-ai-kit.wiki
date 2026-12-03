@@ -1,0 +1,54 @@
+{
+  "measurementDate": "2026-12-03",
+  "device": "Pixel 9 Pro XL",
+  "android": "16 / API 36",
+  "gmsVersion": "26.43.30",
+  "researchSdk": "16.0.0-beta09",
+  "withoutVpn": {
+    "gmsProbe": {
+      "gmsStatus": "SUCCESS",
+      "deviceSupported": true,
+      "moduleInstalledBefore": false,
+      "installTaskResult": false,
+      "requestOffsetMs": 177,
+      "callbackOffsetMs": 90434,
+      "requestToCallbackMs": 90257,
+      "terminalOffsetMs": 90441,
+      "terminalState": "INSTALL_CALLBACK_ERROR",
+      "callbackError": "Install failed: INTERNAL_ERROR",
+      "moduleInstalledAfter": false,
+      "createSessionAttempted": false
+    },
+    "shellTcp443": {
+      "play.googleapis.com": false,
+      "play-fe.googleapis.com": false,
+      "dl.google.com": true
+    }
+  },
+  "withVpn": {
+    "vpnTransportConnectedAndValidated": true,
+    "gmsProbe": {
+      "gmsStatus": "SUCCESS",
+      "deviceSupported": true,
+      "moduleInstalledBefore": false,
+      "installTaskResult": false,
+      "requestOffsetMs": 117,
+      "callbackOffsetMs": 1192,
+      "requestToCallbackMs": 1075,
+      "terminalOffsetMs": 1199,
+      "terminalState": "INSTALL_CALLBACK_ERROR",
+      "callbackError": "Install failed: INTERNAL_ERROR",
+      "moduleInstalledAfter": false,
+      "createSessionAttempted": false
+    },
+    "shellTcp443": {
+      "play.googleapis.com": true,
+      "play-fe.googleapis.com": true,
+      "dl.google.com": true
+    }
+  },
+  "limits": [
+    "Shell TCP reachability does not establish the GMS module download route.",
+    "The module was not installed; there is no enhanced frame or session measurement."
+  ]
+}
