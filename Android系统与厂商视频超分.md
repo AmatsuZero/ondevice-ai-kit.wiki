@@ -2,7 +2,7 @@
 
 [Android 测试机型清单](视频超分辨率-Android测试机型清单)。页面含优先机型、完整型号和回传格式。
 
-**结论（2026-11-30）：普通播放器可以在部分 Android 手机上请求系统提供的视频增强。Google Play services 是本次唯一在真机上观察到增强输出的接口。Demo 应默认播放原画，Google 路线继续实验。** 在已测 Pixel 9a 上，还没有证据表明它在运动实拍上优于双三次插值，也没有证明它能稳定呈现 30 fps。
+**结论（2026-11-30）：普通播放器可以在部分 Android 手机上请求系统提供的视频增强。Google Play services 是本次唯一在真机上观察到增强输出的接口。Demo 应默认播放原画，Google 路线继续实验。** 在已测 Pixel 9a 上，还没有证据表明它在运动实拍上优于双三次插值，也没有证明它能稳定呈现 30 fps。**2026-12-03 补充：** 本地 Pixel 9 Pro XL 后续确认模块已就绪，实际取得增强应用纹理，并完成同机第 24 帧的原画 / 增强 / 原画对照；结论仍限于这张候选帧。
 
 本页讨论播放中的视频增强。离线文件超分、自研着色器和 iOS 的对照见[视频超分辨率总览](视频超分辨率)。
 
@@ -381,9 +381,17 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 **同机更新 Play 服务后复测。** Play 商店显示设备已通过 Play 保护机制认证。通过 Play 商店把 Google Play 服务从 `26.43.30` 更新到 `26.45.31`；Android 仍为 16 / API 36，系统构建仍为 `CP1A.260405.005`，VPN 仍是 `CONNECTED / VALIDATED`。同一 beta09 探针依旧得到 GMS `SUCCESS` 和 `isDeviceSupported=true`，但安装请求后 **201 毫秒**再次回调 `INTERNAL_ERROR`（探针启动后 **337 毫秒**复查模块仍未安装）。因此没有调用 `createSession`，也没有增强画面或画质分数。
 
-此前 Pcloudy 上同款 Android 16 Pixel 也用 `26.45.31`，却能装好模块，随后才卡在会话创建。这说明 Play 服务版本号不足以解释两场差异。目前只能定位到本地机的模块安装步骤；已验证的 VPN 切换和 Play 服务更新均未解决问题，也没有证据支持升级 Android。后续优先用模块已就绪的设备验证会话和取图，或以这三场回执向 Google SDK 团队询问安装错误。
+此前 Pcloudy 上同款 Android 16 Pixel 也用 `26.45.31`，却能装好模块，随后才卡在会话创建。这说明 Play 服务版本号不足以解释两场差异。这三次尝试均在模块安装阶段结束，没有证据支持升级 Android。稍后的只读复查见下文。
 
 [下载无设备序列号和网络配置的三场对照回执（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/3b5ebb55b9669333042a8b3a377f57b6/local-pixel9proxl-module-network-20261203.json)。时间从各探针的安装请求记到错误回调；回执也列出了探针启动后的终态时间。
+
+**同机只读复查与增强取图（同日 16:41，UTC+8）。** 先前的请求收到了终止报错，期间没观察到下载开始或进度。隔约七分钟，用探针只查询状态、不发起安装，65 毫秒后得到 `isModuleInstalled=true`。因此不能把先前的错误解读成这个模块始终装不上；安装完成的时刻、后台是否续跑以及错误根因均未知。
+
+随后在同机用 beta09 首次实际走增强：提交到收到会话创建回调 **142.85 毫秒**，25 个增强帧回调与提交的源 PTS 一一对应。再以同一运动片做原画 A → 增强 B → 原画 A′，B 的会话创建回调 **73.84 毫秒**，同样记录 25 个匹配回调，无回退。三张 USB 回读均为 1920×1080 RGBA PNG，活动画面 alpha 全为 255，并在 72 张高清参考中命中同一个第 24 帧（PTS `1,000,000 μs`）。两张原画字节相同，两次增强也字节相同；两路互不相同。
+
+应用纹理探索性 PSNR：原画 **23.30 dB**、增强 **34.05 dB**、重复原画 **23.30 dB**。增强 App 仍将这份纹理标作 `candidate_only`；这是单帧证据，不能据此判定系统合成画面、连续播放表现或优于双三次插值。
+
+[下载原画、增强候选 PNG 和同帧复核回执（ZIP，约 4.7 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d4193fd5177a34d3c483e668ccd96d8e/pixel9proxl-google-vsr-textures-20261203.zip)。
 
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
 
