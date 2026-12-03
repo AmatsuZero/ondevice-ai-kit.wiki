@@ -518,6 +518,16 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [查看请求后原始截图](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/aa5f8a788ea4b8fcbed82edd12f800b0/loop-valid-after.png) · [下载三张截图、模拟器状态及循环片制作回执（ZIP，约 2.16 MB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/2b2a341ac411bbe0b7edf79a024d930e/goddard-loop-preflight-20261201.zip)。下一次在支持机型上先核实际型号、模块和长片的播放路径，再以短片采集原画 A → Google 增强 B → 原画 A′；只有 B 有可见且同帧的有效画面，才进入评分。
 
+### 本地 Pixel 9 Pro XL：播放器切换时输出 Surface 已被占用（2026-12-03）
+
+在同台已通过研究探针的 Pixel 上，用独立 debug 实验播放器（`b0981c6`）播放 96 秒测试片。原画可见，输入检查通过；点击「尝试 Google」后收到 `Failed to initialize session resources.`，界面回到原画、增强回调为 0。回退后连续四张系统截图的同一视频区域均有内容变化，证明回退原画在观测点上继续播放。未测切换瞬间停顿或音频。
+
+同一时间窗内，Android 对 `GooglePlaybackActivity` 的输出 Surface 记录 `BufferQueueProducer: connect: already connected (cur=3 req=1)`，同时出现 `EGL_BAD_ALLOC`。当前播放器先调用 `setOutputSurface`，后释放原画解码器，解释了两路争用同一个显示 Surface。立即用同机同版 SDK 的研究探针复核，仍能走增强、收到 22 帧回调并由 USB 取回 PNG。该对照用另一段输入，证实设备增强仍可用；不能算成此次播放器切换成功。
+
+修复验证点：先完成原画解码器对输出 Surface 的释放，再让 Google 接管；若接管失败，按保存的位置和播放状态只重开一次原画。需要在独立播放器证明该切换和失败回退，再验证 CMP 宿主；本轮未改播放器、CMP 或 SDK 代码。
+
+[下载系统截图裁出的原画/回退视频区域与脱敏回执（ZIP，约 4.3 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/95847ccbbce788b73bac1b3ad25b4957/local-pixel9proxl-player-handoff-20261203.zip)。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
