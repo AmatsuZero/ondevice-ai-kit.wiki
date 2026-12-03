@@ -575,6 +575,14 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载分段时间线、四场逐帧编号与音频电平、独立复算脚本（ZIP，约 108 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/5d11b4bfc9ec2a727c52f9584583ef9c/pixel9proxl-google-switch-stages-20261203.zip)。
 
+### 本地 Pixel：双 Surface 并跑预检（2026-12-03）
+
+同一台 Pixel 9 Pro XL 上，把原画探针放在物理屏，Google 增强探针放在临时显示。两路各用一个硬件 H.264 解码实例（均为 `c2.exynos.h264.decoder`），各解出 900 帧。原画纹理、Google 纹理和 Google 处理回调同时更新 **24.87 秒**，其中 24 个完整的一秒区间都观察到三路事件，Android thermal status 前后都是 0。临时显示的 10 fps 录制前缀可按序辨认 270 个 Google 输出帧编号；录制器退出超时，结尾未完整写入，随后确认临时显示已撤除。本场有额外录制编码器，双探针均未播放音频，结论限于两路并行和实际可见的 Google 画面。
+
+切换对照换用同一个 30 秒编号片（同一 AVC 码流，增加 440 Hz 和每两秒一个音频标记），沿用会重开音视频的独立播放器 `180c476`。两次切入最长换帧间隔分别为 **3,175 / 2,951 ms**，数字音频低电平 **350 / 290 ms**；切回分别为 **1,121 / 1,183 ms**，音频低电平 **420 / 380 ms**。第一轮切回编号从 423 退回到 421。接下来用同片比较保留原画和原音频的独立播放器预热路径；当前数据还不能判断同播放器切换是否连续。
+
+[下载双路计数、两轮逐帧编号、数字音频标记和测量回执（ZIP）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/da27e8f7b79d6be363cc222d6af57006/pixel9proxl-dual-surface-preflight-20261203.zip)。录制只反映捕获的画面和内部数字音频；不推导面板或扬声器时序。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
