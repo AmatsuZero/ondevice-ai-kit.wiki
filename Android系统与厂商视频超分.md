@@ -393,6 +393,18 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载原画、增强候选 PNG 和同帧复核回执（ZIP，约 4.7 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d4193fd5177a34d3c483e668ccd96d8e/pixel9proxl-google-vsr-textures-20261203.zip)。
 
+**同机连续播放（2026-12-03）。** 用独立研究探针播放 30 秒的 960×540 / 30 fps 编号片，不开录屏，输出 TextureView 为 1920×1080。原画 A → Google 增强 B → 原画 A′ 各一次；三场均提交 900 帧，无报错或回退。下表取原片时间 `[1, 29)` 秒内的 28 秒，依据 Perfetto 中与该应用窗口关联的实际呈现事件。
+
+| 路线 | SurfaceFlinger 关联呈现 | 间隔 P95 | 间隔 ≥49 ms |
+| --- | ---: | ---: | ---: |
+| 原画 A | 840（30.00 次/秒） | 33.37 ms | 24 段 |
+| Google 增强 B | 840（30.00 次/秒） | 49.98 ms | 118 段 |
+| 重复原画 A′ | 840（30.00 次/秒） | 33.35 ms | 11 段 |
+
+三场都没有 ≥55 ms 的间隔。增强场全段收到 898 个可与提交时间匹配的回调；未匹配两帧都在开头（源 PTS 0 和 33,333 μs），中间 28 秒的 840 帧都有匹配回调。三场前后的 Android 热状态均为 0（系统未报告热限制）。因此这一场增强的平均呈现次数与原画相同，但呈现更不均匀。窗口呈现与增强回调分别计数，不能把缺回调直接记为面板丢帧。本次未验证音画同步、长时热稳定性或 CMP Demo。
+
+[下载三场逐次呈现间隔与回执（ZIP，约 27 KiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/16cfa441be2510f957d277ac2c5f69a1/pixel9proxl-cadence-20261203.zip)。
+
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
 
 **优先补一场 Pcloudy Pixel 9 Pro XL / Android 14（API 34）。** 核对现成的模块、画面两个调试 APK，均为 `minSdk 30 / targetSdk 35`；Google 增强 beta09 的设备列表有 `Pixel 9 Pro XL`。现有 APK 可作为这一场的输入，模块下载与增强会话仍需实测。仅在现有免费余额可确认、当场 QConnect 可用时测试；连上后先核对 `komodo / API 34`，用同一运动片和探针先跑一次增强，记录 GMS 版本、模块状态、会话结果及原始 PNG 回执。Android 14 与 Android 16 的对照可能同时受系统、GMS 及云机分配影响，不能单凭一场把差异归因给 Android 版本。
