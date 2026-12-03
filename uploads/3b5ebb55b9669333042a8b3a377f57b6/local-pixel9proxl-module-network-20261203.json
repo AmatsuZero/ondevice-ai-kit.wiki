@@ -49,6 +49,117 @@
   },
   "limits": [
     "Shell TCP reachability does not establish the GMS module download route.",
-    "The module was not installed; there is no enhanced frame or session measurement."
-  ]
+    "The module was not installed; there is no enhanced frame or session measurement.",
+    "All three attempts stopped at module provisioning. The post-update attempt retained the VPN and did not upgrade Android; the cause of INTERNAL_ERROR remains unverified."
+  ],
+  "afterPlayServicesUpdate": {
+    "androidBuildBefore": "CP1A.260405.005",
+    "androidBuildAfter": "CP1A.260405.005",
+    "playProtectCertified": true,
+    "updatedVia": "Google Play Store",
+    "gmsVersionBefore": "26.43.30 (260400-1006944126)",
+    "gmsVersionAfter": "26.45.31 (260400-1020418964)",
+    "vpnTransportConnectedAndValidated": true,
+    "moduleProbeSha256": "b5b40f839119d77af38271804db753f6ceab2b78bfaf89311294a4d67682e914",
+    "gmsProbe": {
+      "gmsStatus": "SUCCESS",
+      "deviceSupported": true,
+      "moduleInstalledBefore": false,
+      "installTaskResult": false,
+      "requestOffsetMs": 133,
+      "callbackOffsetMs": 334,
+      "requestToCallbackMs": 201,
+      "terminalOffsetMs": 337,
+      "terminalState": "INSTALL_CALLBACK_ERROR",
+      "callbackError": "Install failed: INTERNAL_ERROR",
+      "moduleInstalledAfter": false,
+      "createSessionAttempted": false,
+      "events": [
+        {
+          "seq": 1,
+          "offsetMs": 1,
+          "event": "START",
+          "detail": {
+            "model": "Pixel 9 Pro XL",
+            "sdkInt": 36,
+            "sdkRelease": "16",
+            "gmsVersion": "26.45.31 (260400-1020418964)",
+            "optIn": true
+          }
+        },
+        {
+          "seq": 2,
+          "offsetMs": 35,
+          "event": "GMS_AVAILABILITY",
+          "detail": {
+            "code": 0,
+            "description": "SUCCESS"
+          }
+        },
+        {
+          "seq": 3,
+          "offsetMs": 131,
+          "event": "DEVICE_SUPPORTED",
+          "detail": {
+            "value": true
+          }
+        },
+        {
+          "seq": 4,
+          "offsetMs": 131,
+          "event": "IS_MODULE_INSTALLED_START"
+        },
+        {
+          "seq": 5,
+          "offsetMs": 132,
+          "event": "IS_MODULE_INSTALLED_RESULT",
+          "detail": {
+            "value": false
+          }
+        },
+        {
+          "seq": 6,
+          "offsetMs": 133,
+          "event": "INSTALL_REQUEST"
+        },
+        {
+          "seq": 7,
+          "offsetMs": 334,
+          "event": "CB_ON_ERROR",
+          "detail": {
+            "error": "Install failed: INTERNAL_ERROR"
+          }
+        },
+        {
+          "seq": 8,
+          "offsetMs": 334,
+          "event": "IS_MODULE_INSTALLED_START"
+        },
+        {
+          "seq": 9,
+          "offsetMs": 335,
+          "event": "INSTALL_TASK_SUCCESS",
+          "detail": {
+            "value": false
+          }
+        },
+        {
+          "seq": 10,
+          "offsetMs": 337,
+          "event": "IS_MODULE_INSTALLED_RESULT",
+          "detail": {
+            "value": false
+          }
+        },
+        {
+          "seq": 11,
+          "offsetMs": 337,
+          "event": "TERMINAL_INSTALL_CALLBACK_ERROR",
+          "detail": {
+            "error": "Install failed: INTERNAL_ERROR"
+          }
+        }
+      ]
+    }
+  }
 }
