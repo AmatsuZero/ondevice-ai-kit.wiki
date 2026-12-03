@@ -361,6 +361,22 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载设备与模块回执、播放时序、回退原画 PNG 和 SHA-256 清单（ZIP，约 1.50 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/214e797c07b69ebf5148944190c6c2d2/pcloudy-pixel9proxl-session-timing-20261202.zip)。ZIP SHA-256：`214e797c07b69ebf5148944190c6c2d26c7c626eb5beff9f9b8e73c33a27bf89`。素材同上，为 Blender Foundation 的《Tears of Steel》（CC BY 3.0）。
 
+### 本地 Pixel 9 Pro XL：原画回读通过，增强模块安装报错（2026-12-03）
+
+借到的实体机通过 USB 连接：`Pixel 9 Pro XL / komodo / Android 16（API 36）`，系统构建 `CP1A.260405.005`，Google Play 服务 `26.43.30`。沿用 `16.0.0-beta09` 研究探针和《Tears of Steel》运动片。
+
+| 检查 | 本地实测 |
+| --- | --- |
+| GMS 与机型 | `SUCCESS`，`isDeviceSupported=true`；查询时增强模块未安装。 |
+| 模块安装 | 请求后 **90.441 秒**收到 `INSTALL_CALLBACK_ERROR`（`Install failed: INTERNAL_ERROR`）；最终查询仍未安装。 |
+| 原画回读 | 单独请求原画，`actual_route=original`，PTS `1,000,000 μs`。USB 回读得到 **1920×1080 RGBA PNG / 1,572,906 字节**；在 72 帧参考中命中零起算第 **24** 帧（`accepted=true, exact=false`）。 |
+| 增强效果 | 模块未就绪，本次没有调用 `createSession`，没有增强帧或画质分数。 |
+
+原画 PNG 的 SHA-256 为 `c0b136cb8a688d1d4c5e76e9271c91eb2ec5fcee941f80437191ec2acefaf7aa`，与[前一场云机证据包](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/214e797c07b69ebf5148944190c6c2d2/pcloudy-pixel9proxl-session-timing-20261202.zip)中的 `original-fallback-frame-24.png` 字节完全一致，可下载同一份 PNG 复核。两场卡在不同步骤：云机模块已就绪但会话超时；本地机尚未装好模块。
+
+本地这场未走 VPN。Wi‑Fi 显示 `VALIDATED`，但 ADB shell 对两个 Google Play 域名的 TCP/443 抽测失败，下载域名 `dl.google.com` 可连。这个抽测不能确认 Play 服务的实际下载路径，也不能把 `INTERNAL_ERROR` 归因于网络或 Android 版本。下一场先换到能访问 Google Play 的网络，用同一探针复测模块；模块就绪后再测会话，取得有效增强帧后才做同帧画质对照。
+
+
 直接使用 [Samsung Remote Test Lab](https://developer.samsung.com/remote-test-lab) 走三星账号的免费积分，支持在 macOS 上用 [Remote Debug Bridge](https://developer.samsung.com/remote-test-lab/blog/en/2022/07/13/connect-to-devices-on-remote-test-lab-using-rdb-in-android-studio) 接本机 ADB。先看账号的 [My Credits](https://developer.samsung.com/sdp/blog/en/2023/11/16/testing-watch-faces-in-remote-test-lab-through-watch-face-studio) 和 Galaxy Mobile 空闲列表；若有库存，按上表先找 S25+，其次找 S24。三星账号的实际余额、设备库存及 GMS 模块都尚未确认。若从 Android Studio 的 Android Partner Device Labs 选三星，[默认仍按原串流配额计](https://developer.android.com/studio/run/android-device-streaming)。
 
 **优先补一场 Pcloudy Pixel 9 Pro XL / Android 14（API 34）。** 核对现成的模块、画面两个调试 APK，均为 `minSdk 30 / targetSdk 35`；Google 增强 beta09 的设备列表有 `Pixel 9 Pro XL`。现有 APK 可作为这一场的输入，模块下载与增强会话仍需实测。仅在现有免费余额可确认、当场 QConnect 可用时测试；连上后先核对 `komodo / API 34`，用同一运动片和探针先跑一次增强，记录 GMS 版本、模块状态、会话结果及原始 PNG 回执。Android 14 与 Android 16 的对照可能同时受系统、GMS 及云机分配影响，不能单凭一场把差异归因给 Android 版本。
