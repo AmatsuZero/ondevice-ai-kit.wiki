@@ -528,6 +528,16 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载系统截图裁出的原画/回退视频区域与脱敏回执（ZIP，约 4.3 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/95847ccbbce788b73bac1b3ad25b4957/local-pixel9proxl-player-handoff-20261203.zip)。
 
+### 本地 Pixel 9 Pro XL：独立播放器双向切换通过（2026-12-03）
+
+用同一台 Pixel 9 Pro XL（Android 16 API 36、GMS 26.45.31）与同一段 96 秒 Goddard 长片，独立实验播放器 [`180c476`](https://github.com/AmatsuZero/ondevice-ai-kit/commit/180c47678f7d8796d0be5faa23fd27b5da3815d5) 完成 **原画 → Google → 手动切回原画**。Google 路径的两次观察相隔 29.2 秒，处理回调从 **120 到 960**；切换前、Google 路径和切回后的三组系统截图分别在同一视频区域内观察到画面变化。构建、Lint 和 **53 项 JVM 单测**通过。
+
+![Pixel 9 Pro XL 视频区域：原画、Google、切回原画](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/86c187dd9bf49af3d00bc0746353f077/local-pixel9proxl-player-roundtrip-20261203.jpg)
+
+原画解码器在后台释放完成后才让 Google 接管，放弃切换时过期回调不能再绑定。只修释放顺序的 SurfaceView 场次收到 71 次回调后报 EGL swap 失败。换成 TextureView 后、仍传入实时调度时间戳的场次收到 239 次回调后报 `Packet timestamp mismatch`。通过版使用 TextureView 并把视频自身的 PTS 传给 Google，仍用音频时钟控制送帧节奏。两次失败均自动回原画。
+
+[下载六张视频区域原始裁图、APK/片源哈希和脱敏验证回执（ZIP，约 4.8 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/80779b306be892560450039683eb2dad/local-pixel9proxl-player-roundtrip-20261203.zip)。截图是功能证据，未对齐源帧，不用于计算增强画质；未测切换瞬间停顿、丢帧或音频间断。通过范围仅为独立实验包，CMP 播放页和 SDK 未接入这条路径。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
