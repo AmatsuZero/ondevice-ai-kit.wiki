@@ -1,17 +1,19 @@
 # Android 测试机型清单
 
-更新：2026-12-03。范围：**Android 播放时的系统／厂商视频超分**。本页用于借机和确认库存；[研究结果与证据](Android系统与厂商视频超分)另页维护。
+更新：2026-12-07。范围：**Android 播放时的系统／厂商视频超分**。本页用于借机和确认库存；[研究结果与证据](Android系统与厂商视频超分)另页维护。
 
 ## 优先测试机型
 
-**先找一台 Pixel 9a，再找任意一台名单内的三星、小米或 OPPO。能多借时，再加一台国行荣耀和一台老麒麟华为。** 同一品牌有多台时先回传库存，不用为了凑齐清单而升级系统、刷 ROM 或换区。
+**先借一台准确命中型号、Google Play 服务可用的非 Pixel 真机。** 小米 15 国际版可以同时做 Google 对照和系统视频工具箱的应用对照；手边若先有名单内的三星或 OPPO，先测 Google 即可。当前不需要再专门借 Pixel 做首个正例。
 
-| 顺序 | 优先物色 | 同组备选 | 借来要验证什么 |
-|---|---|---|---|
-| 1 · Google 基准 | **Pixel 9a / Android 15（API 35）** | 其他系统版本的 Pixel 9a；Pixel 10 Pro / Android 16；Pixel 9 Pro XL / Android 14 或 16 | Pixel 9a/API 35 云真机曾产生 Google 增强画面，仍欠运动实拍的同帧对照。Pixel 9 Pro XL/API 36 在 Pcloudy 未创建可用会话并回退；本地机可判断结果是否复现，API 34 可作额外对照。Pixel 10 Pro 是名单候选，还没有本项目正例。 |
-| 2 · 跨品牌 Google | **Galaxy S25+**，优先 `SM-S9360` 或 `SM-S936B`；亦可借 Xiaomi 15 `24129PN74G` | Galaxy S25 Ultra、S26+、S26 Ultra、S24（准确后缀看下表）；Xiaomi 14 `23127PN0CG`；OPPO Reno15 Pro / Mini `CPH2813`；vivo V60 `V2511` | 选一台能正常使用 Google Play 服务的现有零售机。Google 超分和厂商系统功能分开测。S26 基础款也可测 Google，不作为三星 ProScaler 正例。 |
-| 3 · 荣耀 Video Kit | **国行 Magic6 Pro `BVL-AN16`**，MagicOS 7.2+ | 国行 Magic7 Pro `PTP-AN10`；其他符合系统／地区条件的荣耀，可先报机型 | 官方有第三方解码器接入说明；这两台是按 ROM 条件筛出的借机候选，尚未证实支持。用 288p HEVC 查超分、540p HEVC 查锐化，再复测 Demo 所用 AVC。 |
-| 4 · 华为 HMS AV Pipeline | **Mate 40 Pro（麒麟 9000，`NOH-AN00`／`NOH-NX9` 优先核对）**，先报完整系统版本、确认可装 Android APK | Mate 40（麒麟 9000E）；P40 Pro（麒麟 990 5G，`ELS-NX9`）；P30 Pro（麒麟 980，`VOG-L29`，仅低帧率对照） | 优先覆盖官方样例写明的旧麒麟和系统条件。仅能安装 HarmonyOS 原生应用的机型请单列，它走另一套 API。 |
+| 路线 | 优先机型 / 前置条件 | 要回答的问题 |
+|---|---|---|
+| 1 · 跨品牌 Google | **小米 15 国际版 `24129PN74G`**；同级备选：Galaxy S25+ `SM-S9360` / `SM-S936B`、小米 14 国际版 `23127PN0CG`、OPPO Reno15 Pro / Pro Mini `CPH2813` | 先跑运行时支持、模块和真实增强帧，再做同片同帧画质对照。只测 Google 不用注册厂商开发者账号。 |
+| 2 · 荣耀 Video Kit | **等已提交的申请有结果，优先复用国行 Magic8 `BKQ-AN00`** | 普通测试包的开关已经被框架读到，但未命中 VPP 白名单。先核对获准包名和签名，再在同机测 288p HEVC 超分和 540p HEVC 锐化。 |
+| 3 · 华为 HMS AV Pipeline | **Mate 40 Pro（麒麟 9000，`NOH-AN00` / `NOH-NX9`）**；备选 Mate 40、P40 Pro | 要能安装 Android APK，并核对 SoC 与完整系统版本。已有样例，首次增强验证仍需匹配真机。 |
+| 如需补 Google 基线 | **Pixel 9 Pro XL / Android 16**（已有同帧和约 30 分钟的实测）；也可用名单内 Pixel | 用于多种素材、逐源帧节奏、功耗及旧版 Android 对照。已有测试范围见研究页。 |
+
+**已筛除的借机候选：** 小米 17 Pro 国行 `25098PN5AC` 真机的 Google Play 服务返回 `SERVICE_DISABLED`，且该型号未命中 beta09 / beta10，不再为 Google 路线重复借测。OPPO 库存如果只写 Reno15，先查完整型号；标准版 `CPH2825` 不在两版名单内。OPPO 自有播放超分的第三方准入仍待确认。
 
 **给 QA 的回传格式**（有哪台先回哪台）：`品牌｜商品名｜关于手机里的完整型号｜系统版本和完整版本号｜国行/国际版（或 ROM 地区）｜Google Play 商店能否正常打开（仅 Google 路线）｜可借时间`。华为请再回传 SoC 和是否允许安装 Android APK。截图只保留上述字段，遮住序列号、IMEI 和账号。拿到手机后由研发核对 `adb shell getprop ro.product.model`，不按包装盒商品名判断。
 
