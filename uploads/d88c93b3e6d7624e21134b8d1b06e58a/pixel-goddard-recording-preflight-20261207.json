@@ -1,0 +1,275 @@
+{
+  "scope": "archived synthetic Pixel captures and host Goddard controls; no new device or quality score",
+  "archived_replay": [
+    [
+      "fixed-1",
+      822,
+      {
+        "valid": 822
+      }
+    ],
+    [
+      "fixed-2",
+      836,
+      {
+        "valid": 836
+      }
+    ],
+    [
+      "fixed-3",
+      1009,
+      {
+        "valid": 1009
+      }
+    ]
+  ],
+  "host": {
+    "A": {
+      "nRecorded": 84,
+      "encodedDims": [
+        1344,
+        756
+      ],
+      "classification": {
+        "valid": 84
+      },
+      "uniqueSourceIds": 72,
+      "firstValid": [
+        0.0,
+        16
+      ],
+      "lastValid": [
+        2.769,
+        27
+      ],
+      "validModulo72Progression": true
+    },
+    "B": {
+      "nRecorded": 84,
+      "encodedDims": [
+        1344,
+        756
+      ],
+      "classification": {
+        "valid": 84
+      },
+      "uniqueSourceIds": 72,
+      "firstValid": [
+        0.0,
+        15
+      ],
+      "lastValid": [
+        2.769,
+        26
+      ],
+      "validModulo72Progression": true
+    },
+    "A2": {
+      "nRecorded": 83,
+      "encodedDims": [
+        1344,
+        756
+      ],
+      "classification": {
+        "valid": 83
+      },
+      "uniqueSourceIds": 72,
+      "firstValid": [
+        0.033,
+        16
+      ],
+      "lastValid": [
+        2.769,
+        26
+      ],
+      "validModulo72Progression": true
+    },
+    "wrong-crop": {
+      "nRecorded": 84,
+      "encodedDims": [
+        1344,
+        756
+      ],
+      "classification": {
+        "no_contrast": 80,
+        "guard_or_sync": 4
+      },
+      "uniqueSourceIds": 0,
+      "firstValid": null,
+      "lastValid": null
+    }
+  },
+  "common": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  "fixture_sha256": {
+    "goddard-540p.mp4": "76fd2872971f138c8323eccfe6a60258a45a7d0a73b571b1c10d5031d22afeb6",
+    "markers72-crf17.mp4": "66c8d28184e54c8d01958af0590edeede810a811ffe1fd79eaa30d122e3c6c4e",
+    "goddard-marked-crf17-288.mp4": "acfe3dd78f171a9237947f2ad614f9614874db28bf9b45ab6005b664874f5f3f",
+    "goddard-reference.mp4": "b955e71e15a271508f1fd88da0c5955235c5264a2de17190f5901a48a2f2b207"
+  },
+  "archived_mkv_sha256": {
+    "fixed-1": "d166c5405e0868a86e0bc05837c4ddaa22d90dc9a318a591ccdd68b13df6063e",
+    "fixed-2": "778585ba2649bc8fed2cbf0ef26e9eb8004b121c40da7e2bc599b5af092faef3",
+    "fixed-3": "cc846a9babcbd5ff48702b4ed5c579df975cade55606bf4fdd3c09c640e18089"
+  },
+  "scoring_controls": {
+    "scope": "host acceptance controls; no new quality measurement",
+    "host_positive_source_id": 24,
+    "prior_device_original_only": {
+      "A": {
+        "distinct_accepted_frames": 8,
+        "accepted_frames": 8,
+        "total": 11
+      },
+      "B": {
+        "distinct_accepted_frames": 0,
+        "accepted_frames": 0,
+        "total": 0
+      },
+      "A2": {
+        "distinct_accepted_frames": 0,
+        "accepted_frames": 0,
+        "total": 0
+      }
+    },
+    "sync": {
+      "accepted": false,
+      "reason": "invalid_marker",
+      "marker": {
+        "valid": false,
+        "error": "sync_mismatch",
+        "details": "Expected sync [1, 1, 0, 1], got [0, 1, 0, 1]"
+      }
+    },
+    "complement": {
+      "accepted": false,
+      "reason": "invalid_marker",
+      "marker": {
+        "valid": false,
+        "error": "complement_mismatch",
+        "details": "Bit 0 complement failed: payload=0, complement=0"
+      }
+    },
+    "partial_alpha": {
+      "accepted": false,
+      "reason": "size_or_alpha"
+    },
+    "scene": {
+      "accepted": false,
+      "reason": "source_scene_mismatch",
+      "frame": 24,
+      "marker_contrast": 253.0,
+      "nearest_scene_frame": 70,
+      "target_scene_mae": 68.2042236328125,
+      "mae_above_best": 2.709228515625
+    },
+    "old_report_exact_json_match": true,
+    "wrong_target_and_fully_transparent": {
+      "wrong_target": {
+        "accepted": false,
+        "reason": "marker_does_not_match_target",
+        "marker": {
+          "valid": true,
+          "frame_id": 24,
+          "payload_binary": "0000011000",
+          "contrast": 253.0,
+          "black_level": 0.0,
+          "white_level": 253.0,
+          "threshold": 126.5
+        }
+      },
+      "transparent": {
+        "accepted": false,
+        "reason": "size_or_alpha"
+      }
+    }
+  },
+  "diagnostic_reencode_roi": {
+    "geometry": [
+      0,
+      98,
+      1344,
+      658
+    ],
+    "scale": "bilinear",
+    "frames_with_different_luma": 72,
+    "per_frame_psnr_db_min_max_median": [
+      47.0145,
+      50.5624,
+      48.2261
+    ],
+    "scope": "marked versus unmarked 540p input on host after rescale, explains why marked comparisons are specific to this derivative; no enhancement quality metric"
+  }
+}
