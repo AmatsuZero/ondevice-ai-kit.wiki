@@ -252,7 +252,17 @@ Pixel 9a 旧实验的 25 个 Google 处理回调与源 PTS 一一对应，但第
 | 960×540 HEVC | `c2.qti.hevc.decoder` | `b3b9a26e84501852` | 未观察到锐化 |
 | 512×288 AVC | `c2.qti.avc.decoder` | `7fe920c592b4bf2b` | 未观察到超分；仅作兼容性对照 |
 
-开启时三组应用进程日志均显示 `CCodecConfig: no c2 equivalents for honor.video.aisr.enable`，同组输出裁切尺寸未变化。该机解码器枚举到 Qualcomm AISR 私有参数，本次只测试荣耀公开键，未使用私有参数。结果限于此国行构建、普通 APK、解码器与截图取样点；不能外推荣耀全系、系统播放器或截图采不到的显示后处理。
+**同机定位：荣耀框架收到开关；测试包未命中 VPP 白名单。** 按[荣耀官方示例的解码器创建方法](https://github.com/HONORDevelopers/VideoKit-demo/blob/e08f9ec6b12d8e9fb37812d53e03d84d8c73013f/app/src/main/java/com/hihonor/videokit/sharpen/SharpenActivity.java#L171-L184)，在原探针中只把按名创建改为 `MediaCodec.createDecoderByType`，288p HEVC 三场仍选中 `c2.qti.hevc.decoder`，且三张 PNG 仍与上表的 288p SHA-256 一致。追加一次日志对照，在荣耀 `HnAVStageEnhancements` 处观察到：
+
+| 观测项 | 关 A | 开 B | 关 A′ |
+| --- | --- | --- | --- |
+| 框架读到的 `aisr is` | 0 | 1 | 0 |
+| 测试包 `research.vsr.honor` 的 `isInVppWhiteList` | 0 | 0 | 0 |
+| 初始 `VPP mode` / `mIsPowergenieDisableVpp` | 0 / 0 | 0 / 0 | 0 / 0 |
+
+三场均出现 `CCodecConfig: no c2 equivalents for honor.video.aisr.enable`。它只说明标准 Codec2 映射表没有这个键，不能用来断言荣耀框架没收到请求；日志已证实框架读取了 0、1、0。当前最明确的卡点是此构建上测试包未命中 VPP 白名单。未取得白名单内应用作正对照，不能断言它是唯一条件，也不能外推硬件不支持。该机枚举到 Qualcomm AISR 私有参数，但本次没有启用私有接口。
+
+荣耀 Video Kit 的[应用注册](https://developer.honor.com/cn/docs/11023/guides/app-registration)和[协议签署](https://developer.honor.com/cn/docs/11023/guides/agreement-signed)要求在开发者平台登记签名证书指纹，并为应用启用「视频服务」。公开文档未确认这些操作是否会给 AISR/VPP 自动下发白名单、是否需要额外审核，或明确 Magic8 国行各版本的适用范围。优先向荣耀确认应用准入和可测试包，再在同一台 Magic8 做正对照；先换机无法区分机型与应用准入。
 
 **Google 路线单独验证。** Google Play 服务 26.45.31 的基础检查通过，但 beta09 探针的设备支持判定为 `DEVICE_NOT_SUPPORTED`，没有尝试下载模块或创建会话。研究 APK 已卸载。当前没有依据把这台 Magic8 作为任一路线的增强正例或为其修改 Demo。
 
@@ -743,4 +753,4 @@ Google 在 5/5 帧都低于三个对照；逐帧配对差的中位数为 **−2.
 
 1. **先补实拍。** 同一设备、同一运动片按原画 A → 只开启超分 B → 原画 A′ 取图。A 先保存基线，只有 B 请求安装模块。每次同时保留应用取图和系统合成截图；先核验帧内容、透明度与视频矩形，再和同帧双三次比较。
 2. **再查实时门槛。** 在实际播放器的显示图层复测节奏、音画同步、长时功耗与温升。只要无法确认增强已生效，UI 就维持原画状态。
-3. **借机按待回答的问题排。** 荣耀 Magic8 国行已测无可见收益；仅在已有其他候选机或获得明确的支持机型、接入条件时补测；小米国际版同机比较 VLC 与自研包；华为拿到匹配零售机或可核实的云真机再测。没有业务地区、机型和系统版本权重前，不报告覆盖百分比。
+3. **借机按待回答的问题排。** 荣耀先确认 VPP 应用准入，再用 Magic8 做正对照；小米国际版同机比较 VLC 与自研包；华为拿到匹配零售机或可核实的云真机再测。没有业务地区、机型和系统版本权重前，不报告覆盖百分比。
