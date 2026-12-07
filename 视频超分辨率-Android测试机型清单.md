@@ -4,14 +4,14 @@
 
 ## 优先测试机型
 
-**先借一台准确命中型号、Google Play 服务可用的非 Pixel 真机。** 小米 15 国际版可以同时做 Google 对照和系统视频工具箱的应用对照；手边若先有名单内的三星或 OPPO，先测 Google 即可。当前不需要再专门借 Pixel 做首个正例。
+**本轮不需要再借机。** Pixel 9 Pro XL 已验证普通播放器能取得 Google 增强画面，并持续约 30 分钟后切回原画。下表只供后续有明确问题时借机；非 Pixel 用于评估跨品牌覆盖，不是确认接口可用的必要条件。
 
-| 路线 | 优先机型 / 前置条件 | 要回答的问题 |
+| 后续要回答的问题 | 优先机型 / 前置条件 | 验证内容 |
 |---|---|---|
-| 1 · 跨品牌 Google | **小米 15 国际版 `24129PN74G`**；同级备选：Galaxy S25+ `SM-S9360` / `SM-S936B`、小米 14 国际版 `23127PN0CG`、OPPO Reno15 Pro / Pro Mini `CPH2813` | 先跑运行时支持、模块和真实增强帧，再做同片同帧画质对照。只测 Google 不用注册厂商开发者账号。 |
-| 2 · 荣耀 Video Kit | **等已提交的申请有结果，优先复用国行 Magic8 `BKQ-AN00`** | 普通测试包的开关已经被框架读到，但未命中 VPP 白名单。先核对获准包名和签名，再在同机测 288p HEVC 超分和 540p HEVC 锐化。 |
-| 3 · 华为 HMS AV Pipeline | **Mate 40 Pro（麒麟 9000，`NOH-AN00` / `NOH-NX9`）**；备选 Mate 40、P40 Pro | 要能安装 Android APK，并核对 SoC 与完整系统版本。已有样例，首次增强验证仍需匹配真机。 |
-| 如需补 Google 基线 | **Pixel 9 Pro XL / Android 16**（已有同帧和约 30 分钟的实测）；也可用名单内 Pixel | 用于多种素材、逐源帧节奏、功耗及旧版 Android 对照。已有测试范围见研究页。 |
+| Google：画质能否改善业务素材？ | **复用 Pixel 9 Pro XL / Android 16**，也可使用已确认出图的 Pixel | 同机同片比较原画、增强与回切原画，覆盖业务场景。无需先找其他品牌。 |
+| Google：目标市场是否还有可用机型？ | **小米 15 国际版 `24129PN74G`**；也可用 Galaxy S25+ `SM-S9360` / `SM-S936B`、小米 14 国际版 `23127PN0CG`、OPPO Reno15 Pro / Pro Mini `CPH2813` | 先核对完整型号和 Play 服务，再测实际增强帧。只测 Google 不用注册厂商开发者账号。 |
+| 荣耀 Video Kit：授权后能否出图？ | **等申请结果，优先复用 Magic8 `BKQ-AN00`** | 核对获准包名和签名，再做 288p HEVC 超分及 540p HEVC 锐化。先换机不能排除应用准入问题。 |
+| 华为 HMS AV Pipeline：能否在目标设备启用？ | **Mate 40 Pro（麒麟 9000，`NOH-AN00` / `NOH-NX9`）**；备选 Mate 40、P40 Pro | 先确认能安装 Android APK，再核对 SoC 与完整系统版本。 |
 
 **已筛除的借机候选：** 小米 17 Pro 国行 `25098PN5AC` 真机的 Google Play 服务返回 `SERVICE_DISABLED`，且该型号未命中 beta09 / beta10，不再为 Google 路线重复借测。OPPO 库存如果只写 Reno15，先查完整型号；标准版 `CPH2825` 不在两版名单内。OPPO 自有播放超分的第三方准入仍待确认。
 
