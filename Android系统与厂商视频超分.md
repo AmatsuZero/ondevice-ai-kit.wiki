@@ -593,6 +593,28 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 
 [下载模拟器截图、帧号、构建回执和复测脚本（ZIP，约 1.2 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/66747a24700f83129c61f67badb879c4/emulator-prewarm-validation-20261203.zip)。等 Pixel 9 Pro XL 可用后，用上面的同一带编号和音频标记片，实测切入和切回至少两场，并测取消和失败回退。目标是切换附近最长换帧间隔 ≤100 ms、编号不倒退，且数字 440 Hz 无连续 ≥50 ms 的低电平。点击到首张有效增强画面、切换停顿和音画偏移分开报告。
 
+### 双 Surface 预热：真机切换（2026-12-07）
+
+同一台 Pixel 9 Pro XL（Android 16 / API 36）、同一个 30 秒编号和音频标记片，先跑模拟器验收过的 `e4cbe59`，再只改显示布局复测 [`f581c05`](https://github.com/AmatsuZero/ondevice-ai-kit/commit/f581c053e9554fd37c0f1630735b417759e6c95c)。三次旧布局切入各录到 **2–4 张短暂拉伸的画面**，彩条仍在，顶部帧号被裁掉；因此 101–114 ms 是两个不同**可读**编号之间的间隔，不能当成整段画面冻结。修正后，两个 TextureView 在挂载时就是全尺寸，预热小窗只等比缩放和平移，切换时不改实际尺寸。
+
+| 版本 / 场次 | 点击至应用切入决定 | 切入最长可读帧间隔 | 切回最长可读帧间隔 | 切入窗口不可读样本 |
+| --- | ---: | ---: | ---: | ---: |
+| 始终原画（同场两个时间窗） | — | 66.23 ms | 62.50 ms | 0 |
+| 旧布局 1 | 4.263 s | 101.00 ms | 99.50 ms | 4 |
+| 旧布局 2 | 3.486 s | 114.46 ms | 57.07 ms | 3 |
+| 旧布局 3（取消后重试） | 3.709 s | 111.64 ms | 58.79 ms | 2 |
+| 固定尺寸 1 | 3.540 s | 83.27 ms | 57.32 ms | 0 |
+| 固定尺寸 2 | 3.554 s | 97.26 ms | 83.40 ms | 0 |
+| 固定尺寸 3（取消后重试） | 3.615 s | 64.08 ms | 51.44 ms | 0 |
+
+固定尺寸的三场都满足本轮 **≤100 ms** 目标，切换窗口中没读到倒帧，也没有连续 ≥50 ms 的 440 Hz 数字音低电平。等待增强的约 3.5–3.6 秒内，录屏原画编号继续前进；应用决定后首次读到新编号的总耗时约为点击后 3.60–3.62 秒。取消的第一个请求未切入，第二个请求切入并正常切回。另外在真机取得真实增强后，用测试入口注入失败：原画恢复全尺寸，原播放器、音轨、纹理及播放时钟都保留。故障由测试注入。
+
+**测量口径。** 比对录屏原始设备 PTS 与容器逐包时间戳，最大差 0.50 ms；七场首尾 thermal status 都是 0。切入窗口从点击前 150 ms 到应用切入决定后 550 ms；回原画从点击前 150 ms 到点击结束后 550 ms。取不同可读编号之间的最长间隔；测试音按 10 ms 窗判断是否低于该场中位幅度 20 dB。用严格相邻编号匹配可读音频标记时，录屏内视频减数字音频的偏移中位数：原画对照 −140 ms，固定尺寸三场分别 −147、−136、−149 ms。这个偏移也存在于原画对照，含采集路径，不解读为面板／扬声器时差。实拍画质、长时间性能和多机型覆盖仍未由本轮验证；正式 CMP Demo 和 SDK 未改动。
+
+**切入画面对照（1/4 倍速，无音轨）：左为旧尺寸切换，右为固定尺寸。** [打开或下载 MP4](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/ae981110297b0afed99327d39e78d10d/pixel-prewarm-geometry-comparison-20261207.mp4)。
+
+[下载七场逐帧编号、数字音频频带、测试片、截图和复算脚本（ZIP，约 4.6 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/c99fd60a5efe3dce33d1ac2b3637b22e/pixel-prewarm-handoff-evidence-20261207.zip)。解压后运行 `python3 verify-export.py` 可复算表内间隔、不可读帧、倒帧和 440 Hz 低电平。
+
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
 **代码接到哪一层。** 主干的[独立 debug 示例](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/build.gradle.kts#L30)只有显式打开 `enableGoogleSr` 才包含 [Google 可用性探针](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/examples/android-realtime-sr/src/googleSr/kotlin/io/ondeviceai/realtimesr/GoogleSurfaceSession.kt#L48)。探针检查设备和模块，不处理视频帧；Pixel 的实际增强输出来自独立研究程序。正式 SDK 和[当前 CMP 播放页](https://github.com/AmatsuZero/ondevice-ai-kit/blob/334c9ed8384e251a3ef0f402a641289472e0308d/demo/androidApp/src/main/kotlin/io/ondeviceai/demo/MainActivity.kt#L403)都还没有接入 Google 或 OEM 增强播放。
