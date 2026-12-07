@@ -4,6 +4,8 @@
 
 **结论（2026-11-30）：普通播放器可以在部分 Android 手机上请求系统提供的视频增强。Google Play services 是本次唯一在真机上观察到增强输出的接口。Demo 应默认播放原画，Google 路线继续实验。** 在已测 Pixel 9a 上，还没有证据表明它在运动实拍上优于双三次插值，也没有证明它能稳定呈现 30 fps。**2026-12-03 补充：** 本地 Pixel 9 Pro XL 后续确认模块已就绪，实际取得增强应用纹理，并完成同机第 24 帧的原画 / 增强 / 原画对照；结论仍限于这张候选帧。
 
+**2026-12-07 补充：** Pixel 9 Pro XL 的 Google 预览维持约 143 秒后主动切回，采样热状态为 0。实拍同帧画质和 30 分钟稳定性仍待验证。
+
 本页讨论播放中的视频增强。离线文件超分、自研着色器和 iOS 的对照见[视频超分辨率总览](视频超分辨率)。
 
 ## 普通第三方播放器能调用什么
@@ -614,6 +616,29 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 **切入画面对照（1/4 倍速，无音轨）：左为旧尺寸切换，右为固定尺寸。** [打开或下载 MP4](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/ae981110297b0afed99327d39e78d10d/pixel-prewarm-geometry-comparison-20261207.mp4)。
 
 [下载七场逐帧编号、数字音频频带、测试片、截图和复算脚本（ZIP，约 4.6 MiB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/c99fd60a5efe3dce33d1ac2b3637b22e/pixel-prewarm-handoff-evidence-20261207.zip)。解压后运行 `python3 verify-export.py` 可复算表内间隔、不可读帧、倒帧和 440 Hz 低电平。
+
+### Pixel 9 Pro XL：实拍画质与持续预览抽测（2026-12-07）
+
+同一台 Pixel 9 Pro XL，Android 16 / API 36（`CP1A.260405.005`）、Google Play 服务 `26.45.31`，使用独立播放器 `f581c05` 的双 Surface 预热路径，播放器一直保留原画解码和音频。素材仍为 NASA/Francis Reddy 的戈达德园区航拍。正式 CMP Demo 和 SDK 未改动。
+
+**持续预览。** 540p、30000/1001 fps，源片前 72 帧无重编码循环 120 次（288.288 秒，AAC 静音）。先播原画，再预热切入，应用记录从切入决定到手动切回 **142.576 秒**，没记录到提前回退。切回提示和 switch-back 日志均已收到；采集脚本预期了另一条正常提示，提前停止，因此没有收集切回后的持续呈现窗口。手机接外部电源，所有热状态采样均为 **0**；电池温度由 **29.8 °C** 到 **30.3 °C**。电池传感器不是外壳温度，单一顺序的短时抽测不能分离增强带来的温升或功耗，也未完成 30 分钟持续测试。
+
+| 路线 / 采样起点 | 14 秒内关联窗口呈现 | 相邻间隔 P95 | ≥49 ms 间隔 |
+| --- | ---: | ---: | ---: |
+| 原画约第 10 秒 | 375（26.79 次/秒） | 50.00 ms | 127 |
+| 原画约第 40 秒 | 381（27.21 次/秒） | 50.01 ms | 117 |
+| Google 约第 12 秒 | 568（40.57 次/秒） | 33.36 ms | 4 |
+| Google 约第 97 秒 | 565（40.36 次/秒） | 33.35 ms | 5 |
+
+持续组不开录屏。从四个 18 秒 Perfetto trace 中分别取中间 14 秒，按应用窗口和 SurfaceFlinger 共用的 token 取实际呈现。Google 组窗口事件超过素材的约 29.97 fps，因而表中数值不能解释为源视频帧率。没有逐帧确认这一场的源画面更新，**不报告视频掉帧率**。
+
+**无标记实拍画质尝试。** 两次共读回 85 张完好的系统截图（其中一场 USB 掉线），没有截图通过原先锁定的第 24、49 帧同帧门槛。原先 1080p 的内容门槛在把参考先缩到手机显示尺寸时也会误拒绝已知同帧的两张双三次正样本，因此保留失败结果，不放宽阈值或给无标记组打分。
+
+**带帧号的采集预检。** 同源 72 帧的诊断副本把帧号放在评分区域外。主机用同步位、反码读取，72/72 帧编号正确。USB 中断前只收到 11 张完整原画截图，其中 8 张通过帧号和场景一致性检查，没有收到可配对的增强截图。因此本轮**没有实拍画质分数**。下次先用短录屏验证同帧采集，再针对少量目标帧做无损读回，减少 USB 传输；持续阶段需要数源帧，并补满 30 分钟。
+
+**持续测试画面（不用于画质评分）：左为原画，中央和右侧分别为刚切入和切回之前的 Google 预览。** [查看截图对比](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/08786e4078daf9d2203ee8f8a3b3a584/pixel-goddard-preview-samples-20261207.jpg)
+
+[下载完整裁剪截图、逐事件数据、帧号预检和复算脚本（ZIP）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/285f34cb2e22e4616129695b1dc4807d/pixel-goddard-sustained-evidence-20261207.zip)。解压后运行 `python3 verify-soak.py`。
 
 ## CMP Android Demo：引入 Google 客户端会增加多少包体
 
