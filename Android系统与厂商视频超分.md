@@ -4,7 +4,7 @@
 
 **结论（2026-11-30）：普通播放器可以在部分 Android 手机上请求系统提供的视频增强。Google Play services 是本次唯一在真机上观察到增强输出的接口。Demo 应默认播放原画，Google 路线继续实验。** 在已测 Pixel 9a 上，还没有证据表明它在运动实拍上优于双三次插值，也没有证明它能稳定呈现 30 fps。**2026-12-03 补充：** 本地 Pixel 9 Pro XL 后续确认模块已就绪，实际取得增强应用纹理，并完成同机第 24 帧的原画 / 增强 / 原画对照；结论仍限于这张候选帧。
 
-**2026-12-07 补充：** Pixel 9 Pro XL 的 Google 预览维持约 143 秒后主动切回，采样热状态为 0。实拍同帧画质和 30 分钟稳定性仍待验证。
+**2026-12-07 补充：** Pixel 9 Pro XL 的 Google 预览维持约 143 秒后主动切回，采样热状态为 0。另一场带编号的实拍诊断取得 5 组无损同帧截图；Google 增强的亮度 PSNR 中位数为 **33.41 dB**，低于手机原画的 **35.76 dB** 和主机双三次的 **37.68 dB**。该结果限于这一份素材和指标，30 分钟稳定性仍待验证。
 
 本页讨论播放中的视频增强。离线文件超分、自研着色器和 iOS 的对照见[视频超分辨率总览](视频超分辨率)。
 
@@ -639,6 +639,19 @@ Qualcomm 官方 [QtiVideoExt](https://github.com/qualcomm/android-on-snapdragon/
 **短录屏配对：离线复核。** 对三段既有 Pixel 合成编号片录屏重新解码，2,667 张录屏帧的编号与原记录一致。在主机上把带编号的戈达德片分别按三种起点做短录屏对照，固定裁切 `1344:756:0:303`，三段共有 72 个编号；将裁切下移 29 像素后，84 张全部拒绝。无损评分的主机对照也拒绝了错帧、同步位/反码损坏、透明像素和正确编号配错误场景。带编号片重新编码后，评分区的亮度已有变化，后续画质结论只适用于这份诊断输入。录屏只用于配对；实拍评分仍需真机 `display-decision` / `switch-back` 日志约束三段路线，并只比较同编号的无损截图与插值参考。此次没有新增真机画质分数。[下载离线验证结果和输入摘要（JSON）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d88c93b3e6d7624e21134b8d1b06e58a/pixel-goddard-recording-preflight-20261207.json)。
 
 **真机短录屏：同帧配对已通过。** 同一台 Pixel 用同一份带编号的戈达德片完成原画 → Google → 原画。应用的 display-decision 和 switch-back 属于同一请求；三个约 7 秒的固定裁切录屏分别解出 177、264、181 张有效画面，共同出现的源编号有 **68 个**。录屏中相邻可读编号变化的间隔 P95 分别为 52、66、51 ms；这些是录屏样本，不能据此计算源视频或面板掉帧。先纠正 ADB 远端命令参数，再抓无损截图时，设备在原画阶段从 USB 断开，未取得可评分的三路图。30 分钟用的无标记片源已在主机核对 57,600 个视频时间戳，持续测试尚未在真机执行。[查看第 24 帧三路录屏图（仅用于核对配对）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/6974d392bfb2df052e5a84d9ce1ab91c/pixel-goddard-recording-frame24-20261207.jpg) · [下载三路帧号、切换日志和复核摘要（ZIP）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/dd90510a35f90de807710b8a7dd4ca4e/pixel-goddard-physical-pairing-20261207.zip)。
+
+**真机无损同帧：这份素材上 Google 的参考分更低。** 同一台 Pixel 用同一份 960×540 的带编号航拍片完成原画 A → Google B → 切回原画 A′。同一播放请求的切换日志确认 B 实际显示了 **30.468 秒**。三个阶段分别在设备端保存 36 张系统截图，用固定的 1344×756 视频矩形裁切；帧号在评分区域外。通过帧号和场景校验后，共有 **5 个共同源帧：7、18、28、55、65**。15 张 PNG 均为无损截图，A 与 A′ 的同帧 PNG 逐字节相同。
+
+| 同一高清参考，5 帧的亮度 PSNR | 中位数 |
+| --- | ---: |
+| Pixel 原画 / 切回原画 | 35.76 dB |
+| Pixel Google 预览 | 33.41 dB |
+| 主机双线性 | 37.12 dB |
+| 主机双三次 | 37.68 dB |
+
+Google 在 5/5 帧都低于三个对照；逐帧配对差的中位数为 **−2.23 dB**（相对 Pixel 原画）、**−4.12 dB**（相对主机双三次）。PSNR 衡量同一评分区域的像素与高清参考有多接近；这场只覆盖一个带编号的 72 帧诊断副本，不能外推到其他素材的主观画质、掉帧、温升或功耗。短录屏的 68 个配对帧未混入这次评分。
+
+[查看第 28 帧对照图（JPEG，仅供查看）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/d3fcb6d83a884487c30d2c88f05e620b/pixel-goddard-lossless-frame28-20261207.jpg) · [下载 15 张原始 PNG 裁切、两份评分输入、逐帧数据和复算脚本（ZIP，约 21 MB）](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/0f39ed99132efbcca475d618ac60767e/pixel-goddard-lossless-same-frame-20261207.zip)。解压后在包根目录运行 `python3 verify-scores.py raw`（需 Pillow 和 FFmpeg）；已从该包复算，评分 JSON 与归档数据一致。
 
 **持续测试画面（不用于画质评分）：左为原画，中央和右侧分别为刚切入和切回之前的 Google 预览。** [查看截图对比](https://raw.githubusercontent.com/wiki/AmatsuZero/ondevice-ai-kit/uploads/08786e4078daf9d2203ee8f8a3b3a584/pixel-goddard-preview-samples-20261207.jpg)
 
