@@ -4,7 +4,7 @@
 
 **最新状态（2026-12-08）**：已完成零 Swift 胶水 KMP SDK（12 个 KMP 模块 / 60 个 Maven 坐标，统一 `BackendPreference` 显式后端选择与双端 CuNNy 2× 离线超分）并发布 `0.2.0-SNAPSHOT` 至内部 Nexus `maven-ugreenhome-snapshot`（支持匿名拉取）；统一 CMP Demo（Android + iOS 零 SwiftPM）已完成迁移并验证通过。生产正式版发布仍需完成最终签名、第三方通知、独立复审与真机矩阵验收，详见 [交付与验收状态](交付与验收状态) · [2026 年 11 月项目月报](项目月报-2026-11)。
 
-GitHub Wiki 使用扁平页面名，分类导航见右侧 _Sidebar；层级对应 GitLab Wiki 的目录结构。
+GitHub Wiki 使用扁平页面名，分类导航见右侧 _Sidebar。
 
 ## 从这里开始
 
@@ -25,7 +25,6 @@ GitHub Wiki 使用扁平页面名，分类导航见右侧 _Sidebar；层级对�
 - [交付与验收状态](交付与验收状态) — 已接受证据与剩余门槛
 - [语音能力验收：结论与关闭条件](语音能力验收与后续改进)
 - [语音能力验收时间线 · 2026-11](语音能力验收时间线-2026-11) — 按日原始记录
-- [GitLab Wiki 镜像](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/wikis/home)
 
 ## 月报
 
