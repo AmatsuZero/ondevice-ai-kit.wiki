@@ -1,6 +1,6 @@
 # OnDevice AI Kit — SDK 架构设计
 
-> 适用范围：零 Swift 胶水 KMP SDK（`io.ondeviceai:kmp-*`，版本 `0.2.0-SNAPSHOT` / `0.2.0+`）及底层 Android / Apple 原生实现。
+> 适用范围：零 Swift 胶水 KMP SDK（`io.ondeviceai:kmp-*`，版本 `0.4.0-SNAPSHOT` / `0.4.0+`）及底层 Android / Apple 原生实现。
 
 ## 1. 设计目标与核心原则
 
@@ -98,7 +98,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    SwiftSrc["apple/Sources/ODAIKit*/*.swift\n+ apple-cbridge/*/*.swift (@_cdecl)"]
+    SwiftSrc["native/apple/Sources/ODAIKit*/*.swift\n+ native/apple-cbridge/*/*.swift (@_cdecl)"]
     SwiftC["scripts/build-kmp-apple-cbridge.sh\nswiftc -wmo -runtime-compatibility-version none"]
     Archive["8 × libODAIKit*CBridge.a\n(iphoneos + iphonesimulator)"]
     CInterop["Kotlin/Native cinterop\nstaticLibraries = libODAIKit*CBridge.a"]
@@ -125,7 +125,7 @@ flowchart TD
     Prio{"Priority 优先级链"}
 
     AutoYes["若配置 defaultBackendId 则严格校验该后端\n否则选取首个 available 后端"]
-    KindYes["按 CapabilityProviderKind 过滤\nSYSTEM / SHADER / MODEL\n取首个 available"]
+    KindYes["按 CapabilityProviderKind 过滤\nSYSTEM / SHADER / MODEL / VENDOR\n取首个 available"]
     ExpYes["先精确匹配 backendId\n再忽略大小写匹配 engineFamily\n如 cunny / system / esrgan"]
     PrioYes["按顺序以 STRICT 模式逐个尝试\n命中首个 available 时标记 fellBack"]
 
@@ -160,15 +160,13 @@ flowchart TD
 - 任何调用结果对象均回传 `actualBackendId`、`actualEngineFamily`、`actualKind` 与 `fellBack`，业务方与 Demo UI 可直接观测真实执行路径，绝无“黑盒切换”。
 - 离线文件超分等不可降级任务在收到 `FallbackOriginal` 时仍会转为明确的 `BackendUnavailable` 异常，避免产出未超分文件冒充结果。
 - 播放时实时超分（`RealtimeSuperResolutionController`）额外维护单调递增的 `generation` 与 `frameOrdinal` 守卫，保证异步切换或乱序帧回调不会污染当前展示状态。
+- `BackendResolver.isAvailable(backends, preference = Auto, defaultBackendId = null): Boolean` 复用同一 `resolve()` 提供能力级快捷判断：仅 `Selected` 算可用（`FallbackOriginal` 不算），`Auto` / `Explicit` / `ByKind` / `Priority` 语义与真实调用一致。`ByKind` 对 `SYSTEM / SHADER / MODEL / VENDOR` 一视同仁——`VENDOR` 代表 Android 品牌方私有 API（分期接入、由宿主显式配置优先级），iOS 不产生该类别后端，故 `ByKind(VENDOR)` 在 iOS 恒为 `false`。
 
 ---
 
-## 6. 与旧版原生分发 / `kmp-binding` 的关系
+## 6. 与旧版原生分发的关系
 
 - **推荐新业务接入**：直接使用 `io.ondeviceai:kmp-*`（本文档体系）。
-- **纯原生接入保留**：`apple/`（SwiftPM / XCFramework）与 `android/*` 原生模块继续保留并由 KMP SDK 复用底层实现。
-- **过渡期兼容**：`kmp-binding/`（旧版回调式桥接协议）与历史验证单测继续保留，保证存量工程零回归；仓库内统一 Demo（`demo/shared` + `demo/androidApp` + `demo/iosApp`）已迁移至新 KMP SDK 门面。
-
----
-
-> 仓库源码版本：[docs/sdk/architecture.md](https://github.com/AmatsuZero/ondevice-ai-kit/blob/main/docs/sdk/architecture.md) · 延伸阅读：[SDK 接入与构建](SDK接入与构建) · [SDK API 参考](SDK-API参考)
+- **纯原生接入保留**：`native/apple/`（SwiftPM / XCFramework）与 `native/android/*` 原生模块继续保留并由 KMP SDK 复用底层实现。
+- **可选重型后端插件**：Android 侧 `kmp-speech-sherpa`、`kmp-multimodal-litertlm`、`kmp-identity-opencv` 通过 Gradle 属性按需启用（不影响默认 24 模块基线）；Apple 侧 `native/apple-mlx`（iOS 18+ SwiftPM）与 `native/apple-opencv`（依赖预置 `Vendor/opencv2.xcframework`）保持独立 SwiftPM 扩展，不抬高默认 `.klib` 的 iOS 15+ 最低版本。
+- **已退役**：旧版回调式桥接 `kmp-binding/`（含 `player-apple/`）与旧 `examples/android-sr-aar-consumer` 已彻底移除；仓库内统一 Demo（`demo/shared` + `demo/androidApp` + `demo/iosApp`）与 `examples/android-realtime-sr` 已直接迁移至新 `io.ondeviceai:kmp-*` 门面。

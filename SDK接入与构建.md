@@ -18,7 +18,7 @@
 // settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
-        // 1) 快照联调仓（0.2.0-SNAPSHOT）
+        // 1) 快照联调仓（0.4.0-SNAPSHOT）
         maven {
             url = uri("https://nexus.ugaiot.com/repository/maven-ugreenhome-snapshot/")
             content { includeGroup("io.ondeviceai") }
@@ -38,13 +38,23 @@ dependencyResolutionManagement {
 
 ---
 
-## 3. 按需引入依赖（`commonMain`）
+## 3. 按需引入依赖（`commonMain`，类比 CocoaPods subspec）
 
-核心模块 `kmp-core` 为必选，其余能力与可选后端按需引入：
+每个 `io.ondeviceai:kmp-*` 坐标都是独立按需模块，**所有发布物均不含模型权重**，重型运行时（LiteRT / ML Kit）仅在显式引入对应可选模块时才传递拉取：
+
+| 业务需求 | 只需引入（`commonMain`） | 传递拉取的外部依赖 |
+| --- | --- | --- |
+| 只要播放时实时超分（双端零模型着色器） | `io.ondeviceai:kmp-realtime-sr`（已传递 `kmp-core`） | 仅 `kotlin-stdlib` + `kotlinx-coroutines` |
+| 只要离线视频超分（iOS VideoToolbox 系统后端） | `io.ondeviceai:kmp-video` | 仅 `kotlin-stdlib` + `kotlinx-coroutines` |
+| 离线视频 CuNNy 2×（双端零模型） | `io.ondeviceai:kmp-video-cunny`（已传递 `kmp-video`、`kmp-realtime-sr`） | 仅 `kotlin-stdlib` + `kotlinx-coroutines` |
+| 离线视频 LiteRT ESRGAN 4× | 额外加 `io.ondeviceai:kmp-video-litert` | Android 增加 `com.google.ai.edge.litert:litert:1.4.2`（不含模型） |
+| 人脸检测（Android ML Kit 插件） | `io.ondeviceai:kmp-face` + 可选 `io.ondeviceai:kmp-face-mlkit` | 仅插件在 Android 增加 `com.google.mlkit:face-detection:16.1.7` |
+
+核心模块 `kmp-core` 为基础契约，其余能力与可选后端按需引入：
 
 ```kotlin
 // shared/build.gradle.kts
-val odaiVersion = "0.2.0-SNAPSHOT"
+val odaiVersion = "0.4.0-SNAPSHOT"
 
 kotlin {
     sourceSets {
@@ -82,6 +92,18 @@ kotlin {
     }
 }
 ```
+
+### 3.1 可选重型后端插件（Opt-in）与 Apple 扩展
+
+以下重型后端**不在**默认 24 模块发布闭环内，需按需开启或作为独立扩展集成：
+
+| 模块 | 启用方式 | 平台与说明 |
+| --- | --- | --- |
+| `:kmp:kmp-speech-sherpa` (`kmp/speech-sherpa`) | `-PenableSherpaPlugin=true` 或 `-PsherpaMavenRepo=<dir>` | Android 封装 `native/android/backend-sherpa-asr`（`sherpa.onnx.whisper`；需先用 `tools/prepare_sherpa_asr.py --aar-only` 准备 `sherpa-onnx` AAR） |
+| `:kmp:kmp-multimodal-litertlm` (`kmp/multimodal-litertlm`) | `-PenableLiteRtLmPlugin=true` 或 `-PlitertlmMavenRepo=<dir>` | Android 封装 `native/android/backend-litertlm`（`litertlm.android`） |
+| `:kmp:kmp-identity-opencv` (`kmp/identity-opencv`) | `-PenableOpenCvIdentityPlugin=true` 或 `-PopencvMavenRepo=<dir>` | Android 封装 `native/android/backend-opencv-identity`（强制保持 `IdentityCalibrationState.UNVERIFIED` 安全边界） |
+| `native/apple-mlx` (`ODAIKitAppleMLXVLM`) | 宿主 SwiftPM 独立引入 | iOS 18+ arm64 MLX VLM 扩展，不静态内嵌至默认 iOS 15+ `.klib` |
+| `native/apple-opencv` (`ODAIKitOpenCVIdentity`) | 宿主 SwiftPM 独立引入 | 依赖预置 `Vendor/opencv2.xcframework`，不随默认 `.klib` 分发 |
 
 ---
 
@@ -218,7 +240,66 @@ fun configureRealtimeSr(context: OnDeviceAIContext, rendererHost: RealtimeSRRend
 }
 ```
 
-### 5.3 人脸检测（`FaceDetectionClient`）
+### 5.3 逐帧超分数据面（`FrameSRClient`）
+
+`FrameSRClient` 接收由业务或 adapter 注册的 `FrameSRBackend`；该版本没有内置逐帧后端。每个播放器视图可复用一个 client。调用 `isAvailable()` 会刷新后端快照，之后可同步调用 `diagnose()`；后者返回不支持原因和非空 detail。可用性只表示当前偏好能选中 `AVAILABLE` 后端，不保证这一帧处理成功。
+
+以下 helper 约定传入的 caller lease 由当前帧请求独占管理：原画渲染完成后释放该 lease；超分成功后不再需要原帧时释放它。客户端丢弃过期 generation，或在 `close()` 前仍未交付结果时，不会再调用结果回调；负责帧队列的调用方仍需释放这类请求保留的 caller lease。后端拒绝帧时不得调用结果回调。
+
+```kotlin
+import io.ondeviceai.kmp.core.*
+import io.ondeviceai.kmp.video.*
+
+suspend fun submitPlaybackFrame(
+    client: FrameSRClient,
+    frame: FrameBuffer,
+    preference: BackendPreference,
+    generation: Long,
+    presentOriginal: (FrameBuffer, onGpuComplete: () -> Unit) -> Unit,
+    presentEnhanced: (FrameBuffer, onGpuComplete: () -> Unit) -> Unit,
+) {
+    fun presentOriginalAndRelease() {
+        presentOriginal(frame) { frame.release() }
+    }
+
+    if (!client.isAvailable(preference)) {
+        presentOriginalAndRelease()
+        return
+    }
+
+    when (val support = client.diagnose(frame, preference)) {
+        is FrameSupport.Unsupported -> {
+            println("Frame unsupported: ${support.detail}")
+            presentOriginalAndRelease()
+            return
+        }
+        FrameSupport.Supported -> Unit
+    }
+
+    val accepted = client.submit(
+        frame = frame,
+        preference = preference,
+        timeoutMs = 33L,
+        generation = generation,
+    ) { result ->
+        val output = result.output
+        if (result.fellBack || output == null) {
+            presentOriginalAndRelease()
+        } else {
+            frame.release()
+            presentEnhanced(output) { output.release() }
+        }
+    }
+
+    if (!accepted) presentOriginalAndRelease()
+}
+```
+
+调用方需在结果或超时回退回调完成前保留原始 `frame`，以便立即上屏原画；`submit()` 返回 `false` 时该帧仍完全由调用方管理。返回 `true` 时 SDK 取得独立输入 lease，后端必须等 GPU 工作完成后再释放。增强输出也是独立 lease，示例通过 renderer 的完成通知在 GPU 读取结束后释放；原画 lease 同样在原画渲染完成通知后释放。客户端回调可能来自后端线程或 timeout dispatcher，adapter 应切回播放器要求的渲染线程。超时可以先通知原画回退，不能提前释放仍被后端/GPU 使用的输入 lease。停止播放时调用 `client.close()` 排空 SDK 在途工作；已经交付的输出 lease 可跨 `close()` 存活。
+
+此 helper 只展示帧提交与正常/超时结果的 lease 交接，不是完整播放器帧队列实现。生产调用方必须自行跟踪每个 caller lease，并在过期 generation 或 `close()` 抑制回调后，于自己的请求与渲染生命周期确认不再访问该帧时释放它；不要等待一个不会到达的结果回调来清理。
+
+### 5.4 人脸检测（`FaceDetectionClient`）
 
 ```kotlin
 import io.ondeviceai.kmp.core.*
@@ -242,7 +323,7 @@ suspend fun detectFaces(context: OnDeviceAIContext, imagePath: String) {
 }
 ```
 
-### 5.4 语音合成（TTS）与语音识别（文件 / 麦克风 ASR）
+### 5.5 语音合成（TTS）与语音识别（文件 / 麦克风 ASR）
 
 ```kotlin
 import io.ondeviceai.kmp.core.*
@@ -278,7 +359,7 @@ suspend fun runSpeech(context: OnDeviceAIContext, wavPath: String) {
 }
 ```
 
-### 5.5 离线变声（`VoiceEffectsClient`）
+### 5.6 离线变声（`VoiceEffectsClient`）
 
 ```kotlin
 import io.ondeviceai.kmp.core.*
@@ -299,10 +380,48 @@ suspend fun transformVoice(context: OnDeviceAIContext, inputWavPath: String, out
 }
 ```
 
-### 5.6 多模态问答与身份验证（可插拔重型模型门面）
+### 5.7 多模态问答与身份验证（可插拔重型模型门面）
 
 - **多模态（`MultimodalClient`）**：默认核心包零重型依赖；宿主将模型后端实现为 `MultimodalBackendProvider` 后传入 `MultimodalClient.create(context, extraBackends = listOf(provider))`，调用 `generateImage(...)` / `generateImageAsFlow(...)` / `generateVideo(...)`。
 - **身份与活体（`IdentityClient`）**：默认保持 `calibrationState == IdentityCalibrationState.UNVERIFIED`；仅在显式注册已校准的 `IdentityBackendProvider`（`calibrationState == CALIBRATED`）后才允许 `verify(...)`，未校准后端会被严格拒绝，绝不伪造分数。
+
+### 5.8 能力可用性检查（`isAvailable`）
+
+所有 Client 都提供 `isAvailable`，一行判断"按某种后端偏好，当前设备该能力是否可用"。判定复用 `BackendResolver.resolve` 且跟随 `BackendPreference`，与真实调用的后端选择语义一致；`FrameSRClient` 会先刷新后端可用性快照，结果保持通用，由调用方自行决定用途（置灰 UI、诊断上报、引导授权等）。
+
+```kotlin
+import io.ondeviceai.kmp.core.*
+import io.ondeviceai.kmp.video.VideoSuperResolutionClient
+import io.ondeviceai.kmp.speech.SpeechClient
+import io.ondeviceai.kmp.speech.SpeechCapability
+
+suspend fun checkAvailability(
+    videoClient: VideoSuperResolutionClient,
+    speechClient: SpeechClient,
+) {
+    // 1) 默认可用性（Auto）
+    val ok = videoClient.isAvailable()
+
+    // 2) 指定偏好：Android 上若接入品牌插件则反映其可用性；iOS 不产生 VENDOR 后端，恒为 false
+    val vendorOk = videoClient.isAvailable(BackendPreference.ByKind(CapabilityProviderKind.VENDOR))
+
+    // 3) 明细层：listBackends() 给出不可用原因 / 后端 ID / 最低系统版本
+    //    多数 Client 返回 List<CapabilityBackendInfo>；Video 例外，需先取 .info
+    speechClient.listBackends(SpeechCapability.ASR).forEach { info ->
+        println("${info.backendId} [${info.kind}] available=${info.available} reason=${info.unavailableReason} minOS=${info.minimumOS}")
+    }
+    videoClient.listBackends().map { it.info }.forEach { info ->
+        println("${info.backendId} [${info.kind}] available=${info.available}")
+    }
+
+    // 4) Speech 按 TTS / ASR 分开判定
+    val asrOk = speechClient.isAvailable(SpeechCapability.ASR)
+}
+```
+
+- **跨平台行为**：`VENDOR` 专指 Android 品牌方私有 API（如小米超分，分期接入）；iOS 系统能力仍标 `SYSTEM`，不产生 VENDOR 后端，`ByKind(VENDOR)` 在 iOS 恒为 `false`。未引入品牌插件时 `isAvailable` 同样为 `false`，区分"未接入"与"接入但不满足条件"看 `listBackends()` 的 `unavailableReason`（`BACKEND_NOT_LINKED` / `UNSUPPORTED_DEVICE`）。
+- **例外签名**：`SpeechClient` 需传 `capability`（TTS / ASR 分开判定）；`RealtimeSuperResolutionController` 为同步 `fun isAvailable`（后端由 host 预探测），其余 Client 为 `suspend`。
+- **保证边界**：`isAvailable == true` 仅表示按偏好能选中一个 `AVAILABLE` 后端，**不代表真实调用一定成功**——Identity 已校准、Video `scaleFactor` / `audioPolicy`、Multimodal `supportsVideo` 等校验另行判断；`FallbackOriginal` 不算可用。
 
 ---
 
@@ -319,17 +438,16 @@ bash scripts/verify-kmp-sdk.sh
 ```sh
 # 统一版本号打包全部 24 模块（60 坐标）到 build/nexus-staging/<ver>，
 # 校验正式版零 -SNAPSHOT 泄漏并用 examples/kmp-consumer 离线消费验证
-bash scripts/publish-kmp-nexus.sh --version 0.2.0 --dry-run
+bash scripts/publish-kmp-nexus.sh --version 0.4.0-SNAPSHOT --dry-run
 ```
 
 ### 6.3 上传至 UGreen 私有 Nexus
 
 ```sh
-export NEXUS_USERNAME="your-nexus-user"
-export NEXUS_PASSWORD="your-nexus-password"
+# 上传凭据必须由运行环境通过环境变量注入；不要写入仓库、文档或命令历史。
 
 # 快照版本自动路由至 maven-ugreenhome-snapshot
-bash scripts/publish-kmp-nexus.sh --version 0.2.0-SNAPSHOT --upload
+bash scripts/publish-kmp-nexus.sh --version 0.4.0-SNAPSHOT --upload
 
 # 正式版本自动路由至 maven-ugreenhome-release（不可覆盖已发布版本，无删除权限）
 bash scripts/publish-kmp-nexus.sh --version 0.2.0 --upload
@@ -341,7 +459,7 @@ bash scripts/publish-kmp-nexus.sh --version 0.2.0 --upload
 ./gradlew -p examples/kmp-consumer \
   :testAndroidHostTest :iosSimulatorArm64Test \
   :linkDebugFrameworkIosSimulatorArm64 :linkDebugFrameworkIosArm64 \
-  -PuseNexusRepo=true -PodaiSdkVersion=0.2.0-SNAPSHOT --refresh-dependencies
+  -PuseNexusRepo=true -PodaiSdkVersion=0.4.0-SNAPSHOT --refresh-dependencies
 ```
 
 ---
@@ -351,14 +469,4 @@ bash scripts/publish-kmp-nexus.sh --version 0.2.0 --upload
 1. **iOS 禁止混用 SwiftPM 同名包**：接入 `io.ondeviceai:kmp-*` 后，不要在 Xcode 中再添加本地 SwiftPM `ODAIKitCore` 等同名产品，避免重复符号链接冲突。
 2. **输出租约必须释放**：`VideoSuperResolutionResult.output` 与 `VoiceEffectsResult.output` 持有临时文件租约，展示/分享/复制完成后需调用 `output.release()`，否则临时文件会持续占用磁盘。
 3. **权限与模型资产**：相机、麦克风、Speech 权限由业务 App 自行申请；`LiteRT ESRGAN` / `VLM` / `Identity` 模型文件由业务层下载校验后传入路径。
-4. **完整零 Swift 消费者样例**：参考仓库内 [examples/kmp-consumer](https://github.com/AmatsuZero/ondevice-ai-kit/tree/main/examples/kmp-consumer)（0 个 `.swift` 文件）与已迁移的统一 Demo [demo/shared/src/commonMain/kotlin/io/ondeviceai/demo/kmp](https://github.com/AmatsuZero/ondevice-ai-kit/tree/main/demo/shared/src/commonMain/kotlin/io/ondeviceai/demo/kmp)。
-
----
-
-## 仓库与延伸链接
-
-- [SDK README（GitHub · main）](https://github.com/AmatsuZero/ondevice-ai-kit/blob/main/README.md)
-- [KMP 模块速览（kmp/README.md）](https://github.com/AmatsuZero/ondevice-ai-kit/blob/main/kmp/README.md)
-- [项目路线图（docs/ROADMAP.md）](https://github.com/AmatsuZero/ondevice-ai-kit/blob/main/docs/ROADMAP.md)
-- [SDK 架构设计](SDK架构设计) · [SDK API 参考](SDK-API参考)
-- [GitLab Wiki 镜像](https://clients-gitlab.ugreeniot.com/home/common/ondevice-ai-kit/-/wikis/home)
+4. **完整零 Swift 消费者样例**：参考仓库内 [examples/kmp-consumer](../../examples/kmp-consumer)（0 个 `.swift` 文件）与已迁移的统一 Demo [demo/shared/src/commonMain/kotlin/io/ondeviceai/demo/kmp](../../demo/shared/src/commonMain/kotlin/io/ondeviceai/demo/kmp)。
