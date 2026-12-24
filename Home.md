@@ -2,7 +2,7 @@
 
 端侧 AI SDK（Android API 26+ / iOS 15+）：提供**零 Swift 胶水 KMP SDK（`io.ondeviceai:kmp-*`）**与底层原生模块，覆盖视频超分、实时超分、人脸、语音、离线变声、多模态与身份能力，以及对应的 Demo、验收与交付记录。
 
-**最新状态（2026-12-08）**：已完成零 Swift 胶水 KMP SDK（12 个 KMP 模块 / 60 个 Maven 坐标，统一 `BackendPreference` 显式后端选择与双端 CuNNy 2× 离线超分）并发布 `0.2.0-SNAPSHOT` 至内部 Nexus `maven-ugreenhome-snapshot`（支持匿名拉取）；统一 CMP Demo（Android + iOS 零 SwiftPM）已完成迁移并验证通过。生产正式版发布仍需完成最终签名、第三方通知、独立复审与真机矩阵验收，详见 [交付与验收状态](交付与验收状态) · [2026 年 11 月项目月报](项目月报-2026-11)。
+**最新状态（2026-12-24，`main` `83fe2ee2`）**：已完成 `kmp-core` 统一能力协议（`CapabilityBackendProvider`、`CapabilityClient`、`CapabilityExecutionMetadata`、`CapabilityExecutor`）、iOS 实时超分 `CuNNy`（Metal）与 `VideoToolbox` 2× 下沉及默认 Demo 切换（移除 4 个重复 Swift/Metal 文件），修复 `VideoSuperResolutionClient.process()` 与 `processAsFlow()` 在取消/提前结束时的输出租约泄漏，并完成 iPhone 16 Pro Max（iOS 27.3.1）`VideoToolbox` 2× 真机验收（`960×540` `420v`/padding 探针 + 默认 Demo 递增 `presentedTime` 回执）；`0.4.0-SNAPSHOT` 已由 CI 流水线重新发布。正式版发布仍需完成 iOS 26.x / 长时播放、多设备质量矩阵、身份校准与第三方通知/复审门槛，详见 [交付与验收状态](交付与验收状态) · [视频超分辨率](视频超分辨率)。
 
 GitHub Wiki 使用扁平页面名，分类导航见右侧 _Sidebar。
 
