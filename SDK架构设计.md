@@ -1,6 +1,8 @@
 # OnDevice AI Kit — SDK 架构设计
 
-> 适用范围为当前仓库的零 Swift 胶水 KMP SDK（`io.ondeviceai:kmp-*`，本地候选版本 `0.4.0-SNAPSHOT`）及底层 Android / Apple 原生实现。
+> 适用范围为当前仓库的零 Swift 胶水 KMP SDK（`io.ondeviceai:kmp-*`，本地候选版本 `0.5.0-SNAPSHOT`）及底层 Android / Apple 原生实现。
+
+> **2026-12-24 更新**：CMP 的图像理解、视频理解和身份与活体页面始终持有对应 SDK Client，不再以冻结预览替代客户端状态。所有公开门面遵循 `CapabilityBackendProvider` / `CapabilityClient` / `CapabilityExecutor` 协议；默认空 provider 时 `isAvailable()` 返回 `false` 并显示 `BACKEND_NOT_LINKED`，身份 `UNVERIFIED` 是独立执行门禁，不会被可用性查询绕过。
 
 ## 1. 设计目标与核心原则
 
@@ -222,4 +224,4 @@ class TextToImageClient(
 - **推荐新业务接入**：直接使用 `io.ondeviceai:kmp-*`（本文档体系）。
 - **纯原生接入保留**：`native/apple/`（SwiftPM / XCFramework）与 `native/android/*` 原生模块继续保留并由 KMP SDK 复用底层实现。
 - **可选重型后端插件**：Android 侧 `kmp-speech-sherpa`、`kmp-multimodal-litertlm`、`kmp-identity-opencv` 通过 Gradle 属性按需启用（不影响默认 24 模块基线）；Apple 侧 `native/apple-mlx`（iOS 18+ SwiftPM）与 `native/apple-opencv`（依赖预置 `Vendor/opencv2.xcframework`）保持独立 SwiftPM 扩展，不抬高默认 `.klib` 的 iOS 15+ 最低版本。
-- **已退役**：旧版回调式桥接 `kmp-binding/`（含 `player-apple/`）与旧 `examples/android-sr-aar-consumer` 已彻底移除；仓库内统一 Demo（`demo/shared` + `demo/androidApp` + `demo/iosApp`）与 `examples/android-realtime-sr` 已直接迁移至新 `io.ondeviceai:kmp-*` 门面。
+- **已退役**：旧版回调式桥接 `kmp-binding/`（含 `player-apple/`）与旧 `examples/android-sr-aar-consumer` 已彻底移除；仓库内统一 Demo（`demo/shared` + `demo/androidApp` + `demo/iosApp`）已直接迁移至新 `io.ondeviceai:kmp-*` 门面。

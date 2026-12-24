@@ -18,7 +18,7 @@
 // settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
-        // 1) 快照联调仓（0.4.0-SNAPSHOT）
+        // 1) 快照联调仓（0.5.0-SNAPSHOT）
         maven {
             url = uri("https://nexus.ugaiot.com/repository/maven-ugreenhome-snapshot/")
             content { includeGroup("io.ondeviceai") }
@@ -54,7 +54,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 // shared/build.gradle.kts
-val odaiVersion = "0.4.0-SNAPSHOT"
+val odaiVersion = "0.5.0-SNAPSHOT"
 
 kotlin {
     sourceSets {
@@ -387,6 +387,13 @@ suspend fun transformVoice(context: OnDeviceAIContext, inputWavPath: String, out
 - **多模态（`MultimodalClient`）**：默认核心包零重型依赖；宿主将模型后端实现为 `MultimodalBackendProvider` 后传入 `MultimodalClient.create(context, extraBackends = listOf(provider))`，调用 `generateImage(...)` / `generateImageAsFlow(...)` / `generateVideo(...)`。
 - **身份与活体（`IdentityClient`）**：默认保持 `calibrationState == IdentityCalibrationState.UNVERIFIED`；仅在显式注册已校准的 `IdentityBackendProvider`（`calibrationState == CALIBRATED`）后才允许 `verify(...)`，未校准后端会被严格拒绝，绝不伪造分数。
 
+
+**2026-12-24 更新：CMP 统一消费**
+
+- CMP 的图像理解、视频理解与身份/活体页面始终持有 `MultimodalClient` / `IdentityClient`；默认构建注入空 provider，`isAvailable()` 返回 `false`，页面展示 `BACKEND_NOT_LINKED`，不伪造 `READY`。
+- Android 仅显式开启 `-PenableLiteRtLm=true` 或 `-PenableOpenCvIdentity=true` 时追加对应适配器；OpenCV 身份始终保持 `UNVERIFIED`，即使模型已安装也不输出身份核验结论。
+- iOS 默认同样为空 provider；Apple MLX 与 Apple OpenCV 继续作为独立 SwiftPM 扩展，不隐式进入默认构建。
+
 ### 5.8 能力可用性检查（`isAvailable`）
 
 所有 Client 都提供 `isAvailable`，一行判断"按某种后端偏好，当前设备该能力是否可用"。判定复用 `BackendResolver.resolve` 且跟随 `BackendPreference`，与真实调用的后端选择语义一致；`FrameSRClient` 会先刷新后端可用性快照，结果保持通用，由调用方自行决定用途（置灰 UI、诊断上报、引导授权等）。
@@ -444,15 +451,15 @@ bash scripts/verify-kmp-sdk.sh
 
 ```sh
 # 统一版本号打包全部 24 模块（60 坐标）到 build/nexus-staging/<ver>，
-# 校验正式版零 -SNAPSHOT 泄漏并用 examples/kmp-consumer 离线消费验证
-bash scripts/publish-kmp-nexus.sh --version 0.4.0-SNAPSHOT --dry-run
+# 校验正式版零 -SNAPSHOT 泄漏并用 scripts/verify-kmp-consumer.sh 离线消费验证
+bash scripts/publish-kmp-nexus.sh --version 0.5.0-SNAPSHOT --dry-run
 ```
 
 ### 6.3 视频后端查询迁移与发布
 
 从仍返回 `List<VideoBackendDescriptor>` 的版本升级时（例如 Android 快照 `0.4.0-20261223.105145-5`），`VideoSuperResolutionClient.listBackends()` 改为返回 `List<CapabilityBackendInfo>`。读取 `supportedScaleFactors` 或 `supportedAudioPolicies` 的调用改用 `listBackendDescriptors()`。仅查看可用性时可继续调用 `listBackends()`，直接读取 `CapabilityBackendInfo` 属性。客户端须随 SDK 更新重新编译。
 
-`0.4.0-SNAPSHOT` 用于滚动联调。使用者刷新依赖前应同步迁移源码。正式发布使用新的版本号，并在发布说明中记录迁移步骤。已发布正式版本不可覆盖。上传后对该版本重跑 6.4 的独立消费验证。
+`0.5.0-SNAPSHOT` 用于滚动联调。使用者刷新依赖前应同步迁移源码。正式发布使用新的版本号，并在发布说明中记录迁移步骤。已发布正式版本不可覆盖。上传后对该版本重跑 6.4 的独立消费验证。
 
 GitLab `main` 流水线提供手动 `publish-kmp-nexus` 作业，启动时传入 `ODAI_SDK_VERSION`，由 CI 注入受保护的上传凭据。
 
@@ -460,7 +467,7 @@ GitLab `main` 流水线提供手动 `publish-kmp-nexus` 作业，启动时传入
 # 上传凭据必须由运行环境通过环境变量注入；不要写入仓库、文档或命令历史。
 
 # 快照版本自动路由至 maven-ugreenhome-snapshot
-bash scripts/publish-kmp-nexus.sh --version 0.4.0-SNAPSHOT --upload
+bash scripts/publish-kmp-nexus.sh --version 0.5.0-SNAPSHOT --upload
 
 # 将 release_version 设为已批准且尚未发布的正式版本号
 bash scripts/publish-kmp-nexus.sh --version "${release_version:?set the approved release version}" --upload
@@ -469,10 +476,9 @@ bash scripts/publish-kmp-nexus.sh --version "${release_version:?set the approved
 ### 6.4 远端匿名消费验证
 
 ```sh
-./gradlew -p examples/kmp-consumer \
-  :testAndroidHostTest :iosSimulatorArm64Test \
-  :linkDebugFrameworkIosSimulatorArm64 :linkDebugFrameworkIosArm64 \
-  -PuseNexusRepo=true -PodaiSdkVersion=0.4.0-SNAPSHOT --refresh-dependencies
+ODAI_MAVEN_CONSUMER_URL="$INTERNAL_CONSUMER_URL" \
+  bash scripts/verify-kmp-consumer.sh \
+  -PodaiSdkVersion=0.5.0-SNAPSHOT --refresh-dependencies
 ```
 
 ---
@@ -482,4 +488,4 @@ bash scripts/publish-kmp-nexus.sh --version "${release_version:?set the approved
 1. **iOS 禁止混用 SwiftPM 同名包**：接入 `io.ondeviceai:kmp-*` 后，不要在 Xcode 中再添加本地 SwiftPM `ODAIKitCore` 等同名产品，避免重复符号链接冲突。
 2. **输出租约必须释放**：`VideoSuperResolutionResult.output` 与 `VoiceEffectsResult.output` 持有临时文件租约，展示/分享/复制完成后需调用 `output.release()`，否则临时文件会持续占用磁盘。
 3. **权限与模型资产**：相机、麦克风、Speech 权限由业务 App 自行申请；`LiteRT ESRGAN` / `VLM` / `Identity` 模型文件由业务层下载校验后传入路径。
-4. **完整零 Swift 消费者样例**：参考仓库内 [examples/kmp-consumer](https://github.com/AmatsuZero/ondevice-ai-kit/blob/main/examples/kmp-consumer)（0 个 `.swift` 文件）与已迁移的统一 Demo [demo/shared/src/commonMain/kotlin/io/ondeviceai/demo/kmp](https://github.com/AmatsuZero/ondevice-ai-kit/blob/main/demo/shared/src/commonMain/kotlin/io/ondeviceai/demo/kmp)。
+4. **完整零 Swift 消费者样例**：参考仓库内 [tools/tests/fixtures/consumers/kmp](https://github.com/AmatsuZero/ondevice-ai-kit/tree/main/tools/tests/fixtures/consumers/kmp)（0 个 `.swift` 文件）与已迁移的统一 Demo [demo/shared/src/commonMain/kotlin/io/ondeviceai/demo/kmp](https://github.com/AmatsuZero/ondevice-ai-kit/blob/main/demo/shared/src/commonMain/kotlin/io/ondeviceai/demo/kmp)。

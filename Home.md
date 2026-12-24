@@ -2,7 +2,7 @@
 
 端侧 AI SDK（Android API 26+ / iOS 15+）：提供**零 Swift 胶水 KMP SDK（`io.ondeviceai:kmp-*`）**与底层原生模块，覆盖视频超分、实时超分、人脸、语音、离线变声、多模态与身份能力，以及对应的 Demo、验收与交付记录。
 
-**最新状态（2026-12-24，`main` `83fe2ee2`）**：已完成 `kmp-core` 统一能力协议（`CapabilityBackendProvider`、`CapabilityClient`、`CapabilityExecutionMetadata`、`CapabilityExecutor`）、iOS 实时超分 `CuNNy`（Metal）与 `VideoToolbox` 2× 下沉及默认 Demo 切换（移除 4 个重复 Swift/Metal 文件），修复 `VideoSuperResolutionClient.process()` 与 `processAsFlow()` 在取消/提前结束时的输出租约泄漏，并完成 iPhone 16 Pro Max（iOS 27.3.1）`VideoToolbox` 2× 真机验收（`960×540` `420v`/padding 探针 + 默认 Demo 递增 `presentedTime` 回执）；`0.4.0-SNAPSHOT` 已由 CI 流水线重新发布。正式版发布仍需完成 iOS 26.x / 长时播放、多设备质量矩阵、身份校准与第三方通知/复审门槛，详见 [交付与验收状态](交付与验收状态) · [视频超分辨率](视频超分辨率)。
+**最新状态（2026-12-25，`main` `4e028d4d`）**：统一 CMP Demo 的图像理解、视频理解与身份/活体页面已收口到 SDK `MultimodalClient` / `IdentityClient`。默认双端构建注入空 provider，`isAvailable()` 返回 `false` 并显示 `BACKEND_NOT_LINKED`；Android opt-in LiteRT-LM 图像生成与 OpenCV 身份适配器使用同一能力协议，OpenCV 身份始终保持 `UNVERIFIED`。`0.5.0-SNAPSHOT` 已由 GitLab CI 发布为 `0.5.0-20261224.125939-1`，独立消费者通过 Android 宿主测试、iOS 模拟器测试及两种 arm64 framework 链接。生产校准、PAD、自然质量、长期资源与正式发布验收仍未关闭，详见 [交付与验收状态](交付与验收状态)。
 
 GitHub Wiki 使用扁平页面名，分类导航见右侧 _Sidebar。
 
